@@ -58,6 +58,25 @@ li.plain .tn{padding-right:12px}
 #side a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;color:var(--fg);text-decoration:none}
 #main{display:flex;flex-direction:column;gap:14px;min-width:0}
 .crumb{font-size:12.5px;color:var(--muted)}
+.areabar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 12px;border-bottom:1px solid var(--line,#d0d7de);font-size:13px}
+.areabar a{padding:5px 12px;border-radius:999px;border:1px solid var(--line,#d0d7de);color:var(--fg);text-decoration:none;font-weight:600}
+.areabar a[aria-current="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.areabar .why{color:var(--muted);flex:1;min-width:220px;margin-left:6px}
+.mapt td,.mapt th{vertical-align:top}
+.cfgbar{padding:6px 12px;border-bottom:1px solid var(--line,#d0d7de);font-size:13px}
+.cfgbar .cfgrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cfgbar .cstate{font-weight:600;padding:1px 9px;border-radius:999px;border:1px solid var(--line,#d0d7de)}
+.cfgbar .cstate.exp{background:#fff4e0;color:#7a4a00;border-color:#f0d29a}
+.cfgbar .cstate.same{background:#e8f6ee;color:#14532d;border-color:#a7d8bb}
+.cfgbar details{margin-top:6px}
+:root[data-theme="dark"] .cfgbar .cstate.exp{background:#3a2a0e;color:#f0cf8e;border-color:#6b5120}:root[data-theme="dark"] .cfgbar .cstate.same{background:#0f2e1c;color:#9fe0b6;border-color:#245a3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cfgbar .cstate.exp{background:#3a2a0e;color:#f0cf8e;border-color:#6b5120}:root:not([data-theme="light"]) .cfgbar .cstate.same{background:#0f2e1c;color:#9fe0b6;border-color:#245a3a}}
+.dtag{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line,#d0d7de);white-space:normal}
+.dtag.dt-practice{background:#eef6ff;color:#1b4d89;border-color:#b6d4f5}
+.dtag.dt-frozen{background:#f1ecfb;color:#4b2f8a;border-color:#cdbdf0}
+.dtag.dt-own{background:#fff4e0;color:#7a4a00;border-color:#f0d29a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dtag.dt-practice{background:#10263d;color:#9cc7f2;border-color:#274a70}:root:not([data-theme="light"]) .dtag.dt-frozen{background:#251c3d;color:#c6b4f2;border-color:#43336b}:root:not([data-theme="light"]) .dtag.dt-own{background:#3a2a0e;color:#f0cf8e;border-color:#6b5120}}
+:root[data-theme="dark"] .dtag.dt-practice{background:#10263d;color:#9cc7f2;border-color:#274a70}:root[data-theme="dark"] .dtag.dt-frozen{background:#251c3d;color:#c6b4f2;border-color:#43336b}:root[data-theme="dark"] .dtag.dt-own{background:#3a2a0e;color:#f0cf8e;border-color:#6b5120}
 .crumb b{color:var(--fg);font-weight:600}
 @media (max-width:820px){
   .shell{grid-template-columns:minmax(0,1fr)}
@@ -618,6 +637,8 @@ fieldset.seg input:focus-visible+span{outline:3px solid var(--ring,#1c47a6);outl
   <div id="safety" role="region" aria-label="Safety notice"><div class="banner slim"><span><b>Synthetic data only.</b> Names, weights and thresholds are placeholders. Real screening logic needs review and sign-off from your compliance owner.</span><button class="linkbtn" id="aboutBtn" type="button" aria-expanded="false" aria-controls="aboutBox">About this lab</button></div>
   <div class="banner about" id="aboutBox" hidden>Paste or edit a synthetic ISO 20022 <code>pacs.008</code> message and watch it move through the pipeline from the Story of a Name: extraction, the twelve-step normalization (plus a proposed core-name step and multi-script romanization), candidate retrieval, scoring and the audit row.</div></div>
 
+  <div class="areabar" id="areabar" role="navigation" aria-label="Areas of the lab"></div>
+  <div class="cfgbar" id="cfgbar" role="region" aria-label="Settings: baseline and experiment" hidden></div>
   <div class="topbar">
     <button class="btn alt menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="topnav">Menu</button>
     <nav aria-label="Sections" style="display:contents"><ul id="topnav"></ul></nav>
@@ -893,6 +914,10 @@ fieldset.seg input:focus-visible+span{outline:3px solid var(--ring,#1c47a6);outl
   <section class="panel" id="p-walk" hidden><div id="walkBody"></div></section>
   <section class="panel" id="p-ngl" hidden><div id="nglBody"></div></section>
   <section class="panel" id="p-lrules" hidden><div id="lrulesBody"></div></section>
+  <section class="panel" id="p-lmap" hidden><div id="lmapBody"></div></section>
+  <section class="panel" id="p-ev-log" hidden><div id="evLogBody"></div></section>
+  <section class="panel" id="p-lset" hidden><div id="lsetBody"></div></section>
+  <section class="panel" id="p-lmeth" hidden><div id="lmethBody"></div></section>
   <section class="panel" id="p-glossary" hidden><div id="glossaryBody"></div></section>
   <section class="panel" id="p-ev-corpus" hidden><input type="file" id="corpDir" webkitdirectory multiple hidden><input type="file" id="corpFiles" multiple accept=".xml,.csv,text/xml,application/xml,text/csv" hidden><div id="evCorpusBody"></div></section>
   <section class="panel" id="p-ev-rates" hidden><div id="evRatesBody"></div></section>
@@ -2531,7 +2556,7 @@ var MENU=[
   {id:"rules",label:"Rules, one at a time",panel:"p-lrules",desc:"Learn five rules before using them: read the rule, see it work on a case, measure it on the test set, then decide. Read-only, on invented names."},
   {id:"lessons",label:"Guided lessons",panel:"p-lessons",desc:"Twenty-three short scenarios on invented data. Change one setting, or read one evaluation page, and see the effect."},
   {id:"concepts",label:"Concepts",panel:"p-concepts",desc:"The ideas the lab uses in plain words, grouped by theme, each with a place to try it and the guide section that explains it."},
-  {id:"glossary",label:"Glossary and guide",panel:"p-glossary",desc:"Every glossary term with its guide section, and the guide sections the lab points to."}]},
+  {id:"glossary",label:"Glossary and guide",panel:"p-glossary",desc:"Every glossary term with its guide section, and the guide sections the lab points to."},{id:"methods",label:"Methods and evidence",panel:"p-lmeth",desc:"For each similarity measure: what it claims, how the lab implements it, evidence measured on the benchmark with its uncertainty, and where it falls short."},{id:"settings",label:"Settings, explained",panel:"p-lset",desc:"Before you change a setting: what it decides, where to see it, where to measure it, and who should agree."},{id:"map",label:"Map of the lab",panel:"p-lmap",desc:"Every page, grouped by area and by kind: explanation, tutorial, how-to, reference or tool."}]},
  {id:"inbox",label:"Inbox",pages:[
   {id:"all",label:"All messages",panel:"p-inbox",filter:null,badge:function(){return cnt()||null}},
   {id:"review",label:"Review queue",panel:"p-inbox",filter:"review",badge:function(){return cnt("review")||null}},
@@ -2566,6 +2591,38 @@ var MENU=[
   {id:"roadmap",label:"Roadmap",panel:"p-roadmap",desc:"A board of what is built, partial and proposed, a timeline of what shipped and when, and the detail tables."},
   {id:"help",label:"Help and guides",panel:"p-help"}]}
 ];
+var AREAS=[
+ {id:"learn",label:"Learn",first:"learn/start",why:"Understand how it works and why. Read-only, on invented names; nothing here changes a setting."},
+ {id:"lab",label:"Lab",first:"screening/screen",why:"Screen messages, set rules and review alerts. This is where settings change."},
+ {id:"bench",label:"Benchmark",first:"evaluation/testset",why:"Measure whether it works. Fixed test data, a leakage guard and a release gate."}];
+var KINDS={explanation:"Explanation: why it works",tutorial:"Tutorial: a guided path",howto:"How-to: a short task recipe",reference:"Reference: look something up",tool:"Tool: do the work"};
+/* every page: [area, kind]. Home belongs to all areas. */
+var PAGE_MAP={"home/start":["all","howto"],
+ "learn/start":["learn","tutorial"],"learn/walk":["learn","tutorial"],"learn/ngl":["learn","tutorial"],"learn/rules":["learn","tutorial"],"learn/lessons":["learn","tutorial"],"learn/concepts":["learn","explanation"],"learn/glossary":["learn","reference"],"learn/map":["learn","reference"],"learn/settings":["learn","tutorial"],"learn/methods":["learn","explanation"],
+ "settings/roadmap":["learn","reference"],"settings/help":["learn","reference"],
+ "inbox/all":["lab","tool"],"inbox/review":["lab","tool"],"inbox/decide":["lab","tool"],"inbox/blocked":["lab","tool"],"inbox/cleared":["lab","tool"],"inbox/invalid":["lab","tool"],
+ "screening/parse":["lab","tool"],"screening/normalize":["lab","tool"],"screening/screen":["lab","tool"],"screening/workbench":["lab","tool"],"screening/bulk":["lab","tool"],"screening/audit":["lab","tool"],
+ "lists/watchlists":["lab","tool"],"lists/entries":["lab","tool"],"lists/versions":["lab","tool"],"lists/coverage":["lab","tool"],"lists/compare":["lab","tool"],"lists/entities":["lab","tool"],
+ "dashboard/overview":["lab","tool"],"dashboard/alerts":["lab","tool"],"dashboard/coverage":["lab","tool"],
+ "reports/summary":["lab","tool"],"reports/by-list":["lab","tool"],"reports/by-role":["lab","tool"],"reports/impact":["lab","tool"],"reports/review-export":["lab","tool"],"reports/audit-export":["lab","tool"],
+ "graph/names":["lab","tool"],"graph/shared":["lab","tool"],"graph/ownership":["lab","tool"],"graph/across":["lab","tool"],"graph/payments":["lab","tool"],
+ "settings/thresholds":["lab","tool"],"settings/penalties":["lab","tool"],"settings/rules":["lab","tool"],"settings/dictionaries":["lab","tool"],"settings/attributes":["lab","tool"],"settings/techniques":["lab","tool"],"settings/context":["lab","tool"],"settings/scripts":["lab","tool"],
+ "evaluation/register":["lab","reference"],"evaluation/decisions":["lab","tool"],
+ "evaluation/testset":["bench","tool"],"evaluation/compare":["bench","tool"],"evaluation/rates":["bench","tool"],"evaluation/retrieval":["bench","tool"],"evaluation/benchmark":["bench","tool"],"evaluation/model":["bench","tool"],"evaluation/log":["bench","reference"]};
+/* Which data a page works on: practice (invented, free to change), frozen (the benchmark, fixed) or own (loaded by you). */
+function dataTag(route){
+  var sec=route.split("/")[0],own=function(t){return {kind:"own",text:t}},pr=function(t){return {kind:"practice",text:t}};
+  if(route==="home/start")return null;
+  if(route==="evaluation/benchmark")return {kind:"frozen",text:"Frozen benchmark data: 300 invented people, fixed seed "+BM_SEED+". Nothing on this page can edit it."+(TS.custom||LISTS.some(function(L){return L.active&&!L.builtin})?" Your own test set and lists are not used here.":"")};
+  if(sec==="learn"||route==="settings/roadmap"||route==="settings/help")return pr("Invented names only");
+  if(sec==="evaluation"||sec==="settings")return TS.custom?own("Measured on your own test set: "+(TS.name||"uploaded")):pr("Measured on the built-in practice test set (invented)");
+  if(sec==="lists"||sec==="graph")return LISTS.some(function(L){return L.active&&!L.builtin})?own("Your own lists are active, with the demo list"):pr("Demo list (invented)");
+  if(sec==="inbox"||sec==="screening"||sec==="dashboard"||sec==="reports"){var n=INBOX.items.length;return n?own(n+(n===1?" message":" messages")+" you added"):pr("Sample message (invented)")}
+  return null}
+function areaOf(route){var m=PAGE_MAP[route];return m?m[0]:"lab"}
+function kindOf(route){var m=PAGE_MAP[route];return m?m[1]:"tool"}
+function areaDef(id){return AREAS.filter(function(a){return a.id===id})[0]||null}
+function inArea(sec,pg,area){if(!area)return true;var a=areaOf(routeOf(sec,pg));return a==="all"||a===area}
 var DEFAULT_PAGE="home/start";
 function split(path){var p=String(path||"").replace(/^#/,"").split("/");return {s:p[0],p:p[1]}}
 function lookup(path){
@@ -2588,8 +2645,11 @@ function renderNav(){
   state.page=routeOf(cur.sec,cur.page);
   if(location.hash&&location.hash!=="#"+state.page&&canon(location.hash)===state.page){try{history.replaceState(null,"","#"+state.page)}catch(e){}}
   var open=document.querySelector("#topnav .caret[aria-expanded=true]");var openId=open?open.dataset.sec:null;
+  var curRoute=routeOf(cur.sec,cur.page),curArea=areaOf(curRoute);if(curArea==="all")curArea=null;
+  setTimeout(function(){try{renderCfgBar()}catch(e){}},0);
+  $("areabar").innerHTML='<a href="#home/start"'+(curArea===null?' aria-current="true"':'')+'>Home</a>'+AREAS.map(function(a){return '<a href="#'+a.first+'" data-area="'+a.id+'" title="'+esc(a.why)+'"'+(curArea===a.id?' aria-current="true"':'')+'>'+esc(a.label)+'</a>'}).join("")+'<span class="why">'+(curArea?esc(areaDef(curArea).why):'Learn it, use it, then measure it. Pick an area.')+'</span>';
   $("topnav").innerHTML=MENU.map(function(sec){
-    var active=sec===cur.sec,vis=sec.pages.filter(function(pg){return pageShown(sec,pg)||(active&&pg===cur.page)});
+    var active=sec===cur.sec,vis=sec.pages.filter(function(pg){return inArea(sec,pg,curArea)&&(pageShown(sec,pg)||(active&&pg===cur.page))});
     if(!vis.length)return "";
     var multi=vis.length>1;
     var h='<li class="'+(multi?"":"plain")+'"><a class="tn" data-sec="'+sec.id+'" href="#'+routeOf(sec,vis[0])+'"'+(active?' aria-current="true"':'')+'>'+esc(sec.label)+'</a>';
@@ -2600,13 +2660,13 @@ function renderNav(){
     }
     return h+'</li>';
   }).join("");
-  var curVis=cur.sec.pages.filter(function(pg){return pageShown(cur.sec,pg)||pg===cur.page}),multiCur=curVis.length>1;
+  var curVis=cur.sec.pages.filter(function(pg){return inArea(cur.sec,pg,curArea)&&(pageShown(cur.sec,pg)||pg===cur.page)}),multiCur=curVis.length>1;
   $("shell").classList.toggle("noside",!multiCur||!!cur.page.wide);
   $("side").innerHTML='<h2>'+esc(cur.sec.label)+'</h2><ul>'+curVis.map(function(pg){
     return '<li><a href="#'+routeOf(cur.sec,pg)+'"'+(pg===cur.page?' aria-current="page"':'')+'>'+esc(pg.label)+badgeHtml(pg)+'</a></li>'}).join("")+'</ul>';
   $("side").setAttribute("aria-label","Pages in "+cur.sec.label);
   $("sideBtn").textContent="Pages in "+cur.sec.label;
-  $("crumb").innerHTML=esc(cur.sec.label)+' &rsaquo; <b>'+esc(cur.page.label)+'</b>';
+  $("crumb").innerHTML=(curArea&&areaDef(curArea).label!==cur.sec.label?esc(areaDef(curArea).label)+' &rsaquo; ':'')+esc(cur.sec.label)+' &rsaquo; <b>'+esc(cur.page.label)+'</b>'+' <span class="note" title="'+esc(KINDS[kindOf(curRoute)])+'">('+esc(KINDS[kindOf(curRoute)].split(":")[0])+')</span>'+(SETLEARN[curRoute]?' <a class="dtag" href="#learn/settings" title="Read the lesson for this page first">Learn first: Settings, explained</a>':'')+(function(){var d=dataTag(curRoute);return d?'<span class="dtag dt-'+d.kind+'" title="Where the data on this page comes from: practice data is invented and free to change, frozen data is fixed, own data is what you loaded">Data: '+esc(d.text)+'</span>':''})();
   var panels=document.querySelectorAll("#main > .panel");
   Array.prototype.forEach.call(panels,function(p){p.hidden=true});
   var pid=cur.page.panel||"p-stub";
@@ -3478,12 +3538,38 @@ function noteChanges(src){
   });
   LASTCFG=now;
   if(CHLOG.length>200)CHLOG.length=200;
-  renderEval();
+  renderEval();try{renderCfgBar()}catch(e){}
 }
 function syncControls(){
   $("thBlock").value=TH.block;$("thClear").value=TH.clear;$("useCore").checked=USE_CORE;$("corePen").value=CORE_PEN;$("altPen").value=ALT_PEN;$("useOrder").checked=USE_ORDER;$("ordPen").value=ORD_PEN;
 }
 function applyCfgLive(c,src){putCfg(c);syncControls();noteChanges(src);rescreen()}
+/* baseline and experiment: the baseline is a saved configuration; the experiment is whatever is set now (UX33) */
+var CB={base:{name:"Factory defaults",cfg:JSON.parse(JSON.stringify(DEFAULT_CFG)),hash:cfgHash(DEFAULT_CFG),at:null,factory:true},arm:false,open:false};
+function cfgDiffBase(){var now=getCfg(),out=[];PARAMS.forEach(function(p){if(cfgNorm(now[p.k])!==cfgNorm(CB.base.cfg[p.k]))out.push({k:p.k,label:p.label,grp:p.grp||"",from:pdec(CB.base.cfg[p.k],p),to:pdec(now[p.k],p)})});return out}
+function cfgState(){var d=cfgDiffBase();return {same:!d.length,n:d.length,diff:d,base:CB.base.name,factory:!!CB.base.factory,hash:cfgHash(),baseHash:CB.base.hash}}
+function cfgSaveBase(name){CB.base={name:String(name||"").trim().slice(0,40)||"My baseline",cfg:JSON.parse(JSON.stringify(getCfg())),hash:cfgHash(),at:new Date().toISOString(),factory:false};CB.arm=false;renderCfgBar()}
+function cfgResetBase(){applyCfgLive(JSON.parse(JSON.stringify(CB.base.cfg)),"reset to baseline");CB.arm=false;renderCfgBar()}
+function cfgFactoryBase(){CB.base={name:"Factory defaults",cfg:JSON.parse(JSON.stringify(DEFAULT_CFG)),hash:cfgHash(DEFAULT_CFG),at:null,factory:true};CB.arm=false;renderCfgBar()}
+function renderCfgBar(){
+  var el=$("cfgbar");if(!el)return;
+  var cur=lookup(state.page),area=cur?areaOf(routeOf(cur.sec,cur.page)):"all";
+  if(area!=="lab"&&area!=="bench"){el.hidden=true;return}
+  el.hidden=false;
+  var keep=$("cbName")?$("cbName").value:"";
+  var st=cfgState(),h='<div class="cfgrow"><span class="note">Settings:</span>'
+   +(st.same?'<span class="cstate same" title="The settings now are exactly the baseline">Baseline</span><span class="note">'+esc(st.base)+(CB.base.at?', saved '+esc(CB.base.at.slice(0,16).replace("T"," "))+' UTC':'')+'. Nothing differs.</span>'
+     :'<span class="cstate exp" title="One or more settings differ from the baseline">Experiment</span><span class="note">'+st.n+(st.n===1?' setting differs':' settings differ')+' from the baseline ('+esc(st.base)+').</span>')
+   +'<button class="btn alt" type="button" data-cb="toggle" aria-expanded="'+(CB.open?"true":"false")+'">'+(CB.open?'Hide':'Show')+' what differs</button>'
+   +(st.same?'':(CB.arm?'<button class="btn" type="button" data-cb="reset">Confirm: reset to baseline</button><button class="btn alt" type="button" data-cb="cancel">Cancel</button>':'<button class="btn alt" type="button" data-cb="arm">Reset to baseline</button>'))
+   +'<input id="cbName" type="text" maxlength="40" placeholder="Baseline name" aria-label="Baseline name" style="width:150px"><button class="btn alt" type="button" data-cb="save">Save these settings as the baseline</button>'
+   +(CB.base.factory?'':'<button class="btn alt" type="button" data-cb="factory">Use factory defaults as baseline</button>')+'</div>';
+  if(CB.open)h+='<details open><summary>Differences from the baseline</summary>'+(st.same?'<p class="note">None.</p>':tbl(["Setting","Group","Baseline","Now"],st.diff.map(function(d){return [esc(d.label),esc(d.grp),'<span class="mono">'+esc(d.from)+'</span>','<span class="mono">'+esc(d.to)+'</span>']})))+'<p class="note">The baseline is a saved set of settings you compare against. The experiment is what is set now. Resetting puts the baseline settings back; it does not touch your messages or lists. Factory defaults are the settings the lab starts with. The Benchmark release gate has its own saved baseline of <i>results</i>; use both: this one for settings, that one for numbers.</p></details>';
+  el.innerHTML=h;if(keep&&$("cbName"))$("cbName").value=keep}
+document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("[data-cb]");if(!b)return;var a=b.dataset.cb;
+  if(a==="toggle")CB.open=!CB.open;else if(a==="arm")CB.arm=true;else if(a==="cancel")CB.arm=false;else if(a==="reset"){cfgResetBase();return}
+  else if(a==="save"){var n=$("cbName");cfgSaveBase(n&&n.value);return}else if(a==="factory"){cfgFactoryBase();return}
+  renderCfgBar()});
 /* ---------- the labelled test set ---------- */
 var TS_VERSION="1.3";
 var TS_BUILTIN=[];
@@ -3798,6 +3884,10 @@ function renderEval0(){
   else if(pg==="learn/walk")renderWalk();
   else if(pg==="learn/ngl")renderNgl();
   else if(pg==="learn/rules")renderLrules();
+  else if(pg==="learn/map")renderLmap();
+  else if(pg==="learn/settings")renderLset();
+  else if(pg==="learn/methods")renderLmeth();
+  else if(pg==="evaluation/log")renderElog();
   else if(pg==="evaluation/retrieval")renderEvRet();
   else if(pg==="evaluation/benchmark")renderBm();
 }
@@ -4925,7 +5015,7 @@ window.LAB.wb={
 var MODE="researcher";
 try{var _lm=localStorage.getItem("lab_mode");if(_lm==="student"||_lm==="researcher")MODE=_lm}catch(e){}
 /* Pages that student mode leaves out of the menus. They still open by link; nothing is removed. */
-var ADV_PAGES=["lists/versions","lists/coverage","lists/compare","lists/entities","reports/impact","reports/review-export","reports/audit-export","evaluation/compare","evaluation/retrieval","evaluation/benchmark","evaluation/register","evaluation/model","evaluation/decisions","graph/names","graph/shared","graph/ownership","graph/across","graph/payments","settings/penalties","settings/rules","settings/dictionaries","settings/attributes","settings/techniques","settings/context","settings/scripts","settings/roadmap"];
+var ADV_PAGES=["lists/versions","lists/coverage","lists/compare","lists/entities","reports/impact","reports/review-export","reports/audit-export","evaluation/compare","evaluation/retrieval","evaluation/benchmark","evaluation/register","evaluation/model","evaluation/decisions","graph/names","graph/shared","graph/ownership","graph/across","graph/payments","settings/penalties","settings/rules","settings/dictionaries","settings/attributes","settings/techniques","settings/context","settings/scripts","settings/roadmap","learn/methods","evaluation/log"];
 function pageShown(sec,pg){return MODE!=="student"||ADV_PAGES.indexOf(routeOf(sec,pg))<0}
 function setMode(m){
   if(m!=="student"&&m!=="researcher")return;
@@ -5618,6 +5708,10 @@ var LEARN_PATH=[
  ["Measuring what a change did","Count what was found, missed and wrongly alerted before trusting a setting.",["tradeoff","compare","rates","models"]],
  ["Rules and safe change","Shadow before live, owners for exceptions, reasons for decisions.",["rule","accept","review","listver","chain"]],
  ["Scripts, links and what is next","Mixed scripts, link strength, and the name-similarity ladder.",["scripts","graph","ladder"]]];
+function progressCard(){
+  var vis=window.HOMEVIS||{},lp=["learn/start","learn/walk","learn/ngl","learn/rules","learn/lessons","learn/concepts","learn/glossary","learn/settings","learn/methods","learn/map"],seen=lp.filter(function(r){return vis[r]}).length,done=LESSONS.filter(function(L){return LES.done[L.id]}).length,mm=Object.keys(MEV).length;
+  return '<div class="box" style="margin-top:10px" id="myprog"><h2>My progress</h2><p class="note">Kept in this page only, for you. It is cleared when you reload, or with the button.</p>'+tbl(["What","So far"],[["Lessons tried",done+" of "+LESSONS.length],["Learn pages opened",seen+" of "+lp.length],["Methods measured yourself",mm+" of "+(METH.length+1)]])+'<p><button class="btn alt" type="button" id="progClear">Clear my progress</button></p></div>'}
+document.addEventListener("click",function(e){if(e.target&&e.target.id==="progClear"){LESSONS.forEach(function(L){delete LES.done[L.id]});var v=window.HOMEVIS||{};Object.keys(v).forEach(function(k){if(/^learn\//.test(k)&&k!=="learn/start")delete v[k]});Object.keys(MEV).forEach(function(k){delete MEV[k]});renderLearnStart()}});
 function renderLearnStart(){
   var done=LESSONS.filter(function(L){return LES.done[L.id]}).length,ready=lessonKbReady();
   var h='<div class="box"><div><h2>Start learning</h2><p class="note">The lab teaches name screening on invented data. Work through the lessons in the order below, read the concepts when a term is new, and use the glossary and guide when you need the exact wording. Everything here is synthetic; nothing is real customer data.</p></div>'
@@ -5629,6 +5723,7 @@ function renderLearnStart(){
      +g[2].map(function(id){var L=lessonById(id);n++;return '<li><button type="button" data-lsgo="'+id+'">'+(LES.done[id]?'✓ ':'')+esc(L.title)+(LES.done[id]?'<span class="sr"> (tried)</span>':'')+'</button></li>'}).join("")+'</ol></section>';
   });
   h+='<div class="box" style="margin-top:10px"><div><h2>When you need more</h2></div><ul class="rmnext"><li><a href="#learn/concepts"><b>Concepts</b></a> every idea in plain words, with a place to try it.</li><li><a href="#learn/glossary"><b>Glossary and guide</b></a> each term and the guide section behind it.</li><li><a href="#evaluation/register"><b>Parameters</b></a> a guide on every setting (researcher menu).</li></ul></div>';
+  h+=progressCard();
   $("learnBody").innerHTML=h;
 }
 /* ----- name screening, step by step: one invented name through eight steps, using the lab's own functions ----- */
@@ -5813,7 +5908,10 @@ function ngSection(){
 /* ---------- Benchmark: six test sets, leakage guard, metrics, release gate (roadmap wave 1: GV1 to GV4) ---------- */
 /* All names are invented from small pools with a fixed seed. They can resemble real names by chance. Settings are placeholders. */
 var BM_SEED=20261130,BM_SIZES=[20,40,60],BM_TARGETS=[0.01,0.02,0.05,0.1];
-var BM={size:60,target:0.05,view:"held",run:null,base:null,gate:{rec_drop:0.02,rf_drop:0.03,fpr_slack:0.02,vol_mult:1.5,time_mult:2,time_floor:20},manual:{shadow:false,explain:false,owner:false},busy:false,msg:""};
+var ELOG=[],ELOG_SUP=false;
+function elogAdd(e){e.n=ELOG.length+1;e.at=e.at||new Date().toISOString();e.note=e.note||"";ELOG.push(e);return e}
+var BM_LOOKS_WARN=3;
+var BM={looks:[],size:60,target:0.05,view:"held",run:null,base:null,gate:{rec_drop:0.02,rf_drop:0.03,fpr_slack:0.02,vol_mult:1.5,time_mult:2,time_floor:20},manual:{shadow:false,explain:false,owner:false},busy:false,msg:""};
 var BMD=null,BM_FROZEN={60:"3d9f73c96e10868a"};
 var BM_SETS=[
  {k:"spell",n:"Spelling variation",d:"One or two typing slips in a listed name: a changed, missing, doubled or swapped letter."},
@@ -5915,7 +6013,8 @@ function bmBuild(size){
   var data={size:size,seed:BM_SEED,entities:ents,queries:qs,sets:BM_SETS};data.hash=bmHash(JSON.stringify(qs.map(function(q){return [q.id,q.name,q.dob,q.country,q.truth,q.side]})));
   data.heldHash=bmHash(JSON.stringify(qs.filter(function(q){return q.side==="held"}).map(function(q){return [q.id,q.name,q.dob,q.country,q.truth]})));
   return data}
-function bmData(size){size=size||BM.size;if(!BMD||BMD.size!==size)BMD=bmBuild(size);return BMD}
+function bmFreeze(o){if(o&&typeof o==='object'&&!Object.isFrozen(o)){Object.freeze(o);Object.keys(o).forEach(function(k){bmFreeze(o[k])})}return o}
+function bmData(size){size=size||BM.size;if(!BMD||BMD.size!==size)BMD=bmFreeze(bmBuild(size));return BMD}
 /* ---- leakage guard ---- */
 function bmLeak(D,frozen){
   var chk=[],side={tune:{ids:{},str:{},grp:{}},held:{ids:{},str:{},grp:{}}};
@@ -5961,16 +6060,22 @@ function bmMetrics(rows,thr){
   m.volMean=bmMean(vol);m.volP95=bmPct(vol,.95);m.tP50=bmPct(tm,.5);m.tP95=bmPct(tm,.95);m.tMean=bmMean(tm);
   m.alert=bmMean(rows.map(function(r){return r.dec!=="clear"?1:0}));
   return m}
-function bmRun(size,target){
-  size=size||BM.size;target=target||BM.target;var D=bmData(size),rows=bmRows(D),run={size:size,target:target,rows:rows,leak:bmLeak(D)};
+function bmRun(size,target,mode){
+  size=size||BM.size;target=target||BM.target;mode=mode==='explore'?'explore':'confirm';var D=bmData(size),rows=bmRows(D),run={size:size,target:target,rows:rows,leak:bmLeak(D)};
   var tuneNeg=rows.filter(function(r){return r.side==="tune"&&!r.pos}).map(function(r){return r.topScore});
   run.thr=bmThr(tuneNeg,target);run.dataHash=D.hash;run.heldHash=D.heldHash;run.cfg=cfgHash(getCfg());run.at=new Date().toISOString();
   run.sum={};BM_SETS.forEach(function(S){run.sum[S.k]={};["tune","held"].forEach(function(sd){run.sum[S.k][sd]=bmMetrics(rows.filter(function(r){return r.set===S.k&&r.side===sd}),run.thr)})});
   run.all={};["tune","held"].forEach(function(sd){run.all[sd]=bmMetrics(rows.filter(function(r){return r.side===sd}),run.thr)});
-  BM.run=run;return run}
+  run.mode=mode;
+  if(mode==="explore"){run.rows=rows.filter(function(r){return r.side==="tune"});BM_SETS.forEach(function(S){run.sum[S.k].held=null});run.all.held=null}
+  else{var seen=BM.looks.some(function(l){return l.cfg===run.cfg&&l.size===run.size&&l.target===run.target});BM.looks.push({n:BM.looks.length+1,at:run.at,cfg:run.cfg,size:run.size,target:run.target,repeat:seen})}
+  BM.run=run;
+  if(!ELOG_SUP){var A=mode==="explore"?run.all.tune:run.all.held,bs=cfgState();elogAdd({kind:mode==="explore"?"benchmark, exploration (tuning half)":"benchmark, confirmation (held-out half)",size:run.size,target:run.target,cfg:run.cfg,data:run.dataHash+" (held-out "+run.heldHash+")",base:bs.same?"same as baseline":bs.n+" differ from baseline",look:mode==="confirm"?BM.looks.length:"",result:"Recall@10 "+bmP(A.r10)+"; recall at fixed rate "+bmP(A.rf)+"; false-positive rate "+bmP(A.fpr)+"; candidates "+A.volMean.toFixed(1)+"; leakage guard "+(run.leak.ok?"pass":"FAIL")})}
+  return run}
 /* ---- release gate: a candidate run against a saved baseline, held-out queries only ---- */
 function bmGate(cand,base,g){
   g=g||BM.gate;var out=[],pass=function(id,label,ok,detail,warn){out.push({id:id,label:label,st:ok?"pass":(warn?"warn":"fail"),detail:detail})};
+  if(cand&&cand.mode==="explore")return {state:"locked",fails:0,warns:0,checks:[{id:"G0x",label:"Held-out queries have been looked at",st:"na",detail:"This was an exploration run on the tuning half only. The gate needs a confirmation run on the held-out half."}]};
   if(!base)return {state:"none",checks:[{id:"G0",label:"A baseline is saved",st:"na",detail:"Save a run as the baseline first. The gate compares a later run with it."}]};
   pass("G1","Same test data as the baseline",cand.dataHash===base.dataHash&&cand.size===base.size,cand.dataHash===base.dataHash?"The test sets have the same fingerprint.":"Fingerprints differ ("+cand.dataHash+" and "+base.dataHash+"). Runs on different data cannot be compared.");
   pass("G2","Leakage guard passes",cand.leak.ok,cand.leak.ok?"All leakage checks pass.":"A leakage check fails. Fix the test data before reading any result.");
@@ -5994,13 +6099,21 @@ function bmSetsHtml(){
 function bmLeakHtml(r){
   return bmTbl(["Check","Result","What it found"],r.leak.checks.map(function(c){return [esc(c.label),bmPill(c.na?"na":c.ok?(c.warn?"warn":"pass"):(c.warn?"warn":"fail")),esc(c.detail)]}))}
 function bmResHtml(r){
-  var sd=BM.view,rows=BM_SETS.map(function(S){var m=r.sum[S.k][sd];return [esc(S.n),bmP(m.r10),bmP(m.p10),bmP(m.rf),bmP(m.fpr),m.volMean.toFixed(1)+" ("+m.volP95+")",m.tP50.toFixed(1)+" / "+m.tP95.toFixed(1),bmP(m.alert)]}),a=r.all[sd];
+  var sd=r.mode==="explore"?"tune":BM.view,rows=BM_SETS.map(function(S){var m=r.sum[S.k][sd];return [esc(S.n),bmP(m.r10),bmP(m.p10),bmP(m.rf),bmP(m.fpr),m.volMean.toFixed(1)+" ("+m.volP95+")",m.tP50.toFixed(1)+" / "+m.tP95.toFixed(1),bmP(m.alert)]}),a=r.all[sd];
   rows.push(['<b>All sets</b>','<b>'+bmP(a.r10)+'</b>','<b>'+bmP(a.p10)+'</b>','<b>'+bmP(a.rf)+'</b>','<b>'+bmP(a.fpr)+'</b>','<b>'+a.volMean.toFixed(1)+" ("+a.volP95+')</b>','<b>'+a.tP50.toFixed(1)+" / "+a.tP95.toFixed(1)+'</b>','<b>'+bmP(a.alert)+'</b>']);
   return bmTbl(["Test set","Recall@10","Precision@10","Recall at fixed rate","False-positive rate","Candidates, mean (95th)","Time ms, median / 95th","Alert rate"],rows)}
+function bmLooksHtml(){
+  var n=BM.looks.length,rep=BM.looks.filter(function(l){return l.repeat}).length,cf={};BM.looks.forEach(function(l){cf[l.cfg]=1});
+  return '<div class="box" style="margin-top:8px"><p><b>Explore, then confirm.</b> Tune and compare on the tuning half as often as you like. The held-out half is for confirming a result you have already settled on. Every look at it, however small, makes it a little less independent, because a choice you make after seeing it is partly tuned to it.</p>'
+   +'<p><b>Held-out looks this session: '+n+'</b> ('+Object.keys(cf).length+' different setting'+(Object.keys(cf).length===1?'':'s')+(rep?', '+rep+' repeated':'')+')'+(n>BM_LOOKS_WARN?' <span class="pill review">many looks</span>':'')+'</p>'
+   +(n>BM_LOOKS_WARN?'<p class="note">More than '+BM_LOOKS_WARN+' looks. Treat the held-out numbers as optimistic, and plan fresh held-out data for a real decision. The limit of '+BM_LOOKS_WARN+' is a placeholder.</p>':'')
+   +(n?'<ul class="note" id="bmLookList">'+BM.looks.slice().reverse().slice(0,8).map(function(l){return '<li>Look #'+l.n+' at '+esc(l.at.slice(11,19))+' UTC, settings <span class="mono">'+esc(l.cfg)+'</span>, '+l.size+' per kind, rate '+bmP(l.target)+': '+(l.repeat?'same settings seen before':'new settings')+'</li>'}).join("")+'</ul>':'')
+   +'<p class="note">This count lives in this browser session and starts again when the page is reloaded, so it is a discipline aid, not a control. For a real decision, keep the count in your own record.</p></div>'}
 function bmGateHtml(){
   var g=BM.gate,r=BM.run,res=r?bmGate(r,BM.base,g):null,h="";
   h+='<div class="row" style="gap:12px;flex-wrap:wrap;align-items:end">'+[["rec_drop","Largest Recall@10 drop (points)",100,1],["rf_drop","Largest drop in recall at fixed rate (points)",100,1],["fpr_slack","False-positive slack (points)",100,1],["vol_mult","Candidate volume, times baseline",1,0.1],["time_mult","Time 95th percentile, times baseline",1,0.1],["time_floor","Time floor (ms)",1,1]].map(function(f){return '<label class="wkf">'+f[1]+'<input type="number" data-bmg="'+f[0]+'" min="0" step="'+f[3]+'" value="'+(g[f[0]]*f[2])+'" style="width:90px"></label>'}).join("")+'</div><p class="note">These limits are placeholders for the rule owners to set.</p>';
   if(!res)return h+'<p class="note">Run the benchmark first.</p>';
+  if(res.state==="locked")return h+'<p class="note"><span class="pill absent">locked</span> The last run was an exploration run, so no held-out numbers exist. Press Confirm on held-out to run the gate. That counts as one look.</p>';
   var head=res.state==="none"?'<span class="pill absent">not evaluated</span> No baseline is saved.':res.state==="pass"?'<span class="pill clear">benchmark gate passed</span> '+res.warns+' warning'+(res.warns===1?'':'s')+'.':'<span class="pill block">benchmark gate failed</span> '+res.fails+' check'+(res.fails===1?'':'s')+' failed.';
   h+='<div class="box" style="margin-top:10px"><p>'+head+'</p>'+(BM.base?'<p class="note">Baseline saved '+esc(BM.base.at.slice(0,19).replace("T"," "))+' UTC, settings '+esc(BM.base.cfg)+'. This run: settings '+esc(r.cfg)+'.</p>':'')+'</div>';
   h+=bmTbl(["Check","Result","Detail"],res.checks.map(function(c){return [esc(c.label),bmPill(c.st),esc(c.detail)]}));
@@ -6013,18 +6126,19 @@ function renderBm(){
   var h='<div class="box"><div><h2>Benchmark</h2><p class="note">Six separate test sets, a guard against leakage, the measures a retrieval or ranking method must be judged on, and a release gate. Names are invented from a fixed seed and can resemble real ones by chance. Every limit and figure is a placeholder. A pass is a lab check, not compliance sign-off; changes to screening logic need review by a responsible person.</p></div>'
    +'<div class="row" style="gap:12px;flex-wrap:wrap;align-items:end"><label class="wkf">Queries per kind<select id="bmSize">'+BM_SIZES.map(function(n){return '<option value="'+n+'"'+(BM.size===n?' selected':'')+'>'+n+' with a match, '+n+' without</option>'}).join("")+'</select></label>'
    +'<label class="wkf">Fixed false-positive rate<select id="bmTarget">'+BM_TARGETS.map(function(n){return '<option value="'+n+'"'+(BM.target===n?' selected':'')+'>'+(n*100)+'%</option>'}).join("")+'</select></label>'
-   +'<button class="btn primary" id="bmRun">Run benchmark</button> <button class="btn alt" id="bmSave"'+(r?'':' disabled')+'>Save this run as baseline</button> <button class="btn alt" id="bmClear"'+(BM.base?'':' disabled')+'>Clear baseline</button></div><p class="note" id="bmMsg">'+esc(BM.msg||(r?"":"Nothing has been run yet."))+'</p></div>';
+   +'<button class="btn alt" id="bmExplore" title="Scores the tuning half only. The held-out half is not looked at.">Explore (tuning half)</button> <button class="btn primary" id="bmRun" title="Scores both halves and counts one look at the held-out half.">Confirm on held-out</button> <button class="btn alt" id="bmSave"'+(r?'':' disabled')+'>Save this run as baseline</button> <button class="btn alt" id="bmClear"'+(BM.base?'':' disabled')+'>Clear baseline</button></div><p class="note" id="bmMsg">'+esc(BM.msg||(r?"":"Nothing has been run yet."))+'</p>'+bmLooksHtml()+'</div>';
   h+='<div class="box"><h3>1. The six test sets</h3><p class="note">Each set has queries with a listed match and queries with none, so the false-positive rate can be measured. Half of every set is for tuning and half is held out. A watchlist of 300 invented people is built for these sets; your own lists are not touched.</p>'+bmSetsHtml()+'</div>';
   h+='<div class="box"><h3>2. Guard against leakage</h3>'+(r?bmLeakHtml(r):'<p class="note">Appears after a run.</p>')+'</div>';
-  h+='<div class="box"><h3>3. Measures</h3>'+(r?'<div class="row" style="gap:8px;margin:6px 0"><button class="btn'+(BM.view==="held"?' primary':' alt')+'" data-bmv="held">Held-out queries</button><button class="btn'+(BM.view==="tune"?' primary':' alt')+'" data-bmv="tune">Tuning queries</button></div>'+bmResHtml(r)
+  h+='<div class="box"><h3>3. Measures</h3>'+(r?(r.mode==="explore"?'<p class="note"><span class="pill review">exploration run</span> These are tuning-half results only. The held-out half has not been looked at in this run.</p>':'<div class="row" style="gap:8px;margin:6px 0"><button class="btn'+(BM.view==="held"?' primary':' alt')+'" data-bmv="held">Held-out queries</button><button class="btn'+(BM.view==="tune"?' primary':' alt')+'" data-bmv="tune">Tuning queries</button></div>')+bmResHtml(r)
    +'<p class="note">Threshold for the fixed rate: <b>'+r.thr.toFixed(3)+'</b>, the lowest top score for which at most '+(r.target*100)+'% of tuning queries without a match reach it. Recall at that rate counts a query with a match when its listed entity scores at or above the threshold. Held-out queries are only measured with it, never used to set it.</p>'
    +'<ul class="note"><li><b>Recall@10</b>: share of queries with a match whose listed entity is among the ten best-scored candidates.</li><li><b>Precision@10</b>: of the candidates shown, up to ten, the share that is the right entity. It is low when several names are close, by design.</li><li><b>Candidates per query</b>: entries retrieved before scoring.</li><li><b>Time</b>: this browser only; indicative.</li><li><b>Alert rate</b>: share of queries the current settings would send to review or block (the lab\'s nearest measure of analyst workload).</li></ul>':'<p class="note">Appears after a run.</p>')+'</div>';
   h+='<div class="box"><h3>4. Release gate</h3><p class="note">Compares a run with a saved baseline on the held-out queries and lists every check. Save a baseline, change a setting, run again, and read the result.</p>'+bmGateHtml()+'</div>';
   el.innerHTML=h}
 function bmDo(fn){BM.msg="Running…";var m=$("bmMsg");if(m)m.textContent=BM.msg;setTimeout(function(){try{fn()}catch(x){BM.msg="The benchmark could not run: "+x.message}renderBm()},30)}
-document.addEventListener("click",function(e){var t=e.target&&e.target.closest?e.target.closest("#bmRun,#bmSave,#bmClear,[data-bmv]"):null;if(!t)return;
-  if(t.id==="bmRun")bmDo(function(){var r=bmRun(BM.size,BM.target);BM.msg="Ran "+r.rows.length+" queries in "+Math.round(r.rows.reduce(function(s,x){return s+x.ms},0))+" ms at "+r.at.slice(11,19)+" UTC."});
-  else if(t.id==="bmSave"){if(BM.run){BM.base=bmSumOf(BM.run);BM.msg="Baseline saved.";renderBm()}}
+document.addEventListener("click",function(e){var t=e.target&&e.target.closest?e.target.closest("#bmRun,#bmExplore,#bmSave,#bmClear,[data-bmv]"):null;if(!t)return;
+  if(t.id==="bmExplore")bmDo(function(){var r=bmRun(BM.size,BM.target,"explore");BM.msg="Exploration run: "+r.rows.length+" tuning queries scored at "+r.at.slice(11,19)+" UTC. The held-out half was not looked at."});
+  else if(t.id==="bmRun")bmDo(function(){var r=bmRun(BM.size,BM.target);BM.msg="Ran "+r.rows.length+" queries in "+Math.round(r.rows.reduce(function(s,x){return s+x.ms},0))+" ms at "+r.at.slice(11,19)+" UTC."});
+  else if(t.id==="bmSave"){if(BM.run&&BM.run.mode==="explore"){BM.msg="A baseline needs held-out numbers. Run Confirm on held-out first.";renderBm()}else if(BM.run){BM.base=bmSumOf(BM.run);BM.msg="Baseline saved.";renderBm()}}
   else if(t.id==="bmClear"){BM.base=null;BM.msg="Baseline cleared.";renderBm()}
   else if(t.dataset.bmv){BM.view=t.dataset.bmv;renderBm()}});
 document.addEventListener("change",function(e){var t=e.target;if(!t)return;
@@ -6489,6 +6603,13 @@ var CONCEPTS=[
  {k:"rules one at a time",th:"use",t:"Rules, one at a time",p:"A Learn page that teaches five rules in four steps each before you use them.",s:"4.54",st:"Rules: try a rule, and rules one at a time",go:[["learn/rules","Rules, one at a time"],["settings/rules","Rules"]],d:"Five rules: R-ESC-01 (birth date and country agree), R-N14-01 (particle-only hit), R-DIC-01 (familiar words), R-ATT-DOB (date of birth outside the tolerance) and R-ID-01 (exact identifier). For each: read the rule and the setting it uses, see it work on a case, measure it on the test set, then decide. Deciding means start in shadow, read what it records, and ask the rule owner. Nothing on the page changes a setting.",ex:"R-N14-01 has no case in the test set, and at the default clear line a particle-only name already clears on its score. The page shows it with the clear line lowered, where the rule does its work.",lm:"It covers five rules of fifteen. The cases come from the loaded test set, so a different set gives different examples. It teaches; a real rule needs an owner, tests of cases it must not clear, a shadow period and sign-off."},
  {k:"pattern techniques explained",th:"set",t:"Pattern techniques, with examples",p:"Settings > Pattern techniques now explains each technique in plain words and shows a live example under each section.",s:"4.55",st:"Settings pages explained with examples",go:[["settings/techniques","Pattern techniques"]],d:"A technique either adds more ways of writing a name (forms) before the comparison, or changes how names are found in free text. Each section now opens with what its switches do, and ends with an example below it: the forms added for a name with initials, joined words and brackets; a misspelled, split and phonetically spelled name and the form each technique adds; two free-text lines screened under different settings; and an alias that scores high only because its words were reordered. The forms and hits shown are real output of the lab, shown even while a switch is off.",ex:"Mikhail Smirnv gets the extra form mikhail smirnov from spelling correction; Payment to Mikhail Ivanovich Smirnov finds the listed name only with window matching.",lm:"The examples use invented names and the lab's placeholder lists. More forms find more true matches and more false alerts; only the measured table at the bottom of the page says which settings are worth keeping."},
  {k:"message context explained",th:"set",t:"Message context, with examples",p:"Settings > Message context now explains each section in plain words and shows an example under each one.",s:"4.55",st:"Settings pages explained with examples",go:[["settings/context","Message context"]],d:"Each section opens with what it decides and ends with an example below it: how four payments read as internal, incoming, outgoing or transit from the own institution's BIC; what exact only and skip do to a remittance line; how a list line limits a list to a channel and fields, and how payments are read as EU or non-EU; how a repeat false positive is pre-cleared in live, shadow and off modes; how a Block on weak evidence is lowered to Review; and what the knowledge-base build step records.",ex:"A payment from the own bank to another bank reads as outgoing, so the own side is skipped when that box is ticked.",lm:"The country lists and codes are placeholders for compliance to replace. Pre-clearing and skipped fields lower workload and can hide a true match, so each needs an owner and a regular check."},
+ {k:"three areas",th:"use",t:"Learn, Lab and Benchmark",p:"The lab is grouped into three areas: understand it, use it, measure it. Every page also has a kind.",s:"4.56",st:"Areas, data labels, baseline, explore and confirm, methods, log",go:[["learn/map","Map of the lab"]],d:"Learn explains and teaches on invented names and changes nothing. Lab is where you screen messages, change settings and review alerts. Benchmark measures whether a setting or method works, on fixed test data. Each page also has one kind: explanation (why), tutorial (a guided path), how-to (a short recipe), reference (look something up) or tool (do the work). The trail above each page shows its area and kind, and the Map of the lab lists every page.",ex:"Penalties is a Lab tool. Settings, explained is a Learn tutorial about it. The Benchmark is where you measure the effect.",lm:"The grouping is for finding things. Existing links still work because section names did not change, so Roadmap and Help stay in the Settings menu although they are listed under Learn."},
+ {k:"data labels",th:"use",t:"Which data a page uses",p:"Each page says whether it works on practice data, the frozen benchmark or your own data.",s:"4.56",st:"Areas, data labels, baseline, explore and confirm, methods, log",go:[["learn/map","Map of the lab"],["evaluation/benchmark","Benchmark"]],d:"Practice data is invented and free to change: the demo list, the sample messages and the built-in test set. The frozen benchmark is a fixed list of 300 invented people built from a recorded seed; nothing in the lab can edit it, and your own lists and test set are never used in it. Own data is what you loaded: your lists, your messages or your test set. The label appears in the trail above the page.",ex:"On the Benchmark the label says Frozen benchmark data and that your own test set is not used. On Compare settings it says Built-in practice test set, or your own test set if you loaded one.",lm:"The frozen set is locked against edits made through the lab; it is regenerated from its seed each time the page loads. It is invented and can resemble real names by chance."},
+ {k:"baseline and experiment",th:"safe",t:"Baseline and experiment",p:"A saved set of settings to compare against, and the settings you are trying now.",s:"4.56",st:"Areas, data labels, baseline, explore and confirm, methods, log",go:[["settings/thresholds","Thresholds and weights"],["evaluation/benchmark","Benchmark"]],d:"A bar on Lab and Benchmark pages says Baseline when the settings equal the saved baseline, and Experiment when they differ, with a list of exactly which settings differ and by how much. You can save the current settings as the baseline, return to the factory defaults as the baseline, or reset the settings to the baseline. Resetting does not touch messages or lists. The Benchmark release gate keeps its own saved baseline of results; this one is for settings.",ex:"Change the core-name penalty from 0.030 to 0.050: the bar turns to Experiment and shows 0.030 then 0.050. Reset puts 0.030 back.",lm:"The baseline lives in the page and is lost on reload. It is a comparison aid, not an approved configuration; approval is a decision for the responsible owner."},
+ {k:"explore then confirm",th:"meas",t:"Explore, then confirm",p:"Tune on the tuning half as often as you like; look at the held-out half only to confirm a settled choice.",s:"4.56",st:"Areas, data labels, baseline, explore and confirm, methods, log",go:[["evaluation/benchmark","Benchmark"],["evaluation/log","Experiment log"]],d:"An exploration run scores the tuning half only and does not show the held-out half. A confirmation run scores both halves and counts one look at the held-out half. Every look makes the held-out half a little less independent, because a choice made after seeing it is partly tuned to it. The Benchmark shows the number of looks, how many used different settings and how many repeated settings already seen, and warns when there are more than three.",ex:"Try five penalty values with exploration runs, pick one, then confirm once. The look count is 1.",lm:"The count is kept in the page and starts again on reload, so it is a discipline aid, not a control. The limit of three is a placeholder. A real decision needs a fresh held-out set and a count kept in the team's own record."},
+ {k:"settings explained lesson",th:"use",t:"Settings, explained",p:"A Learn page with one lesson per settings page: what it decides, where to see it, where to measure it, what to ask first.",s:"4.56",st:"Areas, data labels, baseline, explore and confirm, methods, log",go:[["learn/settings","Settings, explained"]],d:"Covers Thresholds and weights, Penalties, Pattern techniques and Message context. Each settings page has a Learn first link back to its lesson. The lesson also gives a safe order for an experiment: check the baseline, change one thing, read what differs, explore, confirm once, then reset or save.",ex:"The Pattern techniques lesson says to switch on one technique at a time so you know which one caused a change.",lm:"It covers four of the settings pages. Every setting that affects alerts needs review by a responsible person before real use."},
+ {k:"methods and evidence",th:"meas",t:"Methods and evidence",p:"Each similarity measure with its claim, implementation, measured evidence and limits kept apart.",s:"4.56",st:"Areas, data labels, baseline, explore and confirm, methods, log",go:[["learn/methods","Methods and evidence"]],d:"A claim says what a method is meant to be good at; it is not evidence. Evidence is measured here: each measure is scored alone at weight 1 on the benchmark tuning half, giving recall at the fixed false-positive rate with a 95 percent Wilson interval, which says how much the number could move by chance with this many queries. Where two intervals overlap, the data do not separate the methods. Threats to validity are stated on the page.",ex:"Token overlap scores much lower than Jaro-Winkler on the combined sets because reordered and misspelled names defeat it in different ways.",lm:"Tuning-half figures are exploration figures; the threshold is set from the same half. The list is 300 invented names and Latin spellings only, so results will not carry over to a real list."},
+ {k:"experiment log",th:"meas",t:"Experiment log",p:"A record of runs and measurements with the settings, data fingerprint and held-out look number.",s:"4.56",st:"Areas, data labels, baseline, explore and confirm, methods, log",go:[["evaluation/log","Experiment log"]],d:"Each benchmark run and method measurement is added with the time (UTC), the data fingerprint, a hash of the settings, whether the settings matched the baseline, the held-out look number and the result. You can add notes, copy the log as CSV or JSON, and clear it. The same seed, fingerprint and settings hash reproduce the same numbers.",ex:"Two entries with the same settings hash and fingerprint must show the same result; if they do not, something outside the settings changed.",lm:"The log is kept in the page and lost on reload, so copy it out. It records what the lab can see, not who decided what or why."},
  {k:"leakage guard",th:"meas",t:"Leakage guard",p:"Automatic checks that nothing used to tune a method also appears in the test that judges it.",s:"4.53",st:"Benchmark",go:[["evaluation/benchmark","Benchmark"]],d:"The benchmark splits its invented list by entity: a name and every variant built from it go to one side, tuning or held out. Six checks run before a result is read. No entity is used on both sides. No cleaned query is on both sides. No group of related names is split. No close near-duplicate crosses the split (trigram overlap of 0.80 or more; this one warns, because different people can have close names). The held-out set has a recorded fingerprint, so a change to it is seen. The fixed false-positive threshold is computed from tuning queries only. A failed check means a result cannot be trusted.",ex:"If 'Smirnoff' were a held-out query and 'Smirnov' the same person's tuning query, a weight tuned on one would flatter the other. Splitting by person keeps them together.",lm:"It catches the leaks it checks for, not every possible one. Held-out queries are still only as good as the invented list they are built from, and the fingerprint is recorded in the lab, not signed by anyone."},
  {k:"fixed false-positive threshold",th:"meas",t:"Recall at a fixed false-positive rate",p:"How many true matches a method finds when it is only allowed a set amount of noise.",s:"4.53",st:"Benchmark",go:[["evaluation/benchmark","Benchmark"],["evaluation/rates","Rates and curve"]],d:"First choose the noise you will accept, for example 5% of names without a match scoring above the line. Set the line from tuning queries without a match: the lowest score that at most 5% of them reach. Then count, on held-out queries, how many with a match have their listed entity at or above the line. Two methods compared this way are compared at the same noise, so neither can look better just by alerting more. Held-out queries only measure with the line; they never set it.",ex:"With a 5% rate and 180 tuning queries without a match, the line sits just above the tenth-highest top score among them.",lm:"With few queries, a single name moves the line. The rate, the sizes and the line are placeholders for the rule owners to set."},
  {k:"release gate",th:"safe",t:"Release gate",p:"A pass or fail list a change must clear before it is allowed to affect a decision.",s:"4.53",st:"Benchmark",go:[["evaluation/benchmark","Benchmark"],["settings/roadmap","Roadmap"]],d:"Save a run as the baseline, change a setting or method, run again, and the gate compares the two on held-out queries. It checks that the test data is the same, that leakage checks pass, that Recall@10 and recall at the fixed rate have not dropped by more than a set number of points in any set, that the false-positive rate stays near its target, and that candidate volume and time stay within budget (time is a warning only, because browser timing is noisy). Passing is necessary, not sufficient. A shadow run, an explanation a reviewer can check and the owner's sign-off are steps for people, and the lab only lists them.",ex:"A new retrieval route that lifts overall recall but drops recall on transliteration by five points fails the gate, even if the average rises.",lm:"The limits are placeholders. The gate cannot judge whether a method is appropriate, and it gives no approval."},
@@ -6520,7 +6641,7 @@ var CONCEPTS=[
 ];
 (function(){CONCEPTS.forEach(function(c){if(!GL[c.k])GL[c.k]=[c.t,c.p,c.s,c.st]})})();
 /* Rule: when a Roadmap item is built, the concepts that explain it are added at the same time and name it here. The regression suite fails if an item shipped from 19 Nov 2026 has no concept. */
-var CN_RM={"screening pipeline":["UX28"],"roadmap waves":["UX28"],"benchmark metrics":["GV3"],"benchmark test sets":["GV1","GV2"],"leakage guard":["GV2"],"fixed false-positive threshold":["GV3"],"release gate":["GV4"],"benchmark page":["UX29"],"trying a rule first":["UX30"],"rules one at a time":["UX31"],"pattern techniques explained":["UX32"],"message context explained":["UX32"],"bm25 and tf-idf":["RT3"],"minhash and lsh":["RT5"],"phonetic algorithms":["RT4","NR2"],"learning to rank":["MLB","FX1"],"cross-encoder and bi-encoder":["RK1","RK2","RK3"],"vector search":["RT7","RT2"],"llm-assisted review":["NL4","AD1"],"graph neural networks":["AD3"],"active learning":["GV5"],"idf weighting":["UX27"],"brute force vs index":["UX27"],"n-gram index lab":["UX27"],"full aml stack":["UX26"],"n-grams":["UX25"],"jaccard and dice":["UX25"],"screening walkthrough":["UX25"],"architecture view":["UX24"],"now next later":["UX24"],"getting started checklist":["UX23"],"task cards":["UX23"],"decision panel":["UX22"],"impact preview":["UX22"],"answer first":["UX22"],"link path":["UX22"],"evidence columns":["UX21"],"design system":["UX20"],"retrieval routes":["UX19"],"learn section":["UX18"],"guided lessons":["UX17"],"retrieval or scoring miss":["UX17"],"list change re-look":["UX17","NS10"],"message outcome":["UX17"],"similarity ladder":["NR1","NR2","NR3","NR4","NR5"],"mixed-script names":["UX17"],"rule statuses":["UX16"],"pattern settings":["UX16"],"free text settings":["UX16"],"message context settings":["UX16"],"script and graph settings":["UX16"],"decision settings":["UX16"],"name form settings":["UX16"],"weight settings":["UX16"],"retrieval settings":["UX16"],"field settings":["UX16"],"rule settings":["UX16"],"dictionary settings":["UX16"],"accept and deny settings":["UX16"],"attribute settings":["UX16"],"identifier settings":["UX16"],"name layer settings":["UX16"],"reading the test set":["UX16"],"reading compare settings":["UX16"],"reading rates and curve":["UX16"],"reading retrieval results":["UX16"],"reading learned model results":["UX16"],"reading review decisions":["UX16"],"display settings":["UX10","UX11"],"run states":["UX12"],"safety banner":["UX13"],"random forest":["MLA"],"gradient boosting":["MLA"],"embedding retrieval":["MLA"],"logistic fitting":["MLA"]};
+var CN_RM={"screening pipeline":["UX28"],"roadmap waves":["UX28"],"benchmark metrics":["GV3"],"benchmark test sets":["GV1","GV2"],"leakage guard":["GV2"],"fixed false-positive threshold":["GV3"],"release gate":["GV4"],"benchmark page":["UX29"],"trying a rule first":["UX30"],"rules one at a time":["UX31"],"three areas":["UX38"],"data labels":["UX39"],"baseline and experiment":["UX33"],"explore then confirm":["UX34"],"settings explained lesson":["UX35"],"methods and evidence":["UX36"],"experiment log":["UX37"],"pattern techniques explained":["UX32"],"message context explained":["UX32"],"bm25 and tf-idf":["RT3"],"minhash and lsh":["RT5"],"phonetic algorithms":["RT4","NR2"],"learning to rank":["MLB","FX1"],"cross-encoder and bi-encoder":["RK1","RK2","RK3"],"vector search":["RT7","RT2"],"llm-assisted review":["NL4","AD1"],"graph neural networks":["AD3"],"active learning":["GV5"],"idf weighting":["UX27"],"brute force vs index":["UX27"],"n-gram index lab":["UX27"],"full aml stack":["UX26"],"n-grams":["UX25"],"jaccard and dice":["UX25"],"screening walkthrough":["UX25"],"architecture view":["UX24"],"now next later":["UX24"],"getting started checklist":["UX23"],"task cards":["UX23"],"decision panel":["UX22"],"impact preview":["UX22"],"answer first":["UX22"],"link path":["UX22"],"evidence columns":["UX21"],"design system":["UX20"],"retrieval routes":["UX19"],"learn section":["UX18"],"guided lessons":["UX17"],"retrieval or scoring miss":["UX17"],"list change re-look":["UX17","NS10"],"message outcome":["UX17"],"similarity ladder":["NR1","NR2","NR3","NR4","NR5"],"mixed-script names":["UX17"],"rule statuses":["UX16"],"pattern settings":["UX16"],"free text settings":["UX16"],"message context settings":["UX16"],"script and graph settings":["UX16"],"decision settings":["UX16"],"name form settings":["UX16"],"weight settings":["UX16"],"retrieval settings":["UX16"],"field settings":["UX16"],"rule settings":["UX16"],"dictionary settings":["UX16"],"accept and deny settings":["UX16"],"attribute settings":["UX16"],"identifier settings":["UX16"],"name layer settings":["UX16"],"reading the test set":["UX16"],"reading compare settings":["UX16"],"reading rates and curve":["UX16"],"reading retrieval results":["UX16"],"reading learned model results":["UX16"],"reading review decisions":["UX16"],"display settings":["UX10","UX11"],"run states":["UX12"],"safety banner":["UX13"],"random forest":["MLA"],"gradient boosting":["MLA"],"embedding retrieval":["MLA"],"logistic fitting":["MLA"]};
 CONCEPTS.forEach(function(c){c.rm=CN_RM[c.k]||[]});
 var CN={q:""};
 function cnText(c){var g=GL[c.k];return (g[0]+" "+g[1]+" "+c.d+" "+(c.ex||"")+" "+(c.lm||"")).toLowerCase()}
@@ -6834,6 +6955,7 @@ function renderEvDec(){
     TS={name:"Built-in set + reviewed alerts",version:"1.0+reviewed",cases:TS_BUILTIN.concat(c),custom:true};
     $("decMsg").textContent=c.length+" case"+(c.length===1?"":"s")+" added. Open the Test set page to see the new numbers; “Use the built-in set” there removes them again."};
 }
+lookup("evaluation").sec.pages.push({id:"log",label:"Experiment log",panel:"p-ev-log",desc:"A record of every benchmark run and method measurement in this session, with settings, data fingerprint, held-out look number and your notes. Copy it as CSV or JSON."});
 lookup("evaluation").sec.pages.push({id:"model",label:"Learned model",panel:"p-ev-model",desc:"Train a logistic regression on labelled synthetic messages and compare it with the hand-set score. Shadow only."});
 lookup("inbox").sec.pages.splice(2,0,{id:"decide",label:"Decide alerts",panel:"p-decide",badge:function(){return undecidedCount()||null}});
 MENU.filter(function(s){return s.id==="evaluation"})[0].pages.push({id:"decisions",label:"Review decisions",panel:"p-ev-dec"});
@@ -6943,6 +7065,80 @@ var LRULES=[
  {id:"R-ATT-DOB",ctl:[["settings/attributes","Date of birth settings"]],why:"It uses evidence beyond the name. The date-of-birth default is an open decision (guide 4.38)."},
  {id:"R-ID-01",ctl:[["settings/attributes","Identifier settings"]],why:"It escalates on an exact identifier match, a strong piece of evidence."}];
 function lrStep(n,t,body){return '<div class="lrstep"><span class="lrn">'+n+'</span><div><b>'+t+'</b>'+body+'</div></div>'}
+/* Learn: Settings, explained (UX35). Each Settings page has a lesson here and a link back. */
+var SETLEARN={"settings/thresholds":"thresholds","settings/penalties":"penalties","settings/techniques":"techniques","settings/context":"context"};
+var LSET=[
+ {id:"thresholds",route:"settings/thresholds",t:"Thresholds and weights",decides:"Where a score becomes Block, Review or Clear, and how much each similarity measure counts towards the score.",see:"Move the Block and Clear lines on the page and watch the same message change decision on the Screen page. A score at or above the Block line is a Block; at or below the Clear line is a Clear; between the two is a Review. An exact-text hit is never cleared.",measure:"Compare settings shows how many test cases change decision. Rates and curve shows the trade between missed names and false alerts across every possible line.",ask:"Raising the Clear line removes work and can hide a true match; lowering the Block line blocks more. Both lines need an owner, and a change should be read on the tuning half before it is confirmed once on the held-out half."},
+ {id:"penalties",route:"settings/penalties",t:"Penalties",decides:"How far an indirect match is held below a direct one. A match found only through the core name, an alternative romanization or a different word order loses a few points, so a direct match ranks above it.",see:"Each of the three sections has an example directly below it. Move a slider and the example score changes with it.",measure:"Explore on the Benchmark: the transliteration and reordered-name sets show most clearly what a penalty does to recall at the fixed false-positive rate.",ask:"A small penalty finds more indirect matches and adds false alerts; a large one does the reverse. Penalties are placeholders and need an owner."},
+ {id:"techniques",route:"settings/techniques",t:"Pattern techniques",decides:"Which extra forms of a name are tried (initials, joined words, bracketed text, spelling, split and join, phonetic) and how free text is scanned. Each switch starts off.",see:"Type your own name in Show patterns and read the forms it gets. The examples under each section use live output on invented names, shown even while a switch is off.",measure:"The table at the bottom of the page counts true matches found and false alerts added, for each technique alone. Then run Explore on the Benchmark, then confirm once.",ask:"More forms find more true matches and more false alerts. Switch one technique on at a time so you know which one caused a change, and keep the baseline so you can return."},
+ {id:"context",route:"settings/context",t:"Message context",decides:"What is screened and against which lists, using the message itself: its family, direction, channel and agents. It also decides whether a repeat payment can be pre-cleared and whether a Block on weak evidence is lowered.",see:"Load a sample message in Try a message at the bottom and press Screen. The result says what was skipped and why. The examples under each section show direction, field modes, list routing, pre-clearing and match codes.",measure:"These settings do not change the test-set numbers, which screen names without a message. Measure them on messages in Bulk screening and read the audit rows.",ask:"Skipped fields and pre-clearing lower workload and can hide a true match or a changed risk. Each needs an owner, shadow mode first, and a regular check. Country and code lists are placeholders for compliance to replace."}];
+function renderLset(){
+  var h='<div class="card"><h2>Settings, explained</h2><p class="note">Read the lesson for a settings page before you change it. Each lesson has four parts: what it decides, where to see it, where to measure it, and what to ask before you change it. This page changes nothing. Everything is on invented names and every figure is a placeholder.</p>'
+   +'<p class="note"><b>A safe way to experiment.</b> 1. Look at the Settings bar: it says Baseline when nothing differs. 2. Change one thing. 3. Open What differs to see exactly what you changed. 4. Explore on the Benchmark (tuning half). 5. Confirm once on the held-out half. 6. Reset to baseline, or save the new settings as the baseline.</p></div>';
+  LSET.forEach(function(x){h+='<div class="card" id="lset-'+x.id+'"><h3>'+esc(x.t)+'</h3>'+tbl(["Part","What to know"],[["<b>What it decides</b>",esc(x.decides)],["<b>See it</b>",esc(x.see)],["<b>Measure it</b>",esc(x.measure)],["<b>Before you change it</b>",esc(x.ask)]])+'<p><a class="btn alt" href="#'+x.route+'">Open '+esc(x.t)+'</a> <a class="btn alt" href="#evaluation/benchmark">Benchmark</a> <a class="btn alt" href="#evaluation/compare">Compare settings</a></p></div>'});
+  h+='<div class="card"><p class="note">Other Settings pages (rules, dictionaries, attributes, scripts) have their own lessons: Rules, one at a time covers five rules, and the Concepts page lists every setting group with a place to try it. Changing any setting that affects alerts needs review by a responsible person before real use.</p></div>';
+  $("lsetBody").innerHTML=h}
+/* Learn: Methods and evidence (UX36). Claim, implementation, evidence with an interval, limits. */
+var METH=[
+ {id:"jw",name:"Jaro-Winkler",key:"w_jw",claim:"Rewards names that start alike and differ by a few letters, so it should cope with small typos.",impl:"Weight: Jaro-Winkler on Thresholds and weights. One of the four measures in the default blend.",limits:"Weaker when words are reordered, and when a name is spelled very differently, for example a different transliteration."},
+ {id:"lev",name:"Levenshtein (edit distance)",key:"w_lev",claim:"Counts the single-letter changes needed to turn one name into another, so it should cope with one or two wrong letters.",impl:"Weight: Levenshtein on Thresholds and weights. One of the four measures in the default blend.",limits:"Treats a reordered name as many edits, and long names tolerate more edits than short ones."},
+ {id:"tok",name:"Token overlap",key:"w_tok",claim:"Counts the name parts two names share, in any order, so it should cope with reordered names.",impl:"Weight: token overlap on Thresholds and weights. One of the four measures in the default blend.",limits:"A part must match exactly, so a misspelled part counts for nothing. Common parts such as a very common surname can match many different people."},
+ {id:"emb",name:"Embedding stand-in (hashed trigrams)",key:"w_embed",claim:"Compares the letter-trigram profile of two names, so it should tolerate small spelling changes anywhere in the name.",impl:"Weight: embedding stand-in on Thresholds and weights. It is a hashed trigram vector, not a trained embedding.",limits:"It knows nothing about meaning or language. A trained multilingual model is a roadmap item, not built."},
+ {id:"jac",name:"Jaccard (trigram sets)",key:"w_jac",claim:"The overlap of two names' letter-trigram sets divided by their union.",impl:"Weight: Jaccard on Thresholds and weights. Off by default.",limits:"Short names have few trigrams, so one change moves the score a lot."},
+ {id:"dice",name:"Dice (trigram sets)",key:"w_dice",claim:"Twice the shared trigrams divided by the trigrams on both sides. A gentler version of Jaccard.",impl:"Weight: Dice on Thresholds and weights. Off by default.",limits:"Ranks almost the same as Jaccard; the difference is the score scale, not the order."},
+ {id:"idf",name:"IDF-weighted cosine (trigrams)",key:"w_idf",claim:"Trigram cosine where rare trigrams count for more, so a rare shared trigram should say more than a common one.",impl:"Weight: IDF-weighted cosine on Thresholds and weights. Off by default.",limits:"The rarity weights come from the list in use, so they change when the list changes."}];
+var MEV={};
+function wilson(k,n){if(!n)return {lo:null,hi:null};var z=1.96,p=k/n,d=1+z*z/n,c=p+z*z/(2*n),m=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return {lo:Math.max(0,(c-m)/d),hi:Math.min(1,(c+m)/d)}}
+function methRun(m){
+  var saved=BM.run,c=getCfg();["w_jw","w_lev","w_tok","w_embed","w_jac","w_idf","w_dice"].forEach(function(k){c[k]=0});
+  if(m)c[m.key]=1;
+  var r;ELOG_SUP=true;try{r=m?withCfg(c,function(){return bmRun(BM.size,BM.target,"explore")}):bmRun(BM.size,BM.target,"explore")}finally{BM.run=saved;ELOG_SUP=false}
+  var a=r.all.tune,k=Math.round(a.rf*a.pos),ci=wilson(k,a.pos);
+  var res={id:m?m.id:"blend",name:m?m.name:"Current settings (blend)",rf:a.rf,lo:ci.lo,hi:ci.hi,k:k,n:a.pos,fpr:a.fpr,vol:a.volMean,thr:r.thr,size:r.size,target:r.target,cfg:cfgHash(c),at:r.at,leak:r.leak.ok,mode:"explore",half:"tuning",
+    sets:BM_SETS.map(function(S){var q=r.sum[S.k].tune;return {k:S.k,n:S.n,rf:q.rf,pos:q.pos}})};
+  MEV[res.id]=res;var bs=cfgState();elogAdd({kind:"method measurement (tuning half): "+res.name,size:res.size,target:res.target,cfg:res.cfg,data:r.dataHash+" (held-out "+r.heldHash+")",base:m?"measure alone at weight 1":(bs.same?"same as baseline":bs.n+" differ from baseline"),look:"",result:"Recall at fixed rate "+bmP(res.rf)+" (95% interval "+bmP(res.lo)+" to "+bmP(res.hi)+"); false-positive rate "+bmP(res.fpr)});
+  return res}
+function renderLmeth(){
+  var h='<div class="card"><h2>Methods and evidence</h2><p class="note">Every method here has four parts, kept apart: the <b>claim</b> (what it is meant to be good at), the <b>implementation</b> (how this lab does it and where to find the setting), the <b>evidence</b> (a measurement you run yourself), and the <b>limits</b> (where it falls short). A claim is not evidence. Evidence on this page is measured on the benchmark\'s tuning half, scoring each measure alone at weight 1, so it does not use up a held-out look. It is a comparison of measures, not a recommendation, and every figure is on invented names.</p>'
+   +'<p class="row"><button class="btn primary" data-mev="all">Measure all on the tuning half</button> <span class="note" id="mevMsg">'+esc(MEV_MSG||"Each measurement scores "+(6*BM.size*2)+" queries and takes a few seconds. Size "+BM.size+" per kind, fixed rate "+(BM.target*100)+"%.")+'</span></p></div>';
+  var rows=METH.map(function(m){var e=MEV[m.id];return ['<b>'+esc(m.name)+'</b>',e?bmP(e.rf)+'<div class="note">95% interval '+bmP(e.lo)+' to '+bmP(e.hi)+' ('+e.k+' of '+e.n+')</div>':'<span class="note">not measured</span>',e?bmP(e.fpr):'',e?e.vol.toFixed(1):'']});
+  var b=MEV.blend;rows.unshift(['<b>Current settings (blend)</b>',b?bmP(b.rf)+'<div class="note">95% interval '+bmP(b.lo)+' to '+bmP(b.hi)+' ('+b.k+' of '+b.n+')</div>':'<span class="note">not measured</span>',b?bmP(b.fpr):'',b?b.vol.toFixed(1):'']);
+  h+='<div class="card"><h3>Evidence, side by side</h3>'+tbl(["Measure","Recall at the fixed false-positive rate","False-positive rate","Candidates per query"],rows)+'<p class="note">The interval says how much the number could move by chance with this many queries. Where two intervals overlap, the data do not separate the two measures. The fixed-rate threshold is set from the tuning half\'s own queries without a match, so tuning-half recall is an exploration figure; confirm any choice once on the held-out half on the Benchmark page.</p></div>';
+  METH.forEach(function(m){var e=MEV[m.id];h+='<div class="card"><h3>'+esc(m.name)+'</h3>'+tbl(["Part","What to know"],[["<b>Claim</b>",esc(m.claim)],["<b>Implementation</b>",esc(m.impl)],["<b>Evidence</b>",e?'Recall at the fixed rate '+bmP(e.rf)+' (95% interval '+bmP(e.lo)+' to '+bmP(e.hi)+'), false-positive rate '+bmP(e.fpr)+'. '+e.sets.map(function(x){return esc(x.n)+' '+bmP(x.rf)}).join('; ')+'. Measured at '+esc(e.at.slice(11,19))+' UTC on the tuning half, settings <span class="mono">'+esc(e.cfg)+'</span>.':'<button class="btn alt" data-mev="'+m.id+'">Measure this one</button>'],["<b>Limits</b>",esc(m.limits)]])+'</div>'});
+  h+='<div class="card"><p class="note"><b>Threats to validity.</b> The names are invented and the list has 300 entries, so the results will not carry over to a real list. Each per-set figure rests on 30 queries and is wide. Only Latin spellings are covered. Time is not compared because browser timing is noisy. A method that wins here still needs confirmation on held-out data, a shadow period and sign-off by a responsible person before real use.</p><p><a class="btn alt" href="#evaluation/benchmark">Open the Benchmark</a> <a class="btn alt" href="#settings/thresholds">Thresholds and weights</a> <a class="btn alt" href="#learn/concepts">Concepts</a></p></div>';
+  $("lmethBody").innerHTML=h}
+var MEV_MSG="";
+document.addEventListener("click",function(e){var t=e.target&&e.target.closest?e.target.closest("[data-mev]"):null;if(!t)return;var id=t.dataset.mev;
+  var todo=id==="all"?[null].concat(METH):METH.filter(function(m){return m.id===id});
+  var i=0;(function next(){if(i>=todo.length){MEV_MSG="Measured "+todo.length+" "+(todo.length===1?"item":"items")+".";renderLmeth();return}
+    MEV_MSG="Measuring "+(todo[i]?todo[i].name:"current settings")+" ("+(i+1)+" of "+todo.length+")…";var m=$("mevMsg");if(m)m.textContent=MEV_MSG;
+    setTimeout(function(){try{methRun(todo[i])}catch(x){MEV_MSG="Could not measure: "+x.message}i++;next()},30)})()});
+/* Experiment log (UX37): what was run, on which data and settings, with which result. In this session only; copy it out to keep it. */
+function elogRows(){return ELOG.map(function(e){return [e.n,e.at,e.kind,"lab v"+RM_NOW.version,"frozen benchmark seed "+BM_SEED+" fingerprint "+(e.data||""),e.cfg,e.base,e.size,e.target,e.look,e.result||"",e.note||""]})}
+var ELOG_HEAD=["n","time_utc","kind","lab","data","settings_hash","baseline","queries_per_kind","fixed_rate","held_out_look","result","note"];
+function renderElog(){
+  var el=$("evLogBody");if(!el)return;
+  var rows=elogRows(),csv=csvFrom(ELOG_HEAD,rows),json=JSON.stringify(ELOG.map(function(e){var o={};ELOG_HEAD.forEach(function(k,i){o[k]=elogRows()[e.n-1][i]});return o}),null,1);
+  var h='<div class="box"><h2>Experiment log</h2><p class="note">Every benchmark run and every method measurement in this session is recorded here with the time, the data fingerprint, a hash of the settings, whether the settings matched the baseline, the held-out look number and the result. It exists so that a result can be reproduced: the same seed, data fingerprint and settings hash give the same numbers. Times are UTC. All data is invented. The log lives in this page and is lost on reload, so copy it out to keep it.</p>'
+   +'<p class="row"><label class="wkf">Add a note<input id="elNote" maxlength="200" style="min-width:300px" placeholder="What were you trying, and what did you decide?"></label><button class="btn alt" id="elAdd" type="button">Add note to log</button> <button class="btn alt" id="elClear" type="button"'+(ELOG.length?'':' disabled')+'>Clear the log</button></p></div>';
+  h+='<div class="box" style="margin-top:10px">'+(ELOG.length?tbl(["#","Time (UTC)","What","Settings","Baseline","Look","Result","Note"],ELOG.slice().reverse().map(function(e){return [e.n,esc(e.at.slice(11,19)),esc(e.kind),'<span class="mono">'+esc(e.cfg||"")+'</span>',esc(e.base||""),esc(String(e.look)),esc(e.result||""),esc(e.note||"")]})):'<p class="note">Nothing logged yet. Run the benchmark, or measure a method on the Learn page Methods and evidence.</p>')+'</div>';
+  h+='<div class="box" style="margin-top:10px"><div class="copyrow"><span class="note">'+ELOG.length+' entries as CSV. Downloads are not available on this page, so copy the text and paste it into a file named <span class="mono">experiment_log.csv</span>.</span><button class="btn" type="button" data-copy="insCsv">Copy CSV</button></div><pre class="csv" id="insCsv">'+esc(csv)+'</pre></div>';
+  h+='<div class="box" style="margin-top:10px"><div class="copyrow"><span class="note">The same as JSON, for scripts.</span><button class="btn" type="button" data-copy="elJson">Copy JSON</button></div><pre class="csv" id="elJson">'+esc(json)+'</pre></div>';
+  el.innerHTML=h}
+document.addEventListener("click",function(e){var t=e.target;if(!t||!t.id)return;
+  if(t.id==="elAdd"){var n=$("elNote"),v=n&&n.value.trim();if(v){var bs=cfgState();elogAdd({kind:"note",cfg:cfgHash(),base:bs.same?"same as baseline":bs.n+" differ from baseline",size:"",target:"",look:"",result:"",note:v.slice(0,200),data:""});renderElog()}}
+  else if(t.id==="elClear"){ELOG.length=0;renderElog()}});
+function renderLmap(){
+  var h='<div class="card"><h2>Map of the lab</h2><p class="note">The lab has three areas. <b>Learn</b> explains and teaches, on invented names, and changes nothing. <b>Lab</b> is where you screen messages, change settings and review alerts. <b>Benchmark</b> measures whether a setting or method works, on fixed test data. Every page also has one kind, shown in brackets after its name in the trail above the page.</p>'
+   +tbl(["Kind","What it is for"],Object.keys(KINDS).map(function(k){var q=KINDS[k].split(": ");return ['<b>'+esc(q[0])+'</b>',esc(q[1])]}))+'</div>';
+  AREAS.forEach(function(a){
+    var rows=[];
+    MENU.forEach(function(sec){sec.pages.forEach(function(pg){var r=routeOf(sec,pg);if(areaOf(r)===a.id)rows.push([sec,pg,r])})});
+    h+='<div class="card"><h3>'+esc(a.label)+' <span class="note">('+rows.length+' pages)</span></h3><p class="note">'+esc(a.why)+'</p>'
+     +tbl(["Page","Section","Kind","Menu"],rows.map(function(x){return ['<a href="#'+x[2]+'">'+esc(x[1].label)+'</a>',esc(x[0].label),esc(KINDS[kindOf(x[2])].split(":")[0]),ADV_PAGES.indexOf(x[2])<0?"student and researcher":"researcher"]}))+'</div>';
+  });
+  h+='<div class="card"><p class="note">Home is part of every area. Roadmap and Help are listed under Learn because they are reference pages, although they stay in the Settings menu so existing links still work. Parameters is listed under Lab as reference because it looks up and changes settings; Review decisions is under Lab because it is a log of your own work.</p></div>';
+  $("lmapBody").innerHTML=h}
 function renderLrules(){
   var el=$("lrulesBody");if(!el)return;
   var h='<div class="box"><div><h2>Rules, one at a time</h2><p class="note">A rule changes decisions after scoring, and a rule that clears alerts can hide a true match. Learn each rule before you set it live. For each of five rules: read it, see it work on a case, measure it on the test set, then decide. Everything here is read-only and uses invented names. It teaches; it is not a compliance tool, and changing a rule needs review by a responsible person.</p></div>'
@@ -7332,6 +7528,10 @@ document.addEventListener("click",function(e){
   else if(b.id==="cxBuild"){BUILD.n++;BUILD.at=Date.now();BUILD.hash=staticHash();BUILD.snap=JSON.parse(JSON.stringify(getCfg()));BUILD.log.push({n:BUILD.n,at:BUILD.at,hash:BUILD.hash});renderCtx();statusChip()}
 });
 MENU.filter(function(x){return x.id==="settings"})[0].pages.splice(6,0,{id:"context",label:"Message context",panel:"p-ctx"});
+window.LAB.log={list:function(){return JSON.parse(JSON.stringify(ELOG))},csv:function(){return csvFrom(ELOG_HEAD,elogRows())},add:function(t){return elogAdd({kind:"note",note:String(t).slice(0,200),cfg:cfgHash(),base:"",size:"",target:"",look:"",result:"",data:""}).n},clear:function(){ELOG.length=0}};
+window.LAB.areas={list:AREAS,kinds:KINDS,map:PAGE_MAP,areaOf:areaOf,kindOf:kindOf,dataTag:dataTag};
+window.LAB.methods={list:METH,run:methRun,evidence:function(){return JSON.parse(JSON.stringify(MEV))},wilson:wilson};
+window.LAB.baseline={state:function(){var x=cfgState();return {same:x.same,n:x.n,diff:x.diff.map(function(d){return d.k}),base:x.base,factory:x.factory,hash:x.hash,baseHash:x.baseHash}},save:cfgSaveBase,reset:cfgResetBase,factory:cfgFactoryBase,bar:function(){return $("cfgbar").innerText}};
 window.LAB.context={run:ctxRun,sample:sampleMsg,info:function(m){var x=ctxInfo(m);return {dir:x.dir,ch:x.ch,fam:x.fam,region:x.region}},itsKeys:function(){return Object.keys(itsMap())},build:{state:function(){return {n:BUILD.n,stale:staticStale(),changed:staticChanged(),hash:BUILD.hash}},run:function(){BUILD.n++;BUILD.at=Date.now();BUILD.hash=staticHash();BUILD.snap=JSON.parse(JSON.stringify(getCfg()));BUILD.log.push({n:BUILD.n,at:BUILD.at,hash:BUILD.hash})}},codes:MATCH_CODES.slice(),parseSides:function(xml){return parseXml(xml).parties.map(function(p){return p.role+":"+p.side})}};
 MENU.filter(function(x){return x.id==="settings"})[0].pages.splice(4,0,{id:"attributes",label:"Attributes and identifiers",panel:"p-attr"});
 window.LAB.attributes={matrix:attrMatrix,csv:attrCsv,aliasStats:aliasStats,idCounts:idCounts,badBic:function(b){var x=badBic(b);return x?x.pat:null},idLookup:function(k,v){return (idIndex()[k+"|"+normId(v)]||[]).map(function(e){return e.id})},nick:function(){return parseNick(NICK_TXT,NICK_PROFILE)}};
@@ -7882,7 +8082,7 @@ function rmCount(){var o={Built:0,Partial:0,Proposed:0},t=0;RM.groups.forEach(fu
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rmf]");if(b){RM_S.f=b.getAttribute("data-rmf");renderRoadmap()}});
 window.LAB.roadmap={counts:function(){var n=rmCount();return {built:n.c.Built,partial:n.c.Partial,proposed:n.c.Proposed,total:n.t}},backlog:function(){return RM.backlog.map(function(b){return b[0]})}};
 /* ===== Roadmap, second version: a board by status, a timeline of what shipped and when, and the old tables. A feature can carry the date, lab version and guide section it shipped in. ===== */
-var RM_NOW={version:64,date:"30 Nov 2026"};
+var RM_NOW={version:65,date:"30 Nov 2026"};
 /* [sort key, label shown, lab version, guide section, note]. Only dates recorded in the guide's version log are used; where the log gives a range the label says "by". */
 var RM_SHIP={
  "NS1":["2026-11-04","4 Nov 2026","v17","Part B","Latin-residue form for mixed-script names"],
@@ -7914,6 +8114,13 @@ var RM_SHIP={
  "UX30":["2026-11-30","30 Nov 2026","v64","4.54","Try this rule panel and a read-first step before a rule goes live"],
  "UX31":["2026-11-30","30 Nov 2026","v64","4.54","Rules, one at a time (Learn)"],
  "UX32":["2026-11-30","30 Nov 2026","v64","4.55","Pattern techniques and Message context explained"],
+ "UX33":["2026-11-30","30 Nov 2026","v65","4.56","Baseline and experiment settings"],
+ "UX34":["2026-11-30","30 Nov 2026","v65","4.56","Explore, then confirm"],
+ "UX35":["2026-11-30","30 Nov 2026","v65","4.56","Settings, explained (Learn)"],
+ "UX36":["2026-11-30","30 Nov 2026","v65","4.56","Methods and evidence (Learn)"],
+ "UX37":["2026-11-30","30 Nov 2026","v65","4.56","Experiment log and my progress"],
+ "UX38":["2026-11-30","30 Nov 2026","v65","4.56","Three areas and the map of the lab"],
+ "UX39":["2026-11-30","30 Nov 2026","v65","4.56","Data labels and a locked benchmark"],
  "GV1":["2026-11-30","30 Nov 2026","v64","4.53","Six benchmark test sets"],
  "GV2":["2026-11-30","30 Nov 2026","v64","4.53","Leakage guard"],
  "GV3":["2026-11-30","30 Nov 2026","v64","4.53","Benchmark metrics"],
@@ -7985,9 +8192,17 @@ RM.groups.push({id:"J9",title:"Lab experience: screen, review, learn (added 18 N
  ["UX29","Benchmark page","A page under Evaluation with the six test sets, the leakage checks, Recall@10, Precision@10, recall at a fixed false-positive rate, candidate volume, time and alert rate for the current settings, and a release gate that compares a run with a saved baseline. It runs on its own invented list and does not touch your lists or settings.","Built","Very high"],
  ["UX30","Try a rule before it is live","Each rule on the Rules page has a Try this rule panel: what it is for, a case it helps, a case to watch, a case a guard holds back and the numbers, from the loaded test set and with nothing changed. Setting a rule live asks you to read that panel first.","Built","High"],
  ["UX31","Rules, one at a time","A Learn page that takes five rules (R-ESC-01, R-N14-01, R-DIC-01, R-ATT-DOB, R-ID-01) through four steps each: read it, see it work on a case, measure it on the test set, decide. Read-only, on invented names.","Built","High"],
- ["UX32","Pattern techniques and Message context explained","Plain-language introductions and a worked example under each section of Settings > Pattern techniques and Settings > Message context, using live output on invented names.","Built","High"]]});
+ ["UX32","Pattern techniques and Message context explained","Plain-language introductions and a worked example under each section of Settings > Pattern techniques and Settings > Message context, using live output on invented names.","Built","High"],
+ ["UX33","Baseline and experiment settings","A bar on the Lab and Benchmark pages shows whether the settings match a saved baseline or are an experiment, lists exactly what differs, and can save the current settings as the baseline or reset to it.","Built","High"],
+ ["UX34","Explore, then confirm","The Benchmark has an exploration run that scores the tuning half only and a confirmation run that also scores the held-out half, with a visible count of held-out looks.","Built","High"],
+ ["UX35","Settings, explained (Learn)","A Learn page with one lesson for each of Thresholds and weights, Penalties, Pattern techniques and Message context: what it decides, where to see it, where to measure it, what to ask before changing it. Each of those Settings pages links back to it.","Built","High"],
+ ["UX36","Methods and evidence (Learn)","A Learn page that keeps the claim, the implementation, the evidence and the limits of each similarity measure apart, with the evidence measured on the benchmark tuning half and shown with a 95 percent interval.","Built","High"],
+ ["UX37","Experiment log and my progress","A log of every benchmark run and method measurement with settings hash, data fingerprint, held-out look number and notes, copyable as CSV or JSON; and a personal progress card on Start learning that can be cleared.","Built","Medium"],
+ ["UX38","Three areas and the map of the lab","The menu is grouped into Learn, Lab and Benchmark, and every page has a kind (explanation, tutorial, how-to, reference or tool). A Learn page, Map of the lab, lists every page by area and kind.","Built","High"],
+ ["UX39","Data labels and a locked benchmark","Each page says which data it works on (practice, frozen benchmark or your own). The frozen benchmark data cannot be edited from the lab and says so.","Built","High"]]});
 RM.groups.forEach(function(g){if(g.id==="J5")g.rows.push(["TX6","Payment chain analysis","Read the whole path of a payment (ultimate parties, agents, intermediaries) as one chain, show it as a diagram, and add chain-level rules in draft status. Today: the Workbench Chain tab draws the chain with five draft findings that never change a decision.","Built","High"])});
 var RM_LOG=[
+ ["2026-11-30","Guide 63, lab v65","Learn, Lab and Benchmark: three areas, baseline and experiment, explore then confirm, methods and evidence","The menu is regrouped into three areas with every page given a kind and a Map of the lab. Each page says which data it uses, and the frozen benchmark data is locked. A Settings bar separates a saved baseline from the experiment now being tried. The Benchmark separates exploration on the tuning half from confirmation on the held-out half and counts the looks. New Learn pages, Settings explained and Methods and evidence, keep the claim, implementation, evidence and limits apart, with intervals. An experiment log records runs for reproducing them, and a progress card is personal and clearable. Nothing about screening scores or decisions changed.","4.56"],
  ["2026-11-30","Guide 62, lab v64","Benchmark: six test sets, leakage guard, metrics and release gate","Wave 1 of the new sequence is built. A new Evaluation page, Benchmark, builds a 300-person invented list and six test sets (spelling variation, transliteration, reordered names, aliases, common names, adversarially similar names), each half for tuning and half held out. Six leakage checks run before any result is read. It reports Recall@10, Precision@10, recall at a fixed false-positive rate (threshold set on tuning queries only), candidate volume, time and alert rate, and a release gate compares a run with a saved baseline. The shadow run, explanation and owner sign-off remain steps for people. The same version adds a Try this rule panel and a Learn page, Rules one at a time (4.54), and plain explanations with a worked example under each section of Settings > Pattern techniques and Settings > Message context, and the Penalties page (4.55).","4.53"],
  ["2026-11-30","Guide 61, lab v63","Roadmap revamp: pipeline, sequence and benchmark","The Roadmap is now organised by the six-stage screening pipeline with governance across it, and every open item has a priority and a wave. New views show the pipeline, the sequence of eight waves, the ten-part research series and the benchmark metrics and test sets. Twenty items were added for the algorithms and governance they name.","4.52"],
  ["2026-11-23","Guide 60, lab v62","N-gram and inverted index lab","A new Learn page builds an inverted index with a configurable n-gram size, shows posting lists, compares Jaccard, Dice and cosine with and without IDF, and compares indexed search with brute force. One optional score weight, IDF-weighted cosine, is off by default.","4.51"],
@@ -8152,7 +8367,7 @@ var RM_NEXT=[
  ["Name similarity research roadmap","Five levels from string similarity to learned ranking are now on the Roadmap (NR1 to NR5). Next steps are Soundex and Double Metaphone as options, nationality and address as context, then learning to rank with calibration.","Proposed","NR2"],
  ["Real models and embeddings","Import a model trained offline with the real XGBoost library as a model file, and a slot for real embedding vectors in place of the stand-in.","Proposed","MLB"]];
 RM_NEXT.unshift(
- ["Build the benchmark before the algorithms","Six separate test sets, a guard against leakage, Recall@10, Precision@10, recall at a fixed false-positive rate, candidate volume and time, and a release gate. This is wave 1 of the new sequence and comes before any new retrieval, ranking or neural method.","Proposed","GV1 to GV4"],
+ ["Finish wave 1: the people steps","The benchmark, leakage guard, metrics and release gate are built. What is left is for people: a shadow run, an explanation a reviewer can check for each result, owner sign-off, and a fresh held-out set once the looks at the current one are used up.","Partial","GV4"],
  ["Retrieve in parallel, then merge","BM25 and TF-IDF, phonetic keys and MinHash as routes beside the trigram index, merged with the route that found each candidate shown. Wave 2, measured on the wave 1 benchmark.","Proposed","RT3 to RT6"]);
 RM.decisions.push(
  ["Who owns the benchmark test sets and when they are refreshed.","Held-out sets are used once; someone has to own them and decide when a new one is cut."],
@@ -8332,7 +8547,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="rmQ"){RM_S2.q=e.target.value;rmPaintView()}});
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="rmTrack"){RM_S2.track=e.target.value;rmPaintView()}if(e.target&&e.target.id==="rmWave"){RM_S2.wave=+e.target.value;rmPaintView()}if(e.target&&e.target.id==="rmCont"){RM_S2.cont=e.target.value;rmPaintView()}if(e.target&&e.target.id==="rmStk"){RM_S2.stk=+e.target.value;rmPaintView()}});
 document.addEventListener("click",function(e){var sg=e.target.closest&&e.target.closest("[data-rmstage]");if(sg){RM_S2.track=sg.getAttribute("data-rmstage");RM_S2.cont="all";RM_S2.stk=0;RM_S2.wave=0;RM_S2.v="nnl";renderRoadmap();return}var q=e.target.closest&&e.target.closest("[data-rmstk]");if(q){RM_S2.stk=+q.getAttribute("data-rmstk");RM_S2.cont="all";RM_S2.v="nnl";renderRoadmap();return}var b=e.target.closest&&e.target.closest("[data-rmcont]");if(b){RM_S2.cont=b.getAttribute("data-rmcont");RM_S2.stk=0;RM_S2.v="nnl";renderRoadmap()}});
-window.LAB.benchmark={data:bmData,build:bmBuild,run:bmRun,rows:bmRows,metrics:bmMetrics,thr:bmThr,leak:bmLeak,gate:bmGate,screen:bmScreen,sets:BM_SETS,state:function(){return {size:BM.size,target:BM.target,gate:JSON.parse(JSON.stringify(BM.gate)),hasRun:!!BM.run,hasBase:!!BM.base,manual:JSON.parse(JSON.stringify(BM.manual))}},last:function(){return BM.run},saveBase:function(){BM.base=bmSumOf(BM.run);return BM.base},clearBase:function(){BM.base=null},base:function(){return BM.base},setGate:function(o){Object.keys(o||{}).forEach(function(k){BM.gate[k]=o[k]})},frozen:function(){return BM_FROZEN}};
+window.LAB.benchmark={looks:function(){return JSON.parse(JSON.stringify(BM.looks))},data:bmData,build:bmBuild,run:bmRun,rows:bmRows,metrics:bmMetrics,thr:bmThr,leak:bmLeak,gate:bmGate,screen:bmScreen,sets:BM_SETS,state:function(){return {size:BM.size,target:BM.target,gate:JSON.parse(JSON.stringify(BM.gate)),hasRun:!!BM.run,hasBase:!!BM.base,manual:JSON.parse(JSON.stringify(BM.manual))}},last:function(){return BM.run},saveBase:function(){BM.base=bmSumOf(BM.run);return BM.base},clearBase:function(){BM.base=null},base:function(){return BM.base},setGate:function(o){Object.keys(o||{}).forEach(function(k){BM.gate[k]=o[k]})},frozen:function(){return BM_FROZEN}};
 window.LAB.ngl={set:function(o){Object.keys(o||{}).forEach(function(k){NG[k]=o[k]});if(curPageIs("learn/ngl"))renderNgl()},state:function(){return JSON.parse(JSON.stringify(NG))},run:function(){return ngRun()},grams:ngGrams,pair:function(m,a,b){ngEnsure();var g=ngGrams(a,NG.n,NG.pad);return ngScoreVec(m,ngSet(g),ngCount(g),ngGrams(b,NG.n,NG.pad))},idf:function(g){ngEnsure();return ngIdf(g)},index:function(){return ngEnsure()},forms:function(){return ngEnsure().forms.length}};
 window.LAB.walk={set:function(o){Object.keys(o||{}).forEach(function(k){WK[k]=o[k]});if(curPageIs("learn/walk"))renderWalk()},state:function(){return JSON.parse(JSON.stringify(WK))},run:function(c){var r=wkRun(!!c);return {decision:r.decision,score:r.top?r.top.score:0,top:r.top?r.top.k.e.name:"",synthetic:!!(r.top&&r.top.synthetic),dob:r.top&&!r.top.synthetic?r.top.st.dob:"",country:r.top&&!r.top.synthetic?r.top.st.country:""}},measures:wkMeasures,grams:function(s,n){return gramList(s,n)}};
 window.LAB.roadmap.arch=function(){return rmArchData()};
