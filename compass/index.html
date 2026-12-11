@@ -77,6 +77,29 @@
 .roadmap-kpi .kpi-delta{font-size:10px;color:var(--muted);display:block;margin-top:3px}
 @media(max-width:700px){.gantt-head,.gantt-row{grid-template-columns:155px minmax(600px,1fr)}.gantt-head-label,.gantt-label{padding:8px}.gantt-toolbar{align-items:flex-start}.gantt-toolbar label{flex-wrap:wrap}}
 
+
+.workstream-legend{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;padding:8px 2px 12px}
+.workstream-key{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);font-weight:650}
+.workstream-dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex:0 0 auto}
+.gantt-bar{border-left:4px solid var(--ws-color,#527b9b)}
+.gantt-group{border-left:4px solid var(--ws-color,var(--line))}
+.roadmap-pill{border-left:4px solid var(--ws-color,#527b9b);background:color-mix(in srgb,var(--ws-color,#527b9b) 9%,var(--paper2))}
+.roadmap-quarter .roadmap-item{border-left:3px solid var(--ws-color,transparent);padding-left:8px}
+
+
+.gantt-hover-label{position:absolute;z-index:8;top:4px;left:calc(var(--label-x,0%) + 12px);display:none;max-width:260px;padding:5px 8px;border:1px solid var(--line);border-radius:5px;background:var(--white);color:var(--ink2);font-size:10px;line-height:1.35;white-space:normal;box-shadow:0 4px 14px #173f3520;pointer-events:none}
+.gantt-hover-label strong{display:block;font-size:10px;color:var(--ink)}
+.gantt-hover-label small{display:block;color:var(--muted);font-size:9px}
+.gantt-row:hover .gantt-hover-label,.gantt-row:focus-within .gantt-hover-label{display:block}
+.gantt-row:hover .gantt-bar,.gantt-row:focus-within .gantt-bar{filter:brightness(.92);outline:2px solid color-mix(in srgb,var(--ws-color,#527b9b) 28%,transparent)}
+.gantt-row:hover .gantt-milestone,.gantt-row:focus-within .gantt-milestone{filter:brightness(.88);outline:2px solid color-mix(in srgb,var(--ws-color,#b47c35) 30%,transparent)}
+.gantt-hover-label.align-left{left:auto;right:calc(100% - var(--label-x,0%) + 12px)}
+
+
+.gantt-inline-label{position:absolute;z-index:4;top:15px;left:calc(var(--label-x,0%) + 10px);max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 5px;border-radius:3px;background:var(--white);border-left:3px solid var(--ws-color,#527b9b);color:var(--ink2);font-size:10px;font-weight:700;line-height:17px;pointer-events:none}
+.gantt-inline-label.flip{left:auto;right:calc(100% - var(--label-x,0%) + 10px);text-align:right;border-left:0;border-right:3px solid var(--ws-color,#527b9b)}
+.gantt-hover-label{top:0}
+
 </style>
 </head>
 <body>
@@ -128,6 +151,7 @@
             <button class="btn roadmap-tab" data-roadmap="milestones">Milestone tracker</button>
           </div>
           <div id="roadmapSummary" class="roadmap-summary"></div>
+          <div id="workstreamLegend" class="workstream-legend" aria-label="Workstream colour legend"></div>
           <div id="ganttToolbar" class="gantt-toolbar" hidden>
             <label>Scale <select id="ganttScale"><option value="year">Year</option><option value="quarter">Quarter</option><option value="month">Month</option><option value="week">Week</option></select></label>
             <label id="ganttMonthWrap" hidden>Month <select id="ganttMonth"></select></label>
@@ -229,8 +253,29 @@ function roadmapHealth(a){let r=a.rag||"Not set";if(r==="Not set"&&a.status==="C
 function roadmapClass(a){return roadmapHealth(a).toLowerCase()}
 function roadmapQuarter(date){let m=Number((date||"").slice(5,7))-1;return m>=0?Math.floor(m/3):-1}
 function roadmapEsc(v){return esc(v||"—")}
+
+const workstreamPalette=["#3976a8","#168477","#8b63b6","#c07a32","#bd5964","#668b3c","#397f91","#a45f91","#7b7b42","#5267a8","#b06d45","#4c8c78"];
+function workstreamNames(items){
+ const names=[...new Set(items.map(a=>(a.workstream||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ return names;
+}
+function workstreamColourMap(items){
+ const names=workstreamNames(items), map={};
+ names.forEach((name,i)=>map[name]=workstreamPalette[i%workstreamPalette.length]);
+ return map;
+}
+function workstreamColour(a,map){
+ const key=(a.workstream||"").trim();
+ return map[key]||"#527b9b";
+}
+function renderWorkstreamLegend(items,map){
+ const names=workstreamNames(items);
+ $("workstreamLegend").innerHTML=names.length?names.map(name=>`<span class="workstream-key"><i class="workstream-dot" style="background:${map[name]}"></i>${roadmapEsc(name)}</span>`).join(""):'<span class="roadmap-meta">Add workstream names to activities to enable colour coding.</span>';
+}
+
 function renderRoadmap(){
  const items=roadmapItems(), active=items.filter(a=>a.status!=="Completed"), done=items.filter(a=>a.status==="Completed").length;
+ const wsColours=workstreamColourMap(items);renderWorkstreamLegend(items,wsColours);
  const avg=items.length?Math.round(items.reduce((n,a)=>n+roadmapProgress(a),0)/items.length):0,amber=items.filter(a=>roadmapHealth(a)==="Amber").length,red=items.filter(a=>roadmapHealth(a)==="Red").length;
  $("roadmapSummary").innerHTML=`<div class="roadmap-kpi"><strong>${items.length}</strong><span>Planned items in ${year}</span></div><div class="roadmap-kpi"><strong>${avg}%</strong><span>Average progress</span></div><div class="roadmap-kpi"><strong>${amber+red}</strong><span>At risk / red</span></div><div class="roadmap-kpi"><strong>${done}</strong><span>Completed</span></div>`;
  document.querySelectorAll(".roadmap-tab").forEach(b=>b.classList.toggle("active",b.dataset.roadmap===activeRoadmap));
@@ -257,15 +302,20 @@ function renderRoadmap(){
      let baseStart=pos(a.baselineStart),baseEnd=pos(a.baselineEnd),actualStart=pos(a.actualStart),actualEnd=pos(a.actualEnd);
      let baseline=(a.baselineStart||a.baselineEnd)&&$("ganttShowBaseline").checked?`<div class="gantt-baseline" style="left:${baseStart??0}%;width:${Math.max(.7,(baseEnd??baseStart??0)-(baseStart??0))}%"></div>`:"";
      let actual=(a.actualStart||a.actualEnd)&&$("ganttShowActual").checked?`<div class="gantt-actual" style="left:${actualStart??actualEnd??0}%;width:${Math.max(.7,(actualEnd??actualStart??0)-(actualStart??0))}%"></div>`:"";
-     let bar=a.type==="Milestone"||a.type==="Deadline"?`<div class="gantt-milestone" style="left:${left}%" title="${roadmapEsc(a.title)} · ${fmt(a.start)}"></div>`:`<div class="gantt-bar ${roadmapClass(a)==="green"?"green":roadmapClass(a)==="amber"?"amber":roadmapClass(a)==="red"?"red":"blue"}" style="left:${left}%;width:${Math.max(.8,width)}%" title="${roadmapEsc(a.title)} · ${fmt(a.start)} – ${fmt(a.end||a.start)} · ${roadmapProgress(a)}%"><span class="gantt-progress" style="width:${roadmapProgress(a)}%"></span>${roadmapProgress(a)}%</div>`;
+     let wsColour=workstreamColour(a,wsColours);
+     let bar=a.type==="Milestone"||a.type==="Deadline"?`<div class="gantt-milestone" style="left:${left}%;background:${wsColour};box-shadow:0 0 0 1px ${wsColour}" title="${roadmapEsc(a.title)} · ${fmt(a.start)}"></div>`:`<div class="gantt-bar ${roadmapClass(a)==="green"?"green":roadmapClass(a)==="amber"?"amber":roadmapClass(a)==="red"?"red":"blue"}" style="left:${left}%;width:${Math.max(.8,width)}%;--ws-color:${wsColour}" title="${roadmapEsc(a.title)} · ${fmt(a.start)} – ${fmt(a.end||a.start)} · ${roadmapProgress(a)}%"><span class="gantt-progress" style="width:${roadmapProgress(a)}%"></span>${roadmapProgress(a)}%</div>`;
      let dep=a.dependencyId?data.activities.find(x=>x.id===a.dependencyId):null;
-     body+=`<div class="gantt-row"><div class="gantt-label">${roadmapEsc(a.title)}<small>${roadmapEsc(a.owner||a.workstream||a.status)}${dep?` · depends on ${roadmapEsc(dep.title)}`:""}</small></div><div class="gantt-track">${baseline}${actual}${overlap?bar:""}${todayPos!==null&&todayPos>=0&&todayPos<=100?`<div class="gantt-today" style="left:${todayPos}%"></div>`:""}</div></div>`;
+     let labelX=Math.min(96,Math.max(1,(a.type==="Milestone"||a.type==="Deadline")?left:left+Math.max(.8,width)));
+     let labelSide=labelX>76?"align-left":"";
+     let inlineLabel=overlap?`<span class="gantt-inline-label ${labelX>76?"flip":""}" style="--label-x:${labelX}%;--ws-color:${wsColour}">${roadmapEsc(a.title)}</span>`:"";
+     let hoverLabel=`<div class="gantt-hover-label ${labelSide}" style="--label-x:${labelX}%"><strong>${roadmapEsc(a.title)}</strong><small>${fmt(a.start)}${a.end&&a.end!==a.start?" – "+fmt(a.end):""} · ${roadmapProgress(a)}% complete · ${roadmapEsc(roadmapHealth(a))}</small></div>`;
+     body+=`<div class="gantt-row"><div class="gantt-label">${roadmapEsc(a.title)}<small>${roadmapEsc(a.owner||a.workstream||a.status)}${dep?` · depends on ${roadmapEsc(dep.title)}`:""}</small></div><div class="gantt-track">${baseline}${actual}${overlap?bar:""}${inlineLabel}${overlap?hoverLabel:""}${todayPos!==null&&todayPos>=0&&todayPos<=100?`<div class="gantt-today" style="left:${todayPos}%"></div>`:""}</div></div>`;
    })});
    out=`<div class="gantt-scroll"><div class="gantt-grid" style="--periods:${periods.length}"><div class="gantt-head"><div class="gantt-head-label">Activity / workstream</div><div class="gantt-scale">${periods.map(p=>`<div class="gantt-period">${p.label}</div>`).join("")}</div></div>${body||'<div class="empty">No activities match the selected filters.</div>'}</div></div><div class="gantt-legend"><span><i class="gantt-swatch"></i> Planned / forecast</span><span><i class="gantt-swatch baseline"></i> Baseline</span><span><i class="gantt-swatch actual"></i> Actual</span><span><i class="gantt-swatch milestone"></i> Milestone / go-live</span><span><i style="width:2px;height:14px;background:#b64f49"></i> Today</span></div>`;
  } else if(activeRoadmap==="quarterly"){
-   out=`<div class="roadmap-quarter-grid">${[0,1,2,3].map(q=>{let qi=items.filter(a=>roadmapQuarter(a.start)===q);return `<div class="roadmap-quarter"><h4>Q${q+1} · ${["Jan–Mar","Apr–Jun","Jul–Sep","Oct–Dec"][q]}</h4>${qi.map(a=>`<div class="roadmap-item"><strong>${roadmapEsc(a.title)}</strong><div class="roadmap-meta">${fmt(a.start)} · ${roadmapEsc(a.owner||a.workstream||a.status)} · ${roadmapProgress(a)}%</div></div>`).join("")||'<div class="roadmap-meta">No items planned</div>'}</div>`}).join("")}</div>`;
+   out=`<div class="roadmap-quarter-grid">${[0,1,2,3].map(q=>{let qi=items.filter(a=>roadmapQuarter(a.start)===q);return `<div class="roadmap-quarter"><h4>Q${q+1} · ${["Jan–Mar","Apr–Jun","Jul–Sep","Oct–Dec"][q]}</h4>${qi.map(a=>`<div class="roadmap-item" style="--ws-color:${workstreamColour(a,wsColours)}"><strong>${roadmapEsc(a.title)}</strong><div class="roadmap-meta">${fmt(a.start)} · ${roadmapEsc(a.owner||a.workstream||a.status)} · ${roadmapProgress(a)}%</div></div>`).join("")||'<div class="roadmap-meta">No items planned</div>'}</div>`}).join("")}</div>`;
  } else if(activeRoadmap==="swimlane"){
-   let groups={};items.forEach(a=>{let k=a.workstream||a.category||"Unassigned";(groups[k]??=[]).push(a)});out=`<div class="roadmap-lanes">${Object.entries(groups).map(([k,arr])=>`<div class="roadmap-lane"><h4>${roadmapEsc(k)} <span class="roadmap-meta">(${arr.length})</span></h4><div class="roadmap-pills">${arr.map(a=>`<div class="roadmap-pill ${roadmapClass(a)}"><strong>${roadmapEsc(a.title)}</strong><div class="roadmap-meta">${fmt(a.start)} · ${roadmapEsc(a.owner||a.status)} · ${roadmapProgress(a)}%</div></div>`).join("")}</div></div>`).join("")||'<div class="empty">Add workstream values to group activities into swimlanes.</div>'}</div>`;
+   let groups={};items.forEach(a=>{let k=a.workstream||a.category||"Unassigned";(groups[k]??=[]).push(a)});out=`<div class="roadmap-lanes">${Object.entries(groups).map(([k,arr])=>`<div class="roadmap-lane"><h4>${roadmapEsc(k)} <span class="roadmap-meta">(${arr.length})</span></h4><div class="roadmap-pills">${arr.map(a=>`<div class="roadmap-pill ${roadmapClass(a)}" style="--ws-color:${workstreamColour(a,wsColours)}"><strong>${roadmapEsc(a.title)}</strong><div class="roadmap-meta">${fmt(a.start)} · ${roadmapEsc(a.owner||a.status)} · ${roadmapProgress(a)}%</div></div>`).join("")}</div></div>`).join("")||'<div class="empty">Add workstream values to group activities into swimlanes.</div>'}</div>`;
  } else {
    let milestones=items.filter(a=>a.type==="Milestone"||a.type==="Deadline");
    out=`<div class="tablewrap"><table class="roadmap-table"><thead><tr><th>Milestone</th><th>Target date</th><th>Owner</th><th>Status</th><th>Health</th><th>Progress</th></tr></thead><tbody>${milestones.map(a=>`<tr><td><strong>${roadmapEsc(a.title)}</strong><div class="roadmap-meta">${roadmapEsc(a.workstream||a.category)}</div></td><td>${fmt(a.start)}</td><td>${roadmapEsc(a.owner)}</td><td>${roadmapEsc(a.status)}</td><td><span class="roadmap-status ${roadmapClass(a)}">${roadmapHealth(a)}</span></td><td>${roadmapProgress(a)}%</td></tr>`).join("")||'<tr><td colspan="6">No milestones yet. Add an activity and set its type to Milestone or Deadline.</td></tr>'}</tbody></table></div>`;
