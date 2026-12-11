@@ -46,6 +46,37 @@
 @media(max-width:800px){.roadmap-summary{grid-template-columns:repeat(2,1fr)}.roadmap-quarter-grid{grid-template-columns:repeat(2,1fr)}.roadmap-track{grid-template-columns:115px minmax(0,1fr)}.roadmap-months{margin-left:127px}.roadmap-tabs{overflow-x:auto;flex-wrap:nowrap}.roadmap-tab{white-space:nowrap}}
 @media(max-width:520px){.roadmap-quarter-grid{grid-template-columns:1fr}.roadmap-track-label{font-size:10px}.roadmap-summary{gap:6px}.roadmap-kpi{padding:8px}}
 
+
+.gantt-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:12px 0;border:1px solid var(--line);border-radius:8px;background:var(--paper2)}
+.gantt-toolbar[hidden]{display:none}.gantt-toolbar label{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);font-weight:650}
+.gantt-toolbar select{padding:7px 26px 7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--white);color:var(--ink2);max-width:150px}
+.gantt-toolbar .gantt-check{gap:5px}.gantt-toolbar input{accent-color:var(--ink)}
+.gantt-scroll{overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--white)}
+.gantt-grid{min-width:850px}.gantt-head,.gantt-row{display:grid;grid-template-columns:240px minmax(600px,1fr)}
+.gantt-head{position:sticky;top:0;z-index:5;background:var(--paper2);border-bottom:1px solid var(--line)}
+.gantt-head-label,.gantt-label{position:sticky;left:0;z-index:3;background:var(--white);border-right:1px solid var(--line);padding:9px 12px}
+.gantt-head-label{z-index:6;background:var(--paper2);font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.07em}
+.gantt-scale{display:grid;grid-template-columns:repeat(var(--periods),minmax(0,1fr));}
+.gantt-period{padding:8px 2px;text-align:center;font-size:10px;color:var(--muted);border-left:1px solid var(--line)}
+.gantt-row{min-height:48px;border-bottom:1px solid var(--line)}
+.gantt-label{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:11px;font-weight:700}
+.gantt-label small{font-size:10px;font-weight:400;color:var(--muted)}
+.gantt-track{position:relative;min-height:48px;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:calc(100% / var(--periods)) 100%;background-repeat:repeat-x}
+.gantt-bar{position:absolute;top:13px;height:21px;border-radius:4px;min-width:7px;overflow:hidden;white-space:nowrap;font-size:9px;line-height:21px;color:white;padding:0 6px;font-weight:700;box-shadow:0 1px 2px #0002}
+.gantt-bar.green{background:#4e8c72}.gantt-bar.amber{background:#b47c35}.gantt-bar.red{background:#a8524b}.gantt-bar.blue{background:#527b9b}
+.gantt-progress{position:absolute;left:0;top:0;bottom:0;background:#ffffff45}
+.gantt-baseline{position:absolute;top:8px;height:31px;border:1px dashed #718096;border-radius:3px;background:#71809612;pointer-events:none}
+.gantt-actual{position:absolute;top:17px;height:13px;border-radius:2px;background:#173f35;opacity:.8;pointer-events:none}
+.gantt-milestone{position:absolute;top:17px;width:14px;height:14px;transform:translateX(-50%) rotate(45deg);background:#b47c35;border:2px solid white;box-shadow:0 0 0 1px #b47c35;z-index:2}
+.gantt-today{position:absolute;top:0;bottom:0;width:2px;background:#b64f49;z-index:2;pointer-events:none}
+.gantt-today:before{content:"TODAY";position:absolute;top:0;left:3px;color:#b64f49;font-size:8px;font-weight:800}
+.gantt-group{padding:8px 12px;background:var(--paper2);font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--muted);border-bottom:1px solid var(--line)}
+.gantt-dependency{font-size:9px;color:var(--muted);font-weight:400}
+.gantt-legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 12px;font-size:10px;color:var(--muted)}
+.gantt-legend span{display:flex;align-items:center;gap:5px}.gantt-swatch{width:14px;height:8px;border-radius:2px;background:#4e8c72}.gantt-swatch.baseline{background:#fff;border:1px dashed #718096}.gantt-swatch.actual{background:#173f35}.gantt-swatch.milestone{width:9px;height:9px;transform:rotate(45deg);background:#b47c35;border-radius:0}
+.roadmap-kpi .kpi-delta{font-size:10px;color:var(--muted);display:block;margin-top:3px}
+@media(max-width:700px){.gantt-head,.gantt-row{grid-template-columns:155px minmax(600px,1fr)}.gantt-head-label,.gantt-label{padding:8px}.gantt-toolbar{align-items:flex-start}.gantt-toolbar label{flex-wrap:wrap}}
+
 </style>
 </head>
 <body>
@@ -97,6 +128,15 @@
             <button class="btn roadmap-tab" data-roadmap="milestones">Milestone tracker</button>
           </div>
           <div id="roadmapSummary" class="roadmap-summary"></div>
+          <div id="ganttToolbar" class="gantt-toolbar" hidden>
+            <label>Scale <select id="ganttScale"><option value="year">Year</option><option value="quarter">Quarter</option><option value="month">Month</option><option value="week">Week</option></select></label>
+            <label id="ganttMonthWrap" hidden>Month <select id="ganttMonth"></select></label>
+            <label>Group <select id="ganttGroup"><option value="none">No grouping</option><option value="workstream">Workstream</option><option value="owner">Owner</option><option value="category">Category</option></select></label>
+            <label>Status <select id="ganttStatus"><option value="all">All</option><option value="open">Open</option><option value="completed">Completed</option><option value="risk">At risk / delayed</option></select></label>
+            <label class="gantt-check"><input id="ganttShowBaseline" type="checkbox" checked> Baseline</label>
+            <label class="gantt-check"><input id="ganttShowActual" type="checkbox" checked> Actual</label>
+            <button class="btn" id="ganttToday">Today</button>
+          </div>
           <div id="roadmapCanvas" class="roadmap-canvas" aria-live="polite"></div>
         </div>
       </section>
@@ -137,6 +177,11 @@
   <div><label for="itemWorkstream">Workstream</label><input id="itemWorkstream" maxlength="60" placeholder="e.g. QA, Migration, Training"></div>
   <div><label for="itemRag">Delivery health</label><select id="itemRag"><option value="Green">Green</option><option value="Amber">Amber</option><option value="Red">Red</option><option value="Not set">Not set</option></select></div>
   <div><label for="itemProgress">Progress (%)</label><input id="itemProgress" type="number" min="0" max="100" value="0"></div>
+  <div><label for="itemBaselineStart">Baseline start</label><input id="itemBaselineStart" type="date"></div>
+  <div><label for="itemBaselineEnd">Baseline finish</label><input id="itemBaselineEnd" type="date"></div>
+  <div><label for="itemActualStart">Actual start</label><input id="itemActualStart" type="date"></div>
+  <div><label for="itemActualEnd">Actual finish</label><input id="itemActualEnd" type="date"></div>
+  <div class="full"><label for="itemDependency">Depends on (optional)</label><select id="itemDependency"><option value="">No dependency</option></select><div class="small muted">Select a predecessor activity. Avoid circular dependencies.</div></div>
   <div class="full"><label for="itemGoal">Linked goal (optional)</label><select id="itemGoal"><option value="">No linked goal</option></select></div>
   <div><label for="itemTag">Custom tag (optional)</label><input id="itemTag" maxlength="32" placeholder="e.g. Client A, Wellness"></div>
   <div><label for="itemTagColor">Tag colour</label><input id="itemTagColor" type="color" value="#5d9078" style="height:39px;padding:4px"></div>
@@ -186,13 +231,37 @@ function roadmapQuarter(date){let m=Number((date||"").slice(5,7))-1;return m>=0?
 function roadmapEsc(v){return esc(v||"—")}
 function renderRoadmap(){
  const items=roadmapItems(), active=items.filter(a=>a.status!=="Completed"), done=items.filter(a=>a.status==="Completed").length;
- $("roadmapSummary").innerHTML=`<div class="roadmap-kpi"><strong>${items.length}</strong><span>Planned items in ${year}</span></div><div class="roadmap-kpi"><strong>${done}</strong><span>Completed</span></div><div class="roadmap-kpi"><strong>${active.length}</strong><span>Open items</span></div><div class="roadmap-kpi"><strong>${items.filter(a=>roadmapHealth(a)==="Red").length}</strong><span>Red health</span></div>`;
+ const avg=items.length?Math.round(items.reduce((n,a)=>n+roadmapProgress(a),0)/items.length):0,amber=items.filter(a=>roadmapHealth(a)==="Amber").length,red=items.filter(a=>roadmapHealth(a)==="Red").length;
+ $("roadmapSummary").innerHTML=`<div class="roadmap-kpi"><strong>${items.length}</strong><span>Planned items in ${year}</span></div><div class="roadmap-kpi"><strong>${avg}%</strong><span>Average progress</span></div><div class="roadmap-kpi"><strong>${amber+red}</strong><span>At risk / red</span></div><div class="roadmap-kpi"><strong>${done}</strong><span>Completed</span></div>`;
  document.querySelectorAll(".roadmap-tab").forEach(b=>b.classList.toggle("active",b.dataset.roadmap===activeRoadmap));
+ $("ganttToolbar").hidden=activeRoadmap!=="gantt";
  let out="";
  if(activeRoadmap==="executive"){
    out=`<div class="tablewrap"><table class="roadmap-table"><thead><tr><th>Initiative / activity</th><th>Workstream</th><th>Owner</th><th>Schedule</th><th>Progress</th><th>Health</th></tr></thead><tbody>${items.map(a=>`<tr><td><strong>${roadmapEsc(a.title)}</strong><div class="roadmap-meta">${roadmapEsc(a.type)} · ${roadmapEsc(a.status)}</div></td><td>${roadmapEsc(a.workstream||a.tag)}</td><td>${roadmapEsc(a.owner)}</td><td>${fmt(a.start)}${a.end&&a.end!==a.start?" – "+fmt(a.end):""}</td><td><div>${roadmapProgress(a)}%</div><div class="roadmap-bar"><i style="width:${roadmapProgress(a)}%"></i></div></td><td><span class="roadmap-status ${roadmapClass(a)}">${roadmapHealth(a)}</span></td></tr>`).join("")||'<tr><td colspan="6">No activities for this year. Add activities above to populate the roadmap.</td></tr>'}</tbody></table></div>`;
  } else if(activeRoadmap==="gantt"){
-   out=`<div class="roadmap-months">${Array.from({length:12},(_,i)=>`<span>${new Date(year,i,1).toLocaleString(undefined,{month:"short"})}</span>`).join("")}</div>${items.map(a=>{let st=new Date((a.start||year+"-01-01")+"T12:00:00"),en=new Date((a.end||a.start||year+"-12-31")+"T12:00:00");let start=Math.max(0,Math.min(365,(st-new Date(year,0,1))/86400000)),end=Math.max(start+1,Math.min(366,(en-new Date(year,0,1))/86400000+1));let left=start/365*100,width=Math.max(.8,(end-start)/365*100);return `<div class="roadmap-track"><div class="roadmap-track-label">${roadmapEsc(a.title)}<div class="roadmap-meta">${roadmapEsc(a.owner||a.workstream||a.status)}</div></div><div class="roadmap-trackline"><div class="roadmap-trackbar ${roadmapClass(a)}" style="left:${left}%;width:${width}%">${roadmapProgress(a)}%</div></div></div>`}).join("")||'<div class="empty">No scheduled items for this year.</div>'}`;
+   $("ganttToolbar").hidden=false;
+   const scale=$("ganttScale").value,month=Number($("ganttMonth").value||0);
+   const periodStart=scale==="year"||scale==="quarter"?new Date(year,0,1):scale==="month"?new Date(year,month,1):(()=>{let d=new Date(year,month,1);d.setDate(d.getDate()-d.getDay());return d})();
+   const periodEnd=scale==="year"||scale==="quarter"?new Date(year+1,0,1):scale==="month"?new Date(year,month+1,1):new Date(periodStart.getTime()+7*86400000);
+   const days=Math.round((periodEnd-periodStart)/86400000);
+   let shown=items.filter(a=>{let status=$("ganttStatus").value;return status==="all"||(status==="open"&&a.status!=="Completed")||(status==="completed"&&a.status==="Completed")||(status==="risk"&&["Amber","Red"].includes(roadmapHealth(a)))});
+   const groupBy=$("ganttGroup").value, groups={};
+   shown.forEach(a=>{let k=groupBy==="none"?"All activities":a[groupBy]||"Unassigned";(groups[k]??=[]).push(a)});
+   const periods=scale==="year"?Array.from({length:12},(_,i)=>({label:new Date(year,i,1).toLocaleString(undefined,{month:"short"}),start:new Date(year,i,1),end:new Date(year,i+1,1)})):scale==="quarter"?Array.from({length:4},(_,i)=>({label:"Q"+(i+1),start:new Date(year,i*3,1),end:new Date(year,(i+1)*3,1)})):scale==="month"?Array.from({length:new Date(year,month+1,0).getDate()},(_,i)=>({label:String(i+1),start:new Date(year,month,i+1),end:new Date(year,month,i+2)})):Array.from({length:7},(_,i)=>({label:new Date(periodStart.getTime()+i*86400000).toLocaleString(undefined,{weekday:"short",day:"numeric"}),start:new Date(periodStart.getTime()+i*86400000),end:new Date(periodStart.getTime()+(i+1)*86400000)}));
+   const pos=(date)=>{if(!date)return null;let d=new Date(date+"T12:00:00");return Math.max(0,Math.min(100,(d-periodStart)/86400000/days*100))};
+   let todayPos=pos(dateStr(today));
+   let body="";
+   Object.entries(groups).forEach(([name,arr])=>{if(groupBy!=="none")body+=`<div class="gantt-group">${roadmapEsc(name)} · ${arr.length}</div>`;arr.forEach(a=>{
+     let st=a.start||year+"-01-01",en=a.end||st,sp=pos(st),ep=pos(en),overlap=ep!==null&&sp!==null&&new Date(en+"T12:00:00")>=periodStart&&new Date(st+"T12:00:00")<periodEnd;
+     let left=sp===null?0:sp,width=ep===null?1:Math.max(.7,ep-left);
+     let baseStart=pos(a.baselineStart),baseEnd=pos(a.baselineEnd),actualStart=pos(a.actualStart),actualEnd=pos(a.actualEnd);
+     let baseline=(a.baselineStart||a.baselineEnd)&&$("ganttShowBaseline").checked?`<div class="gantt-baseline" style="left:${baseStart??0}%;width:${Math.max(.7,(baseEnd??baseStart??0)-(baseStart??0))}%"></div>`:"";
+     let actual=(a.actualStart||a.actualEnd)&&$("ganttShowActual").checked?`<div class="gantt-actual" style="left:${actualStart??actualEnd??0}%;width:${Math.max(.7,(actualEnd??actualStart??0)-(actualStart??0))}%"></div>`:"";
+     let bar=a.type==="Milestone"||a.type==="Deadline"?`<div class="gantt-milestone" style="left:${left}%" title="${roadmapEsc(a.title)} · ${fmt(a.start)}"></div>`:`<div class="gantt-bar ${roadmapClass(a)==="green"?"green":roadmapClass(a)==="amber"?"amber":roadmapClass(a)==="red"?"red":"blue"}" style="left:${left}%;width:${Math.max(.8,width)}%" title="${roadmapEsc(a.title)} · ${fmt(a.start)} – ${fmt(a.end||a.start)} · ${roadmapProgress(a)}%"><span class="gantt-progress" style="width:${roadmapProgress(a)}%"></span>${roadmapProgress(a)}%</div>`;
+     let dep=a.dependencyId?data.activities.find(x=>x.id===a.dependencyId):null;
+     body+=`<div class="gantt-row"><div class="gantt-label">${roadmapEsc(a.title)}<small>${roadmapEsc(a.owner||a.workstream||a.status)}${dep?` · depends on ${roadmapEsc(dep.title)}`:""}</small></div><div class="gantt-track">${baseline}${actual}${overlap?bar:""}${todayPos!==null&&todayPos>=0&&todayPos<=100?`<div class="gantt-today" style="left:${todayPos}%"></div>`:""}</div></div>`;
+   })});
+   out=`<div class="gantt-scroll"><div class="gantt-grid" style="--periods:${periods.length}"><div class="gantt-head"><div class="gantt-head-label">Activity / workstream</div><div class="gantt-scale">${periods.map(p=>`<div class="gantt-period">${p.label}</div>`).join("")}</div></div>${body||'<div class="empty">No activities match the selected filters.</div>'}</div></div><div class="gantt-legend"><span><i class="gantt-swatch"></i> Planned / forecast</span><span><i class="gantt-swatch baseline"></i> Baseline</span><span><i class="gantt-swatch actual"></i> Actual</span><span><i class="gantt-swatch milestone"></i> Milestone / go-live</span><span><i style="width:2px;height:14px;background:#b64f49"></i> Today</span></div>`;
  } else if(activeRoadmap==="quarterly"){
    out=`<div class="roadmap-quarter-grid">${[0,1,2,3].map(q=>{let qi=items.filter(a=>roadmapQuarter(a.start)===q);return `<div class="roadmap-quarter"><h4>Q${q+1} · ${["Jan–Mar","Apr–Jun","Jul–Sep","Oct–Dec"][q]}</h4>${qi.map(a=>`<div class="roadmap-item"><strong>${roadmapEsc(a.title)}</strong><div class="roadmap-meta">${fmt(a.start)} · ${roadmapEsc(a.owner||a.workstream||a.status)} · ${roadmapProgress(a)}%</div></div>`).join("")||'<div class="roadmap-meta">No items planned</div>'}</div>`}).join("")}</div>`;
  } else if(activeRoadmap==="swimlane"){
@@ -204,6 +273,11 @@ function renderRoadmap(){
  $("roadmapCanvas").innerHTML=out;
 }
 document.querySelectorAll(".roadmap-tab").forEach(b=>b.addEventListener("click",()=>{activeRoadmap=b.dataset.roadmap;renderRoadmap()}));
+$("ganttMonth").innerHTML=Array.from({length:12},(_,i)=>`<option value="${i}">${new Date(year,i,1).toLocaleString(undefined,{month:"long"})}</option>`).join("");
+$("ganttScale").addEventListener("change",()=>{$("ganttMonthWrap").hidden=$("ganttScale").value==="year";renderRoadmap()});
+["ganttMonth","ganttGroup","ganttStatus","ganttShowBaseline","ganttShowActual"].forEach(id=>$(id).addEventListener("change",renderRoadmap));
+$("ganttToday").onclick=()=>{$("ganttMonth").value=today.getMonth();$("ganttScale").value="week";$("ganttMonthWrap").hidden=false;renderRoadmap()};
+
 
 function renderAll(){renderDashboard();renderGoals();renderActivities();renderCalendar();renderRoadmap();if(activeView==="review")renderReview()}
 function renderDashboard(){
@@ -253,14 +327,14 @@ $("activityTable").querySelectorAll("[data-check-activity]").forEach(ch=>ch.onch
 }
 ["activitySearch","activityCategory","activityStatus"].forEach(id=>$(id).addEventListener(id==="activitySearch"?"input":"change",renderActivities));
 function openItem(id=null,date=null){
-let a=data.activities.find(x=>x.id===id)||{};$("itemForm").reset();$("itemId").value=a.id||"";$("itemTitle").value=a.title||"";$("itemType").value=a.type||"Activity";$("itemCategoryInput").value=a.category||"Personal";$("itemStart").value=a.start||date||dateStr(new Date(year,month,1));$("itemEnd").value=a.end||"";$("itemStatusInput").value=a.status||"Planned";$("itemPriority").value=a.priority||"Medium";$("itemOwner").value=a.owner||"";$("itemWorkstream").value=a.workstream||"";$("itemRag").value=a.rag||"Not set";$("itemProgress").value=a.progress??(a.status==="Completed"?100:a.status==="In progress"?50:0);$("itemNotes").value=a.notes||"";$("itemTag").value=a.tag||"";$("itemTagColor").value=a.tagColor||"#5d9078";$("itemRepeat").value=a.repeat||"none";$("itemChecklist").value=(a.checklist||[]).map(x=>x.text).join("\\n");
+let a=data.activities.find(x=>x.id===id)||{};$("itemForm").reset();$("itemId").value=a.id||"";$("itemTitle").value=a.title||"";$("itemType").value=a.type||"Activity";$("itemCategoryInput").value=a.category||"Personal";$("itemStart").value=a.start||date||dateStr(new Date(year,month,1));$("itemEnd").value=a.end||"";$("itemStatusInput").value=a.status||"Planned";$("itemPriority").value=a.priority||"Medium";$("itemOwner").value=a.owner||"";$("itemWorkstream").value=a.workstream||"";$("itemRag").value=a.rag||"Not set";$("itemProgress").value=a.progress??(a.status==="Completed"?100:a.status==="In progress"?50:0);$("itemBaselineStart").value=a.baselineStart||"";$("itemBaselineEnd").value=a.baselineEnd||"";$("itemActualStart").value=a.actualStart||"";$("itemActualEnd").value=a.actualEnd||"";$("itemDependency").innerHTML='<option value="">No dependency</option>'+data.activities.filter(x=>x.id!==id).map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join("");$("itemDependency").value=a.dependencyId||"";$("itemNotes").value=a.notes||"";$("itemTag").value=a.tag||"";$("itemTagColor").value=a.tagColor||"#5d9078";$("itemRepeat").value=a.repeat||"none";$("itemChecklist").value=(a.checklist||[]).map(x=>x.text).join("\\n");
 $("itemGoal").innerHTML='<option value="">No linked goal</option>'+data.goals.map(g=>`<option value="${g.id}">${esc(g.title)}</option>`).join("");$("itemGoal").value=a.goalId||"";
 $("modalTitle").textContent=id?"Edit activity":"Add activity";$("deleteItem").style.display=id?"inline-block":"none";$("modalBack").classList.add("open");$("itemTitle").focus()
 }
 function closeItem(){$("modalBack").classList.remove("open")}
 $("quickAdd").onclick=()=>openItem();$("addActivity").onclick=()=>openItem();$("addEventFromCal").onclick=()=>openItem(null,dateStr(new Date(year,month,1)));
 $("modalClose").onclick=$("cancelModal").onclick=closeItem;
-$("itemForm").onsubmit=e=>{e.preventDefault();let id=$("itemId").value,start=$("itemStart").value,end=$("itemEnd").value;if(end&&end<start){toast("End date must be on or after start date.");return}let item={id:id||uid(),title:$("itemTitle").value.trim(),type:$("itemType").value,category:$("itemCategoryInput").value,start,end,status:$("itemStatusInput").value,priority:$("itemPriority").value,owner:$("itemOwner").value.trim(),workstream:$("itemWorkstream").value.trim(),rag:$("itemRag").value,progress:Math.max(0,Math.min(100,Number($("itemProgress").value)||0)),goalId:$("itemGoal").value,notes:$("itemNotes").value.trim(),tag:$("itemTag").value.trim(),tagColor:$("itemTagColor").value,repeat:$("itemRepeat").value,checklist:$("itemChecklist").value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean).map(text=>({text,done:false}))};if(id)data.activities=data.activities.map(a=>a.id===id?item:a);else data.activities.push(item);save();closeItem();toast("Activity saved")};
+$("itemForm").onsubmit=e=>{e.preventDefault();let id=$("itemId").value,start=$("itemStart").value,end=$("itemEnd").value;if(end&&end<start){toast("End date must be on or after start date.");return}let item={id:id||uid(),title:$("itemTitle").value.trim(),type:$("itemType").value,category:$("itemCategoryInput").value,start,end,status:$("itemStatusInput").value,priority:$("itemPriority").value,owner:$("itemOwner").value.trim(),workstream:$("itemWorkstream").value.trim(),rag:$("itemRag").value,progress:Math.max(0,Math.min(100,Number($("itemProgress").value)||0)),baselineStart:$("itemBaselineStart").value,baselineEnd:$("itemBaselineEnd").value,actualStart:$("itemActualStart").value,actualEnd:$("itemActualEnd").value,dependencyId:$("itemDependency").value,goalId:$("itemGoal").value,notes:$("itemNotes").value.trim(),tag:$("itemTag").value.trim(),tagColor:$("itemTagColor").value,repeat:$("itemRepeat").value,checklist:$("itemChecklist").value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean).map(text=>({text,done:false}))};if(id)data.activities=data.activities.map(a=>a.id===id?item:a);else data.activities.push(item);save();closeItem();toast("Activity saved")};
 $("deleteItem").onclick=()=>{let id=$("itemId").value;if(id&&confirm("Delete this activity?")){data.activities=data.activities.filter(a=>a.id!==id);save();closeItem();toast("Activity deleted")}};
 function openGoal(id=null){let g=data.goals.find(x=>x.id===id)||{};$("goalForm").reset();$("goalId").value=g.id||"";$("goalTitle").value=g.title||"";$("goalArea").value=g.area||"Personal";$("goalTarget").value=g.target||"";$("goalMeasure").value=g.measure||"";$("goalProgress").value=g.progress||0;$("goalNotes").value=g.notes||"";$("goalModalTitle").textContent=id?"Edit annual goal":"Add annual goal";$("deleteGoal").style.display=id?"inline-block":"none";$("goalModalBack").classList.add("open")}
 function closeGoal(){$("goalModalBack").classList.remove("open")}
@@ -293,7 +367,11 @@ $("itemForm").onsubmit=e=>{
   e.preventDefault();
   let id=$("itemId").value,repeat=$("itemRepeat").value,start=$("itemStart").value,end=$("itemEnd").value;
   if(end&&end<start){toast("End date must be on or after start date.");return}
-  let base={id:id||uid(),title:$("itemTitle").value.trim(),type:$("itemType").value,category:$("itemCategoryInput").value,start,end,status:$("itemStatusInput").value,priority:$("itemPriority").value,owner:$("itemOwner").value.trim(),workstream:$("itemWorkstream").value.trim(),rag:$("itemRag").value,progress:Math.max(0,Math.min(100,Number($("itemProgress").value)||0)),goalId:$("itemGoal").value,notes:$("itemNotes").value.trim(),tag:$("itemTag").value.trim(),tagColor:$("itemTagColor").value,repeat,checklist:$("itemChecklist").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(text=>({text,done:(data.activities.find(x=>x.id===id)?.checklist||[]).find(c=>c.text===text)?.done||false}))};
+  let bs=$("itemBaselineStart").value,be=$("itemBaselineEnd").value,as=$("itemActualStart").value,ae=$("itemActualEnd").value,dep=$("itemDependency").value;
+  if(be&&bs&&be<bs){toast("Baseline finish must be on or after baseline start.");return}
+  if(ae&&as&&ae<as){toast("Actual finish must be on or after actual start.");return}
+  if(dep&&id){let seen=new Set([id]),cur=dep;while(cur){if(seen.has(cur)){toast("This dependency would create a circular chain.");return}seen.add(cur);cur=data.activities.find(x=>x.id===cur)?.dependencyId||""}}
+  let base={id:id||uid(),title:$("itemTitle").value.trim(),type:$("itemType").value,category:$("itemCategoryInput").value,start,end,status:$("itemStatusInput").value,priority:$("itemPriority").value,owner:$("itemOwner").value.trim(),workstream:$("itemWorkstream").value.trim(),rag:$("itemRag").value,progress:Math.max(0,Math.min(100,Number($("itemProgress").value)||0)),baselineStart:$("itemBaselineStart").value,baselineEnd:$("itemBaselineEnd").value,actualStart:$("itemActualStart").value,actualEnd:$("itemActualEnd").value,dependencyId:$("itemDependency").value,goalId:$("itemGoal").value,notes:$("itemNotes").value.trim(),tag:$("itemTag").value.trim(),tagColor:$("itemTagColor").value,repeat,checklist:$("itemChecklist").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(text=>({text,done:(data.activities.find(x=>x.id===id)?.checklist||[]).find(c=>c.text===text)?.done||false}))};
   if(id){let old=data.activities.find(x=>x.id===id);if(old){Object.assign(old,base);save();closeItem();toast("Activity updated");return}}
   data.activities.push(base);
   if(repeat!=="none"){
