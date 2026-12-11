@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
+
+<!DOCTYPE html>
 
 <html lang="en">
 <head>
@@ -435,6 +438,32 @@ footer{border-top:1px solid var(--line)}
 .compass-feature-side strong{display:block;color:var(--ink);font-size:13px;margin-bottom:8px}
 .compass-feature-side span{display:block;color:#68796e;font-size:12px;padding:5px 0}
 @media(max-width:760px){.pillar-intro,.compass-feature{grid-template-columns:1fr}.compass-feature-side{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}}
+</style><style>
+/* Master-page information architecture */
+html{scroll-padding-top:100px}
+.foundation{background:#f8f9f1}
+.foundation > .wrap{display:grid;gap:58px}
+.foundation > .wrap > .wrap{width:100%;margin:0}
+.foundation .mission{background:transparent}
+.foundation .method{border-radius:10px}
+.research{background:#f5f6ee}
+.research > .wrap{display:block}
+.research-subsection{padding:48px 0!important;border-top:1px solid var(--line)}
+.research-subsection > .wrap{width:100%;margin:0}
+.research-subsection .section-head{margin-bottom:30px}
+.research-subsection .section-head .kicker{letter-spacing:.14em}
+#labs{background:#edf1e7}
+#tools{background:#f8f9f1}
+#participate{background:#eef1e4}
+#participate > .wrap{display:grid;gap:50px}
+#participate > .wrap > .wrap{width:100%;margin:0}
+#participate .contact{background:transparent;padding-top:24px!important}
+.anchor-alias{display:block;position:relative;top:-95px;visibility:hidden;height:0}
+@media(max-width:800px){
+ .foundation > .wrap{gap:38px}
+ .research-subsection{padding:34px 0!important}
+ #participate > .wrap{gap:34px}
+}
 </style></head>
 <body>
 <header class="topbar">
@@ -444,15 +473,7 @@ footer{border-top:1px solid var(--line)}
 <button aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu" class="menu-toggle" type="button">
 <span></span><span></span><span></span>
 </button>
-<div class="navlinks" id="primary-navigation">
-<a href="#intelligence">Intelligence</a>
-<a href="#tools">Tools</a>
-<a href="#decoded">Publications</a>
-<a href="#about">About</a>
-<a href="/Algorithm/index.html">Algorithms</a>
-<a href="#feedback">Feedback</a>
-<a class="nav-cta" href="#explore-lab">Explore Lab</a>
-</div>
+<div class="navlinks" id="primary-navigation"><a href="#foundation">Foundation</a><a href="#intelligence">Intelligence</a><a href="#research">Research</a><a href="#labs">Labs</a><a href="#tools">Tools</a><a href="#participate">Participate</a><a class="nav-cta" href="#labs">Explore Labs</a></div>
 </nav>
 </div>
 </header>
@@ -464,13 +485,8 @@ footer{border-top:1px solid var(--line)}
 <div class="eyebrow"><span class="eyebrow-dot"></span> Independent initiative · Applied intelligence</div>
 <h1>DECiPHERiCS</h1>
 <div class="subbrand">Applied Intelligence for Financial Systems, Technology &amp; Business Management</div>
-<p class="hero-copy">Explore how complex systems work, examine the intelligence behind decisions and turn ideas into practical applications. DECiPHERiCS brings together applied research, interactive labs and tools — with financial-crime technology as a core specialisation.</p>
-<div class="hero-actions">
-<a class="button primary" data-track="screening-lab" href="/labs/screening-parse-lab.html">Explore Screening Intelligence Lab <span>↗</span></a>
-<a class="button secondary" href="#decoded">Explore Research</a>
-<a class="button secondary" href="#feedback">Share feedback</a>
-          <a class="button secondary" data-track="compass-home-hero" href="/compass/">Explore Compass ↗</a>
-</div>
+<p class="hero-copy">DECiPHERiCS brings together research, technical knowledge, interactive experiments and practical tools. Explore how financial-crime systems work, examine the algorithms behind intelligent decisions and apply ideas through working tools.</p>
+<div class="hero-actions"><a class="button primary" href="#research">Explore the research</a><a class="button secondary" data-track="master-home-screening-lab" href="/labs/screening-parse-lab.html">Open Screening Intelligence Lab ↗</a><a class="button secondary" data-track="master-home-compass" href="/compass/">Explore Compass ↗</a></div>
 <div class="hero-note">Research <i></i> Build <i></i> Apply <i></i> Improve</div>
 </div>
 <aside aria-label="Illustrative financial intelligence network visualisation" class="hero-visual">
@@ -494,13 +510,12 @@ footer{border-top:1px solid var(--line)}
 </aside>
 </div>
 </div>
-</section>
-<section class="latest-lab" id="latest">
+</section><section class="latest-lab" id="latest">
 <div class="wrap">
 <div class="section-head" style="margin-bottom:26px;">
-<div class="kicker">Latest / Lab updates</div>
-<h2>What’s new in the lab.</h2>
-<p class="lead">New research publications and practical workbenches from DECiPHERiCS.</p>
+<div class="kicker">Latest / Research &amp; lab updates</div>
+<h2>Recent work from the lab.</h2>
+<p class="lead">The latest publication, algorithm research and practical workbench activity.</p>
 </div>
 <div class="latest-grid">
 <article class="latest-item" id="latestResearchCard">
@@ -523,10 +538,8 @@ footer{border-top:1px solid var(--line)}
 <a class="article-link" href="/Algorithm/index.html">Explore the Algorithm Intelligence library ↗</a>
 <a class="article-link" href="/labs/screening-parse-lab.html#learn/ngl">Try N-gram &amp; Inverted Index Lab ↗</a></article></div>
 </div>
-</section>
-<section class="mission" id="mission">
-<div class="wrap">
-<div class="kicker">01 / Why this lab exists</div>
+</section><section class="foundation" id="foundation"><span class="anchor-alias" id="approach"></span><span class="anchor-alias" id="about"></span><span class="anchor-alias" id="mission"></span><div class="wrap"><div class="wrap">
+<div class="kicker">01 / Foundation · Why DECiPHERiCS exists</div>
 <div class="mission-intro">
 <p class="mission-statement">Understand systems. Apply intelligence. Make ideas useful.</p>
 <div>
@@ -542,12 +555,9 @@ footer{border-top:1px solid var(--line)}
 <article class="mission-pillar"><b>04</b><h3>Contribute</h3><p>Share ideas, challenge findings, suggest experiments and help expand the collective knowledge base.</p></article>
 </div>
 <div class="contribute-note"><strong>Built to be challenged:</strong> Suggest a research question, question an assumption, share a use case or point out where an experiment falls short. Critical feedback is part of the research process.</div>
-</div>
-</section>
-<section id="about">
-<div class="wrap intro-grid">
+</div><div class="wrap intro-grid">
 <div>
-<div class="kicker">02 / The lab</div>
+<div class="kicker">Foundation / Principles</div>
 <p class="statement">Intelligence becomes useful when it connects data, technology, decisions and the people responsible for outcomes.</p>
 </div>
 <div>
@@ -559,11 +569,21 @@ footer{border-top:1px solid var(--line)}
 <div class="principle"><b>03</b><div><strong>Engineering with context</strong><span>Connect algorithms to real payment, customer and compliance workflows.</span></div></div>
 </div>
 </div>
+</div><div class="wrap">
+<div class="section-head">
+<div class="kicker">Foundation / Research method</div>
+<h2>From question to evidence.</h2>
+<p class="lead">The lab follows an experiment-led approach: understand the problem, build a testable method, measure the outcome and document what the evidence does—and does not—show.</p>
 </div>
-</section>
-<section class="capabilities" id="intelligence"><span id="capabilities"></span>
+<div class="steps">
+<div class="step"><small>STEP 01</small><h3>Frame the problem</h3><p>Define the financial-crime use case, data assumptions and decision objective.</p></div>
+<div class="step"><small>STEP 02</small><h3>Build the experiment</h3><p>Create a prototype, dataset or workflow that makes the hypothesis testable.</p></div>
+<div class="step"><small>STEP 03</small><h3>Measure &amp; challenge</h3><p>Evaluate performance, edge cases, operational trade-offs and failure modes.</p></div>
+<div class="step"><small>STEP 04</small><h3>Explain the findings</h3><p>Publish the method, results, limitations and lessons for further investigation.</p></div>
+</div>
+</div></div></section><section class="capabilities" id="intelligence"><span id="capabilities"></span>
 <div class="wrap"><div class="section-head">
-<div class="kicker">01 / The DECiPHERiCS platform</div>
+<div class="kicker">02 / The intelligence stack</div>
 <h2>Two connected ways to explore applied intelligence.</h2>
 <p class="lead">The platform is organised around a research-led intelligence practice and practical tools. They share a common approach: understand the problem, examine the method and make the result usable.</p>
 </div>
@@ -589,26 +609,10 @@ footer{border-top:1px solid var(--line)}
 <article class="card"><div class="card-num">09 — DATA FOUNDATION</div><h3>Data Engineering &amp; Governance</h3><p>Source quality, ingestion pipelines, provenance, versioning, reproducibility and controlled experimentation.</p><span class="tag">Trustworthy data</span><p class="research-detail">In focus: source quality, ingestion pipelines, provenance, watchlist versioning and reproducible experiments.</p><a class="related-reading" href="#article-003">Related reading: AML Decoded #003 ↗</a><a class="related-reading" href="#article-005">Related reading: AML Decoded #005 ↗</a></article>
 </div>
 </div>
-</section>
-<section class="method" id="approach">
+</section><section class="research" id="research"><div class="wrap"><div class="section-head"><div class="kicker">03 / Research &amp; knowledge</div><h2>Investigate the methods. Publish the evidence.</h2><p class="lead">Research areas, algorithm explainers and technical publications connect the underlying concepts to practical financial-crime and financial-systems applications.</p></div></div><section class="explore-lab research-subsection" data-master-group="research" id="algorithm-intelligence">
 <div class="wrap">
 <div class="section-head">
-<div class="kicker">03 / Our approach</div>
-<h2>From question to evidence.</h2>
-<p class="lead">The lab follows an experiment-led approach: understand the problem, build a testable method, measure the outcome and document what the evidence does—and does not—show.</p>
-</div>
-<div class="steps">
-<div class="step"><small>STEP 01</small><h3>Frame the problem</h3><p>Define the financial-crime use case, data assumptions and decision objective.</p></div>
-<div class="step"><small>STEP 02</small><h3>Build the experiment</h3><p>Create a prototype, dataset or workflow that makes the hypothesis testable.</p></div>
-<div class="step"><small>STEP 03</small><h3>Measure &amp; challenge</h3><p>Evaluate performance, edge cases, operational trade-offs and failure modes.</p></div>
-<div class="step"><small>STEP 04</small><h3>Explain the findings</h3><p>Publish the method, results, limitations and lessons for further investigation.</p></div>
-</div>
-</div>
-</section>
-<section class="explore-lab" id="algorithm-intelligence">
-<div class="wrap">
-<div class="section-head">
-<div class="kicker">Algorithm Intelligence</div>
+<div class="kicker">Algorithm Intelligence / Research library</div>
 <h2>Understand the methods behind intelligent decisions.</h2>
 <p class="lead">A structured collection of algorithm explainers, mathematical foundations and applied experiments for financial-crime technology. Each algorithm entry connects the underlying theory to practical use cases and, where available, an interactive lab.</p>
 </div>
@@ -627,53 +631,10 @@ footer{border-top:1px solid var(--line)}
 </article>
 </div>
 </div>
-</section><section class="explore-lab" id="explore-lab">
+</section><section class="series research-subsection" data-master-group="research" id="decoded">
 <div class="wrap">
 <div class="section-head">
-<div class="kicker">04 / Interactive labs</div>
-<h2>From research to working experiments.</h2>
-<p class="lead">Explore practical workbenches that turn financial-crime research into testable experiments. The Screening Intelligence Lab is available now; additional workbenches will be added as they are developed.</p>
-</div>
-<div class="cards">
-
-<article class="lab-card"><div class="card-num">WORKBENCH 01 · AVAILABLE NOW</div><h3>Screening Intelligence Lab</h3><p>From Payment Message to Screening Decision. Explore ISO 20022 payment parsing, name extraction, normalisation, candidate retrieval, similarity methods and explainable screening outcomes.</p><a class="related-reading" href="/labs/screening-parse-lab.html">Open Screening Intelligence Lab ↗</a></article>
-<article class="lab-card"><div class="card-num">WORKBENCH 02 · IN DEVELOPMENT</div><h3>Payment Intelligence Lab</h3><p>Inspect payment-message structures, party extraction, screening stages and decision traceability across payment flows.</p><span class="tag">Planned workbench</span></article>
-<article class="lab-card"><div class="card-num">WORKBENCH 03 · IN DEVELOPMENT</div><h3>Graph &amp; Behaviour Lab</h3><p>Experiment with entity relationships, transaction networks, behavioural patterns and investigation signals.</p><span class="tag">Planned workbench</span></article>
-</div>
-</div>
-</section>
-<section class="latest-lab" id="tools">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">02 / Tools &amp; workspaces</div>
-      <h2>Practical tools. Built to be used.</h2>
-      <p class="lead">Alongside research and interactive labs, DECiPHERiCS develops focused tools that turn methods and ideas into practical working environments. Compass is the first featured product.</p>
-    </div>
-    <div class="compass-feature">
-      <div>
-        <div class="compass-symbol" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="42" stroke="#075448" stroke-width="3"/><circle cx="48" cy="48" r="30" stroke="#8aa58b" stroke-width="1.6"/><path d="M48 8v10M48 78v10M8 48h10M78 48h10" stroke="#075448" stroke-width="3" stroke-linecap="round"/><path d="M65 27L53 53L27 69L43 43Z" fill="#168477" stroke="#075448" stroke-width="2" stroke-linejoin="round"/><circle cx="48" cy="48" r="4" fill="#e9ecd8" stroke="#075448" stroke-width="2"/></svg></div>
-        <div class="kicker">Featured product · A DECiPHERiCS product</div>
-        <h3>Compass</h3><p class="compass-tagline">Plan. Navigate. Deliver.</p>
-        <p>A planning and execution workspace to connect annual goals, activities, milestones and delivery roadmaps. Designed for personal planning, professional priorities and project execution.</p>
-        <a class="button primary" data-track="compass-home-launch" href="/compass/">Explore Compass ↗</a>
-      </div>
-      <div class="compass-feature-side"><strong>One plan. Multiple perspectives.</strong><span>Goals and activities</span><span>Calendar and milestones</span><span>Progress and review</span><span>Executive roadmap and Gantt timeline</span><span>Quarterly, swimlane and milestone views</span></div>
-    </div>
-    <div class="cards">
-      <article class="lab-card"><div class="card-num">01 — PLAN</div><h3>Goals &amp; activities</h3><p>Define goals, break them into activities, assign target dates and track progress through a single workspace.</p></article>
-      <article class="lab-card"><div class="card-num">02 — ORGANISE</div><h3>Calendar &amp; milestones</h3><p>View planned work over time, monitor key milestones and understand upcoming commitments.</p></article>
-      <article class="lab-card"><div class="card-num">03 — REVIEW</div><h3>Progress &amp; review</h3><p>Use the overview dashboard and review views to assess completion, upcoming work and delivery progress.</p></article>
-      <article class="lab-card"><div class="card-num">04 — PRESENT</div><h3>Integrated roadmap views</h3><p>Present the same underlying activities through five views: Executive Roadmap, Gantt Timeline, Quarterly Roadmap, Swimlane and Milestone Tracker.</p></article>
-    </div>
-    <p class="lead" style="margin-top:24px">Compass is designed as an independent planning product, with its own product identity and roadmap, developed under the DECiPHERiCS umbrella. Start with a template for a personal year, professional year, project delivery or student academic year. Export JSON backups and CSV data when needed.</p>
-    <p class="research-detail">Data note: Compass currently stores information in the browser's local storage. There is no login, server-side synchronisation, encryption or collaboration. Data remains in that browser and device, so export regular JSON backups from Data &amp; Export.</p>
-    <p class="research-detail">Compass currently stores information in the browser on the device in use. Export regular backups; server synchronisation and collaboration are not currently available.</p>
-  </div>
-</section>
-<section class="series" id="decoded">
-<div class="wrap">
-<div class="section-head">
-<div class="kicker">05 / Knowledge &amp; field notes</div>
+<div class="kicker">Knowledge &amp; field notes / AML Decoded archive</div>
 <h2>Complexity, decoded.</h2>
 <p class="lead">AML Decoded is the technical publication stream connected to the lab. Search the growing archive by article number, topic or keyword, and follow each link to the complete publication on LinkedIn.</p>
 </div>
@@ -810,11 +771,49 @@ footer{border-top:1px solid var(--line)}
 <p class="article-note">Publication dates are shown where recorded. These are summaries, not full reproductions; each complete article opens on LinkedIn.</p>
 <p class="disclaimer">DECiPHERiCS is an independent research and experimentation initiative. Demonstrations and synthetic datasets are educational and do not constitute production AML controls, regulatory advice or validated detection performance.</p>
 </div>
-</section>
-<section class="feedback" id="feedback">
+</section></section><section class="explore-lab" id="labs"><span class="anchor-alias" id="explore-lab"></span>
 <div class="wrap">
 <div class="section-head">
-<div class="kicker">06 / Feedback &amp; collaboration</div>
+<div class="kicker">04 / Experiments &amp; interactive labs</div>
+<h2>From research to working experiments.</h2>
+<p class="lead">Explore practical workbenches that turn financial-crime research into testable experiments. The Screening Intelligence Lab is available now; additional workbenches will be added as they are developed.</p>
+</div>
+<div class="cards">
+<article class="lab-card"><div class="card-num">WORKBENCH 01 · AVAILABLE NOW</div><h3>Screening Intelligence Lab</h3><p>From Payment Message to Screening Decision. Explore ISO 20022 payment parsing, name extraction, normalisation, candidate retrieval, similarity methods and explainable screening outcomes.</p><a class="related-reading" href="/labs/screening-parse-lab.html">Open Screening Intelligence Lab ↗</a></article>
+<article class="lab-card"><div class="card-num">WORKBENCH 02 · IN DEVELOPMENT</div><h3>Payment Intelligence Lab</h3><p>Inspect payment-message structures, party extraction, screening stages and decision traceability across payment flows.</p><span class="tag">Planned workbench</span></article>
+<article class="lab-card"><div class="card-num">WORKBENCH 03 · IN DEVELOPMENT</div><h3>Graph &amp; Behaviour Lab</h3><p>Experiment with entity relationships, transaction networks, behavioural patterns and investigation signals.</p><span class="tag">Planned workbench</span></article>
+</div>
+</div>
+</section><section class="latest-lab" id="tools">
+<div class="wrap">
+<div class="section-head">
+<div class="kicker">05 / Tools &amp; workspaces</div>
+<h2>Practical tools. Built to be used.</h2>
+<p class="lead">Alongside research and interactive labs, DECiPHERiCS develops focused tools that turn methods and ideas into practical working environments. Compass is the first featured product.</p>
+</div>
+<div class="compass-feature">
+<div>
+<div aria-hidden="true" class="compass-symbol"><svg fill="none" viewbox="0 0 96 96"><circle cx="48" cy="48" r="42" stroke="#075448" stroke-width="3"></circle><circle cx="48" cy="48" r="30" stroke="#8aa58b" stroke-width="1.6"></circle><path d="M48 8v10M48 78v10M8 48h10M78 48h10" stroke="#075448" stroke-linecap="round" stroke-width="3"></path><path d="M65 27L53 53L27 69L43 43Z" fill="#168477" stroke="#075448" stroke-linejoin="round" stroke-width="2"></path><circle cx="48" cy="48" fill="#e9ecd8" r="4" stroke="#075448" stroke-width="2"></circle></svg></div>
+<div class="kicker">Featured product · A DECiPHERiCS product</div>
+<h3>Compass</h3><p class="compass-tagline">Plan. Navigate. Deliver.</p>
+<p>A planning and execution workspace to connect annual goals, activities, milestones and delivery roadmaps. Designed for personal planning, professional priorities and project execution.</p>
+<a class="button primary" data-track="compass-home-launch" href="/compass/">Explore Compass ↗</a>
+</div>
+<div class="compass-feature-side"><strong>One plan. Multiple perspectives.</strong><span>Goals and activities</span><span>Calendar and milestones</span><span>Progress and review</span><span>Executive roadmap and Gantt timeline</span><span>Quarterly, swimlane and milestone views</span></div>
+</div>
+<div class="cards">
+<article class="lab-card"><div class="card-num">01 — PLAN</div><h3>Goals &amp; activities</h3><p>Define goals, break them into activities, assign target dates and track progress through a single workspace.</p></article>
+<article class="lab-card"><div class="card-num">02 — ORGANISE</div><h3>Calendar &amp; milestones</h3><p>View planned work over time, monitor key milestones and understand upcoming commitments.</p></article>
+<article class="lab-card"><div class="card-num">03 — REVIEW</div><h3>Progress &amp; review</h3><p>Use the overview dashboard and review views to assess completion, upcoming work and delivery progress.</p></article>
+<article class="lab-card"><div class="card-num">04 — PRESENT</div><h3>Integrated roadmap views</h3><p>Present the same underlying activities through five views: Executive Roadmap, Gantt Timeline, Quarterly Roadmap, Swimlane and Milestone Tracker.</p></article>
+</div>
+<p class="lead" style="margin-top:24px">Compass is designed as an independent planning product, with its own product identity and roadmap, developed under the DECiPHERiCS umbrella. Start with a template for a personal year, professional year, project delivery or student academic year. Export JSON backups and CSV data when needed.</p>
+<p class="research-detail">Data note: Compass currently stores information in the browser's local storage. There is no login, server-side synchronisation, encryption or collaboration. Data remains in that browser and device, so export regular JSON backups from Data &amp; Export.</p>
+<p class="research-detail">Compass currently stores information in the browser on the device in use. Export regular backups; server synchronisation and collaboration are not currently available.</p>
+</div>
+</section><section class="participate" id="participate"><div class="wrap"><div class="wrap">
+<div class="section-head">
+<div class="kicker">06 / Participate · Feedback &amp; collaboration</div>
 <h2>Help challenge the work.</h2>
 <p class="lead">DECiPHERiCS is at an early stage. The aim is to build a useful research and experimentation space, not simply publish content. Honest feedback from practitioners, technologists, researchers and learners will help shape what comes next.</p>
 </div>
@@ -873,13 +872,10 @@ footer{border-top:1px solid var(--line)}
 <p aria-live="polite" class="feedback-status" id="feedbackStatus" role="status"></p>
 </form>
 </div>
-</div>
-</section>
-<section class="contact" id="contact">
-<div class="wrap">
+</div><div class="wrap">
 <div class="contact-box">
 <div>
-<div class="kicker">07 / Connect</div>
+<div class="kicker">Participate / Connect</div>
 <h2>Explore the questions shaping financial-crime technology.</h2>
 </div>
 <div style="display:flex; flex-direction:column; align-items:flex-start; gap:12px;">
@@ -887,9 +883,7 @@ footer{border-top:1px solid var(--line)}
 <a href="mailto:decipherics@gmail.com" style="font-size:14px; color:#315b4d;">decipherics@gmail.com</a>
 </div>
 </div>
-</div>
-</section>
-</main>
+</div></div></section></main>
 <footer>
 <div class="wrap footer-inner">
 <div>© <span id="year"></span> DECiPHERiCS · Applied Intelligence</div>
