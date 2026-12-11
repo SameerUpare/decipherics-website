@@ -379,12 +379,6 @@ footer{border-top:1px solid var(--line)}
   }
 </style>
 <style>
-/* Engagement Intelligence — emerging discipline */
-.engagement-intelligence{background:#f3f4eb}
-.engagement-subtitle{font-size:clamp(19px,2.2vw,25px);font-weight:500;letter-spacing:-.025em;margin:8px 0 12px;color:#31594c}
-.engagement-explore{margin-top:28px;margin-bottom:14px}
-.engagement-cards .card{min-height:230px}
-.engagement-note{max-width:820px;margin:24px 0 0;color:#59685d;font-size:14px;line-height:1.7}
 /* Hybrid Intelligence Lab visual refresh — preserves existing content and integrations */
 :root{--lab-night:#082f2d;--lab-night-2:#10443e;--lab-mint:#b9d9c8;--lab-gold:#dfb36b;--lab-paper:#f5f5eb}
 .hero{min-height:unset;background:radial-gradient(ellipse at 78% 42%,rgba(181,205,171,.28),transparent 35%),linear-gradient(115deg,#eef0e2 0%,#f8f8f1 54%,#e6ecdc 100%);padding:70px 0 76px}
@@ -437,7 +431,7 @@ footer{border-top:1px solid var(--line)}
 <a href="#about">About</a>
 <a href="#capabilities">Research areas</a>
 <a href="#approach">Approach</a>
-<a href="/Algorithm/index.html">Algorithms</a><a href="#decoded">AML Decoded</a><a href="#engagement-intelligence">Engagement Intelligence</a>
+<a href="/Algorithm/index.html">Algorithms</a><a href="#compass">Compass</a><a href="#decoded">AML Decoded</a>
 <a href="#feedback">Feedback</a>
 <a class="nav-cta" href="#explore-lab">Explore Lab</a>
 </div>
@@ -457,6 +451,7 @@ footer{border-top:1px solid var(--line)}
 <a class="button primary" data-track="screening-lab" href="/labs/screening-parse-lab.html">Explore Screening Intelligence Lab <span>↗</span></a>
 <a class="button secondary" href="#decoded">Explore Research</a>
 <a class="button secondary" href="#feedback">Share feedback</a>
+          <a class="button secondary" data-track="compass-home-hero" href="/compass/">Open DECiPHERiCS Compass ↗</a>
 </div>
 <div class="hero-note">Investigate <i></i> Experiment <i></i> Understand</div>
 </div>
@@ -568,25 +563,6 @@ footer{border-top:1px solid var(--line)}
 </div>
 </div>
 </section>
-<section class="engagement-intelligence" id="engagement-intelligence">
-<div class="wrap">
-<div class="section-head">
-<div class="kicker">Emerging discipline / Engagement Intelligence</div>
-<h2>Engagement Intelligence</h2>
-<h3 class="engagement-subtitle">The Science of Client Relationships &amp; Commercial Outcomes</h3>
-<p class="lead">How organisations manage stakeholders, negotiate commitments, govern client relationships and convert delivery performance into sustainable business value.</p>
-</div>
-<div class="section-head engagement-explore"><div class="kicker">Explore the discipline</div></div>
-<div class="cards engagement-cards">
-<article class="card"><div class="card-num">01 — RELATIONSHIP INTELLIGENCE</div><h3>Relationship Intelligence</h3><p>Understand client expectations, stakeholder priorities, relationship health, trust and the organisational dynamics that shape enterprise relationships.</p><span class="research-status">Developing discipline</span></article>
-<article class="card"><div class="card-num">02 — ENGAGEMENT GOVERNANCE</div><h3>Engagement Governance</h3><p>Structure accountability, decision rights, communication, escalation mechanisms and governance rhythms across complex client engagements.</p><span class="research-status">Developing discipline</span></article>
-<article class="card"><div class="card-num">03 — COMMERCIAL INTELLIGENCE</div><h3>Commercial Intelligence</h3><p>Examine commitments, scope, commercial risks, value realisation and the connection between delivery decisions and business outcomes.</p><span class="research-status">Developing discipline</span></article>
-<article class="card"><div class="card-num">04 — DELIVERY CONFIDENCE</div><h3>Delivery Confidence</h3><p>Assess delivery predictability, execution health, dependencies, risks, release readiness and the evidence behind delivery commitments.</p><span class="research-status">Developing discipline</span></article>
-<article class="card"><div class="card-num">05 — ACCOUNT GROWTH &amp; RETENTION</div><h3>Account Growth &amp; Retention</h3><p>Explore how delivery credibility, relationship strength and demonstrated value contribute to customer retention and sustainable account growth.</p><span class="research-status">Developing discipline</span></article>
-</div>
-<p class="engagement-note">This discipline will grow through research, practical frameworks, assessment models and case-based learning. Its focus is enterprise engagement, not generic project-management advice.</p>
-</div>
-</section>
 <section class="method" id="approach">
 <div class="wrap">
 <div class="section-head">
@@ -632,11 +608,30 @@ footer{border-top:1px solid var(--line)}
 <p class="lead">Explore practical workbenches that turn financial-crime research into testable experiments. The Screening Intelligence Lab is available now; additional workbenches will be added as they are developed.</p>
 </div>
 <div class="cards">
+
 <article class="lab-card"><div class="card-num">WORKBENCH 01 · AVAILABLE NOW</div><h3>Screening Intelligence Lab</h3><p>From Payment Message to Screening Decision. Explore ISO 20022 payment parsing, name extraction, normalisation, candidate retrieval, similarity methods and explainable screening outcomes.</p><a class="related-reading" href="/labs/screening-parse-lab.html">Open Screening Intelligence Lab ↗</a></article>
 <article class="lab-card"><div class="card-num">WORKBENCH 02 · IN DEVELOPMENT</div><h3>Payment Intelligence Lab</h3><p>Inspect payment-message structures, party extraction, screening stages and decision traceability across payment flows.</p><span class="tag">Planned workbench</span></article>
 <article class="lab-card"><div class="card-num">WORKBENCH 03 · IN DEVELOPMENT</div><h3>Graph &amp; Behaviour Lab</h3><p>Experiment with entity relationships, transaction networks, behavioural patterns and investigation signals.</p><span class="tag">Planned workbench</span></article>
 </div>
 </div>
+</section>
+<section class="latest-lab" id="compass">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">DECiPHERiCS Compass · Planning utility</div>
+      <h2>Plan. Navigate. Deliver.</h2>
+      <p class="lead">DECiPHERiCS Compass is a browser-based planning and execution workspace that connects goals, activities, milestones, calendar planning, reviews and roadmap presentations. It is designed to bring planning and delivery visibility into one working view.</p>
+    </div>
+    <div class="cards">
+      <article class="lab-card"><div class="card-num">01 — PLAN</div><h3>Goals &amp; activities</h3><p>Define goals, break them into activities, assign target dates and track progress through a single workspace.</p></article>
+      <article class="lab-card"><div class="card-num">02 — ORGANISE</div><h3>Calendar &amp; milestones</h3><p>View planned work over time, monitor key milestones and understand upcoming commitments.</p></article>
+      <article class="lab-card"><div class="card-num">03 — REVIEW</div><h3>Progress &amp; review</h3><p>Use the overview dashboard and review views to assess completion, upcoming work and delivery progress.</p></article>
+      <article class="lab-card"><div class="card-num">04 — PRESENT</div><h3>Integrated roadmap views</h3><p>Present the same underlying activities through five views: Executive Roadmap, Gantt Timeline, Quarterly Roadmap, Swimlane and Milestone Tracker.</p></article>
+    </div>
+    <p class="lead" style="margin-top:24px">Start with a template for a personal year, professional year, project delivery or student academic year. Export JSON backups and CSV data when needed.</p>
+    <p class="research-detail">Data note: Compass currently stores information in the browser's local storage. There is no login, server-side synchronisation, encryption or collaboration. Data remains in that browser and device, so export regular JSON backups from Data &amp; Export.</p>
+    <div class="hero-actions" style="margin-top:22px"><a class="button primary" data-track="compass-home-launch" href="/compass/">Launch DECiPHERiCS Compass ↗</a></div>
+  </div>
 </section>
 <section class="series" id="decoded">
 <div class="wrap">
