@@ -13,6 +13,31 @@
 @media(max-width:700px){.shell{padding:0 14px}.topinner{height:60px}.brand{font-size:12px}.top-actions .hide-mobile{display:none}.hero{padding:25px 0 18px;align-items:start;flex-direction:column}.layout{display:block;padding-bottom:30px}.sidebar{position:sticky;top:60px;z-index:15;display:flex;overflow:auto;gap:3px;padding:6px;margin-bottom:14px}.navitem{white-space:nowrap;width:auto;padding:9px 10px;font-size:11px}.navitem span{display:none}.side-note{display:none}.months{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.month{min-height:125px;padding:9px}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:22px}.panel{padding:13px}.day{min-height:82px;padding:4px}.event-chip{font-size:8px}.calendar-grid{font-size:10px}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.footer{flex-direction:column}.year-control{align-self:flex-end}}
 @media print{.top,.sidebar,.hero,.toolbar,.no-print,.footer{display:none!important}.shell{max-width:none;padding:0}.layout{display:block}.view{display:none!important}#view-calendar{display:block!important}.panel{box-shadow:none;border:0;padding:0}.calendar-grid .day{min-height:90px;break-inside:avoid}.event-chip{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
+
+/* V2.6 Compass Calendar */
+.calendar-progress-wrap{padding:10px 0 16px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.calendar-progress-meta{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted);margin-bottom:7px}.calendar-progress-meta strong{color:var(--ink)}
+.calendar-progress{height:7px;background:#e8eee4;border-radius:20px;overflow:hidden}.calendar-progress i{display:block;height:100%;background:linear-gradient(90deg,#4e927e,#b6c987);border-radius:20px;width:0}
+.calendar-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.calendar-view-switch{display:flex;gap:0}.calendar-view-switch .btn{border-radius:0}.calendar-view-switch .btn:first-child{border-radius:5px 0 0 5px}.calendar-view-switch .btn:last-child{border-radius:0 5px 5px 0}.calendar-view-switch .btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.calendar-toolbar label{display:flex;align-items:center;gap:6px;margin:0;font-size:10px}.calendar-toolbar select{padding:7px 8px;font-size:11px}.calendar-spacer{flex:1}.calendar-legend{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 14px;font-size:10px;color:var(--muted)}.calendar-legend span{display:inline-flex;align-items:center;gap:5px}.calendar-legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.calendar-year-view{overflow-x:auto;padding-bottom:6px}.year-timeline{min-width:790px}.year-day-head,.year-month-row{display:grid;grid-template-columns:58px repeat(31,minmax(16px,1fr));gap:2px;align-items:stretch}.year-day-head{margin-bottom:4px}.year-day-head .day-label{font-size:8px;text-align:center;color:#849487;padding:3px 0}.year-month-row{margin-bottom:5px;min-height:31px}.year-month-name{font-size:11px;font-weight:850;color:var(--ink);display:flex;align-items:center;letter-spacing:.04em}.year-month-name small{display:block;font-size:7px;color:#89998d;font-weight:600;letter-spacing:.08em}.year-date-cell{position:relative;min-width:0;min-height:30px;border:1px solid #e4eae0;border-radius:2px;background:#fffefb;padding:3px 1px 1px;text-align:center;cursor:pointer;color:#738378;font-size:8px;line-height:1.2}.year-date-cell.weekend{background:#edf1ec}.year-date-cell.empty-date{visibility:hidden;pointer-events:none}.year-date-cell.today{outline:2px solid var(--ink);outline-offset:-2px;color:var(--ink);font-weight:900;background:#dcebe1}.year-date-cell.has-event{box-shadow:inset 0 -4px 0 var(--event-color,#5d9078);font-weight:800;color:#254d40}.year-date-cell.has-event:after{content:"";position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--event-color,#5d9078)}.year-date-cell:hover{border-color:var(--ink);z-index:1}.year-quarter-label{grid-column:1/-1;background:#edf2e9;color:#667d6e;font-size:8px;font-weight:850;letter-spacing:.12em;padding:5px 8px;margin:7px 0 4px;border-radius:3px}
+.calendar-quarter-view{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.quarter-month{border:1px solid var(--line);border-radius:6px;padding:10px;background:#fffefb;min-width:0}.quarter-month h3{font-size:12px;color:var(--ink);margin:0 0 8px}.quarter-mini{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.quarter-mini span{font-size:8px;text-align:center;color:#8a998d;padding:3px 0}.quarter-mini button{border:0;background:transparent;border-radius:3px;font-size:9px;color:#4e6256;padding:5px 0;min-width:0}.quarter-mini button.weekend{background:#edf1ec}.quarter-mini button.today{background:var(--ink);color:white}.quarter-mini button.has-event{box-shadow:inset 0 -3px 0 var(--event-color,#5d9078);font-weight:900}.quarter-mini button:hover{outline:1px solid var(--ink)}
+.calendar-month-view .day.weekend{background:#f0f3ee}.calendar-month-view .day .event-chip{cursor:pointer}.calendar-month-view .day .event-chip.professional,.calendar-year-view .year-date-cell.cat-professional{--event-color:#527b9b}.calendar-month-view .day .event-chip.personal,.calendar-year-view .year-date-cell.cat-personal{--event-color:#c18a42}.calendar-month-view .day .event-chip.learning,.calendar-year-view .year-date-cell.cat-learning{--event-color:#9272ad}.calendar-month-view .day .event-chip.health,.calendar-year-view .year-date-cell.cat-health{--event-color:#b96d63}.calendar-month-view .day .event-chip.family,.calendar-year-view .year-date-cell.cat-family{--event-color:#5d987b}.calendar-year-view .year-date-cell.cat-finance{--event-color:#7e9a42}.calendar-year-view .year-date-cell.cat-other{--event-color:#8b9990}
+@media(max-width:850px){.calendar-quarter-view{grid-template-columns:repeat(2,minmax(0,1fr))}.year-timeline{min-width:720px}}
+@media(max-width:600px){.calendar-quarter-view{grid-template-columns:1fr}.calendar-main-head{align-items:flex-start;flex-direction:column}.calendar-toolbar{align-items:flex-start}.calendar-spacer{display:none}.calendar-toolbar label{width:100%;justify-content:space-between}.calendar-toolbar select{flex:1}.year-timeline{min-width:680px}}
+@page{size:A3 landscape;margin:8mm}
+@media print{
+ body.print-compass-calendar{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.print-compass-calendar .top,body.print-compass-calendar .sidebar,body.print-compass-calendar .hero,body.print-compass-calendar .footer,body.print-compass-calendar .no-print{display:none!important}
+ body.print-compass-calendar .shell{max-width:none!important;width:100%!important;padding:0!important}body.print-compass-calendar .layout{display:block!important;padding:0!important}body.print-compass-calendar .view{display:none!important}body.print-compass-calendar #view-calendar{display:block!important}body.print-compass-calendar .panel{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+ body.print-compass-calendar .calendar-progress-wrap{padding:2mm 0 3mm;margin-bottom:3mm}.calendar-progress{height:2mm}
+ body.print-compass-calendar .calendar-toolbar,body.print-compass-calendar .calendar-help{display:none!important}
+ body.print-compass-calendar .calendar-legend{margin:2mm 0 3mm;font-size:7pt}
+ body.print-compass-calendar .calendar-year-view{overflow:visible!important}.year-timeline{min-width:0!important}.year-day-head,.year-month-row{grid-template-columns:16mm repeat(31,minmax(0,1fr))!important;gap:.6mm!important}.year-month-row{min-height:10mm!important;margin-bottom:1mm!important}.year-month-name{font-size:8pt!important}.year-month-name small{font-size:5pt!important}.year-date-cell{min-height:10mm!important;font-size:6pt!important;padding:1mm 0!important}.year-day-head .day-label{font-size:5pt!important}.year-quarter-label{font-size:6pt!important;margin:1mm 0!important;padding:1mm 2mm!important}
+ body.print-compass-calendar #calendarYearView{display:block!important}body.print-compass-calendar #calendarQuarterView,body.print-compass-calendar #calendarMonthView{display:none!important}.event-chip{font-size:6pt!important}
+}
+
 .tag-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:20px;font-size:10px;font-weight:700;background:#e9eee2;color:#315d46}
 .tag-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
 .day.drag-over{outline:2px dashed #4e8a70;outline-offset:-4px;background:#edf4e9}
@@ -165,7 +190,87 @@
   body.print-year .year-print-footer{display:flex;justify-content:space-between;border-top:.3mm solid #cbd8cc;margin-top:3mm;padding-top:2mm;font-size:7pt;color:#607568}
 }
 
+
+.template-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.template-card{border:1px solid var(--line);border-radius:7px;padding:14px;background:#fffefb}.template-card p{font-size:11px;color:var(--muted);min-height:48px}.my-template{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}.my-template:last-child{border-bottom:0}.my-template-actions{display:flex;gap:7px;flex-wrap:wrap}.template-empty{padding:18px;border:1px dashed var(--line);border-radius:6px;color:var(--muted);font-size:12px}@media(max-width:900px){.template-grid{grid-template-columns:repeat(2,minmax(0,1fr)}}@media(max-width:520px){.template-grid{grid-template-columns:1fr}.my-template{align-items:flex-start;flex-direction:column}}
+
+
+/* V2.6.1 — Shared annual design system */
+.annual-system-panel .panelhead{align-items:flex-start}
+.annual-context{padding:10px 0 12px;border-bottom:1px solid var(--line);margin:0 0 14px}
+.annual-context-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px}
+.annual-context-top strong{font-size:19px;letter-spacing:-.03em;color:var(--ink)}
+.annual-context-top span{font-size:10px;color:var(--muted);font-weight:650}
+.annual-context-track{height:7px;background:#e8eee4;border-radius:20px;overflow:hidden}
+.annual-context-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4e927e,#b6c987);border-radius:20px;transition:width .2s}
+.annual-quarter-band{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:9px}
+.annual-quarter-band span{text-align:center;background:#edf1e8;color:#526b59;border-radius:4px;padding:5px 3px;font-size:8px;font-weight:800;letter-spacing:.07em}
+.annual-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.annual-summary-month{border:1px solid var(--line);background:#fffefb;border-radius:7px;padding:9px;text-align:left;min-width:0;cursor:pointer;display:flex;flex-direction:column;gap:5px;transition:border-color .15s,transform .15s}
+.annual-summary-month:hover{border-color:#6d9a83;transform:translateY(-1px)}
+.annual-summary-month-name{font-size:12px;font-weight:850;text-transform:uppercase;color:var(--ink)}
+.annual-summary-count{font-size:10px;color:var(--muted)}
+.annual-summary-track{height:8px;border-radius:10px;overflow:hidden;background:#edf1e8;display:flex;gap:1px}
+.annual-summary-track i{display:block;height:100%;min-width:3px}
+.annual-summary-track .empty-segment{flex:1;background:#e6ece5}
+.annual-summary-month small{font-size:9px;color:var(--muted)}
+.annual-shared-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:13px}
+.annual-shared-legend span{display:inline-flex;align-items:center;gap:5px;font-size:9px;color:var(--muted)}
+.annual-shared-legend i{display:inline-block;width:8px;height:8px;border-radius:50%}
+.year-context{margin-bottom:13px}
+.calendar-context{padding-bottom:8px;margin-bottom:8px;border:0}
+.calendar-context .annual-context-top strong{font-size:19px}
+.year-panel .year-quarters{margin-bottom:8px}
+.year-panel .annual-month{cursor:pointer;transition:border-color .15s}
+.year-panel .annual-month:hover{border-color:#6d9a83}
+@media(max-width:900px){.annual-summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.annual-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.annual-quarter-band span{font-size:7px}.annual-context-top{align-items:flex-start;flex-direction:column;gap:3px}}
+@media print{
+  .annual-context-track i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
 </style>
+
+<style id="compass-annual-overview-refresh">
+.annual-system-panel{padding:24px!important;background:linear-gradient(145deg,#fffefa 0%,#fbfcf8 100%);border:1px solid #dce5db!important}
+.annual-overview-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:19px;border-bottom:1px solid #e7ece5}
+.annual-overview-heading h2{font-size:25px;line-height:1.15;letter-spacing:-.04em;margin:5px 0 7px;color:#123e34}
+.annual-overview-heading p{margin:0;max-width:540px;line-height:1.5}
+.annual-open-year{white-space:nowrap;display:flex;align-items:center;gap:12px;padding:11px 14px!important;border:1px solid #cbd9ce!important;background:#fff!important;border-radius:8px!important;color:#164c3e!important;font-weight:700}
+.annual-open-year span{font-size:17px}
+.annual-context{padding:16px 0 17px!important;border-bottom:1px solid #e7ece5!important;margin:0 0 18px!important}
+.annual-context-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:9px!important}
+.annual-context-top strong{font-size:23px!important;letter-spacing:-.04em;color:#123e34}
+.annual-context-top span{font-size:11px!important;color:#718078!important;font-weight:600}
+.annual-context-track{height:8px!important;background:#e9eee7!important;border-radius:20px!important;overflow:hidden}
+.annual-context-track i{display:block;height:100%;background:linear-gradient(90deg,#0c6654,#9fbd82)!important;border-radius:20px}
+.annual-summary-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 11px}
+.annual-summary-intro strong{font-size:13px;color:#23483c}
+.annual-summary-intro span{font-size:10px;color:#839087}
+.annual-summary-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px!important}
+.annual-quarter-block{min-width:0;border:1px solid #e1e8df;border-radius:10px;background:#fff;padding:13px}
+.annual-quarter-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;padding:0 1px}
+.annual-quarter-heading span:first-child{font-size:9px;font-weight:850;letter-spacing:.12em;color:#597468}
+.annual-quarter-heading span:last-child{font-size:9px;color:#98a39b}
+.annual-quarter-months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.annual-summary-month{appearance:none!important;-webkit-appearance:none!important;width:100%;min-width:0;min-height:112px;display:flex!important;flex-direction:column;align-items:stretch;gap:8px!important;padding:11px!important;border:1px solid #e7ece5!important;border-radius:8px!important;background:#fbfcf9!important;text-align:left!important;color:#29483d!important;font:inherit!important;cursor:pointer;box-shadow:none!important;transition:background .15s,border-color .15s,transform .15s}
+.annual-summary-month:hover{background:#f3f8f2!important;border-color:#a8c1ad!important;transform:translateY(-2px)}
+.annual-card-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.annual-summary-month-name{font-size:13px;font-weight:800;letter-spacing:-.02em;color:#183f34}
+.annual-card-arrow{font-size:12px;color:#91a49a;opacity:.8}
+.annual-card-count{font-size:10px;color:#718078;line-height:1.3}
+.annual-summary-track{height:7px!important;min-height:7px;display:flex!important;overflow:hidden;background:#edf1eb!important;border-radius:20px!important;gap:1px!important;margin-top:auto}
+.annual-summary-track i{display:block;height:100%;min-width:3px}
+.annual-summary-track .empty-segment{width:100%;background:#edf1eb}
+.annual-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:9px;color:#829087}
+.annual-card-bottom span:last-child{font-weight:750;color:#527363}
+.annual-shared-legend{display:flex!important;align-items:center;flex-wrap:wrap;gap:10px 17px!important;margin-top:16px!important;padding-top:13px;border-top:1px solid #e8ede6}
+.annual-shared-legend span{display:inline-flex!important;align-items:center;gap:6px!important;font-size:10px!important;color:#718078!important}
+.annual-shared-legend i{width:8px!important;height:8px!important;border-radius:50%;display:inline-block}
+@media(max-width:900px){.annual-summary-grid{grid-template-columns:1fr!important}.annual-quarter-months{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.annual-system-panel{padding:16px!important}.annual-overview-heading{flex-direction:column}.annual-open-year{width:100%;justify-content:space-between}.annual-quarter-months{grid-template-columns:1fr}.annual-summary-month{min-height:94px}.annual-context-top{align-items:flex-start;flex-direction:column;gap:4px}.annual-summary-intro{align-items:flex-start;flex-direction:column;gap:3px}}
+@media print{.annual-quarter-block,.annual-summary-month{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+
 </head>
 <body>
 <header class="top"><div class="shell topinner">
@@ -194,7 +299,16 @@
           <div class="stat"><strong id="statDone">0%</strong><span>Completion rate</span><div class="progress"><i id="statProgress" style="width:0%"></i></div></div>
           <div class="stat"><strong id="statUpcoming">0</strong><span>Upcoming in 30 days</span></div>
         </div>
-        <div class="panel"><div class="panelhead"><div><div class="kicker">The big picture</div><h2 id="overviewTitle">Your year at a glance</h2></div><button class="btn" data-goto="calendar">Open calendar →</button></div><div class="months" id="yearMonths"></div><div class="legend" style="margin-top:14px"><span><i class="dot" style="background:#5d9078"></i>Personal</span><span><i class="dot" style="background:#527b9b"></i>Professional</span><span><i class="dot" style="background:#b47c35"></i>Learning</span><span><i class="dot" style="background:#a85c54"></i>Health & wellbeing</span></div></div>
+        <div class="panel annual-system-panel">
+          <div class="annual-overview-heading">
+            <div><div class="kicker">THE BIG PICTURE</div><h2 id="overviewTitle">2027 · Annual overview</h2><p class="muted small">A clear view of what is planned, when it happens and how the year is progressing.</p></div>
+            <button class="btn annual-open-year" data-goto="year">Explore year at a glance <span>→</span></button>
+          </div>
+          <div class="annual-context overview-context"><div class="annual-context-top"><strong id="overviewYearLabel">2027</strong><span id="overviewProgressText">Annual progress</span></div><div class="annual-context-track"><i id="overviewProgressBar"></i></div></div>
+          <div class="annual-summary-intro"><strong>Year plan</strong><span>Choose a month to open its calendar</span></div>
+          <div class="annual-summary-grid" id="yearMonths"></div>
+          <div class="annual-shared-legend" id="overviewLegend"></div>
+        </div>
         <div class="panel"><div class="panelhead"><h2>Next up</h2><button class="btn" data-goto="activities">View all</button></div><div id="upcomingList"></div></div>
       </section>
       <section class="view" id="view-year">
@@ -207,6 +321,7 @@
             </div>
             <div class="year-print-brand">DECiPHERiCS COMPASS <span>Plan. Navigate. Deliver.</span></div>
           </div>
+          <div class="annual-context year-context"><div class="annual-context-top"><strong id="yearContextLabel">2027</strong><span id="yearContextProgress">Annual progress</span></div><div class="annual-context-track"><i id="yearContextProgressBar"></i></div></div>
           <div class="toolbar no-print year-tools">
             <button class="btn" id="yearViewPrev">← Previous year</button>
             <strong id="yearViewLabel"></strong>
@@ -217,6 +332,7 @@
             <span>Q1 · JAN–MAR</span><span>Q2 · APR–JUN</span><span>Q3 · JUL–SEP</span><span>Q4 · OCT–DEC</span>
           </div>
           <div class="annual-strip" id="annualStrip" aria-label="January to December annual overview"></div>
+          <div class="annual-shared-legend" id="yearViewLegend"></div>
           <div class="year-print-footer">
             <span>DECiPHERiCS Compass</span>
             <span>Plan. Navigate. Deliver.</span>
@@ -225,9 +341,31 @@
         </div>
       </section>
       <section class="view" id="view-calendar">
-        <div class="panel">
-          <div class="calendar-head"><div><div class="kicker">Time view</div><h2 id="calendarTitle">January 2027</h2></div><div class="toolbar no-print"><button class="btn" id="calPrev">←</button><select id="monthSelect" aria-label="Select month"></select><button class="btn" id="calNext">→</button><button class="btn" id="todayBtn">Today</button><button class="btn primary" id="addEventFromCal">＋ Event</button></div></div>
-          <div class="calendar-grid" id="calendarGrid"></div><p class="muted small">Select any date to add an activity. Select an event to edit it.</p>
+        <div class="panel compass-calendar-panel">
+          <div class="calendar-head calendar-main-head">
+            <div><div class="kicker">Plan your time</div><h2 id="calendarTitle">2027 Calendar</h2><p class="muted small" id="calendarSubtitle">A year of plans, events and milestones.</p></div>
+            <div class="toolbar no-print"><button class="btn" id="calPrev" aria-label="Previous period">←</button><button class="btn" id="calToday">Today</button><button class="btn" id="calNext" aria-label="Next period">→</button><button class="btn primary" id="addEventFromCal">＋ Add event</button></div>
+          </div>
+          <div class="annual-context calendar-context"><div class="annual-context-top"><strong id="calendarContextYear">2027</strong><span id="calendarContextCaption">Annual planning calendar</span></div></div>
+          <div class="calendar-progress-wrap">
+            <div class="calendar-progress-meta"><strong id="calendarProgressText">Day 1 of 365</strong><span id="calendarProgressPercent">0% of year elapsed</span></div>
+            <div class="calendar-progress"><i id="calendarProgressBar"></i></div>
+          </div>
+          <div class="calendar-toolbar no-print">
+            <div class="calendar-view-switch" role="group" aria-label="Calendar view">
+              <button class="btn active" data-calendar-mode="year">Year</button><button class="btn" data-calendar-mode="quarter">Quarter</button><button class="btn" data-calendar-mode="month">Month</button>
+            </div>
+            <label class="calendar-quarter-select" id="calendarQuarterWrap">Quarter <select id="calendarQuarter"><option value="0">Q1 · Jan–Mar</option><option value="1">Q2 · Apr–Jun</option><option value="2">Q3 · Jul–Sep</option><option value="3">Q4 · Oct–Dec</option></select></label>
+            <label class="calendar-month-select" id="calendarMonthWrap">Month <select id="monthSelect"></select></label>
+            <span class="calendar-spacer"></span>
+            <label class="calendar-filter-label">Category <select id="calendarCategoryFilter"><option value="">All categories</option><option>Personal</option><option>Professional</option><option>Learning</option><option>Health</option><option>Family</option><option>Finance</option><option>Other</option></select></label>
+            <button class="btn" id="printCalendarA3">Print / Save A3 PDF</button>
+          </div>
+          <div class="calendar-legend" id="calendarLegend"></div>
+          <div id="calendarYearView" class="calendar-year-view"></div>
+          <div id="calendarQuarterView" class="calendar-quarter-view" hidden></div>
+          <div id="calendarMonthView" class="calendar-month-view" hidden><div class="calendar-grid" id="calendarGrid"></div></div>
+          <p class="muted small no-print calendar-help">Select a day to add an event. Select an event to edit it. Drag an event in Month view to reschedule it. Calendar entries are linked to Compass activities and milestones.</p>
         </div>
       </section>
       <section class="view" id="view-goals">
@@ -262,7 +400,7 @@
       </section>
 
       <section class="view" id="view-templates">
-        <div class="panel"><div class="kicker">Start with a framework</div><h2 style="margin:5px 0 8px">Planning templates</h2><p class="muted">Load a starter framework into this browser. Existing goals and activities are retained; template items are added to your plan.</p>
+        <div class="panel"><div class="panelhead"><div><div class="kicker">Start with a framework</div><h2 style="margin:5px 0 8px">Planning templates</h2><p class="muted">Use a starter framework or create reusable templates from your own plans.</p></div><button class="btn primary" id="savePlanTemplate">＋ Create template</button></div>
           <div class="template-grid">
             <div class="template-card"><h3>Personal year</h3><p>Life priorities, family, health, learning and personal milestones.</p><button class="btn primary" data-template="personal">Use template</button></div>
             <div class="template-card"><h3>Professional year</h3><p>Career outcomes, delivery priorities, stakeholder engagement and development.</p><button class="btn primary" data-template="professional">Use template</button></div>
@@ -270,6 +408,7 @@
             <div class="template-card"><h3>Student academic year</h3><p>Learning goals, study blocks, assignments and exam preparation.</p><button class="btn primary" data-template="student">Use template</button></div>
           </div>
         </div>
+        <div class="panel"><div class="panelhead"><div><div class="kicker">Your reusable frameworks</div><h2>My templates</h2><p class="muted small">Templates you create are saved in this browser and can be reused for another year or plan.</p></div></div><div id="myTemplatesList"></div></div>
         <div class="panel"><div class="kicker">Personalise your calendar</div><h2 style="margin:5px 0 8px">India public holidays</h2><p class="muted">Show a starter set of fixed-date national observances. This is not a complete central or state government holiday calendar; movable religious and state-specific holidays should be added from your official annual notification.</p><label class="taskcheck"><input type="checkbox" id="showHolidays" checked> Show fixed-date national observances</label><p class="small muted">Republic Day · Independence Day · Gandhi Jayanti · Christmas</p></div>
       </section>
       <section class="view" id="view-settings">
@@ -314,14 +453,15 @@
 <div><label for="goalProgress">Progress (%)</label><input id="goalProgress" type="number" min="0" max="100" value="0"></div>
 <div class="full"><label for="goalNotes">Notes</label><textarea id="goalNotes"></textarea></div>
 </div><div class="modalactions"><button type="button" class="btn danger" id="deleteGoal" style="display:none">Delete</button><div style="margin-left:auto;display:flex;gap:8px"><button type="button" class="btn" id="cancelGoal">Cancel</button><button class="btn primary">Save goal</button></div></div><input type="hidden" id="goalId"></form></div></div>
+<div class="modalback" id="templateModalBack"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="templateModalTitle"><div class="modalhead"><h2 id="templateModalTitle">Create reusable template</h2><button class="close" id="templateModalClose" type="button">×</button></div><form id="templateForm"><div class="formgrid"><div class="full"><label for="templateName">Template name *</label><input id="templateName" required maxlength="70" placeholder="e.g. My annual planning framework"></div><div class="full"><label for="templateDescription">Description</label><textarea id="templateDescription" maxlength="240" placeholder="What is this template useful for?"></textarea></div><div class="full"><label class="taskcheck"><input type="checkbox" id="templateIncludeGoals" checked> Include goals and objectives</label><label class="taskcheck"><input type="checkbox" id="templateIncludeActivities" checked> Include activities and milestones for the selected year</label><p class="small muted">A reusable structure is saved. Completion status and actual dates are reset when the template is applied.</p></div></div><div class="modalactions"><span></span><div style="margin-left:auto;display:flex;gap:8px"><button type="button" class="btn" id="templateCancel">Cancel</button><button type="submit" class="btn primary">Save template</button></div></div></form></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 (()=>{
 "use strict";
 const KEY="decipherics.annualPlanner.v1";
 const $=id=>document.getElementById(id);
-const today=new Date(); let year=today.getFullYear(), month=today.getMonth(), activeView="dashboard";
-const blank=()=>({activities:[],goals:[],reviews:{}});
+const today=new Date(); let year=today.getFullYear(), month=today.getMonth(), activeView="dashboard", calendarMode="year", calendarQuarter=Math.floor(today.getMonth()/3);
+const blank=()=>({activities:[],goals:[],reviews:{},userTemplates:[]});
 let data=load();
 function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){return blank()}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
@@ -331,7 +471,7 @@ function dateStr(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart
 function fmt(s){if(!s)return "—";return new Date(s+"T12:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}
 function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2400)}
 function activitiesForMonth(y,m){return data.activities.filter(a=>{let s=new Date((a.start||"")+"T12:00:00"),e=new Date((a.end||a.start||"")+"T12:00:00");return s<=new Date(y,m+1,0)&&e>=new Date(y,m,1)})}
-function switchView(v){activeView=v;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+v));document.querySelectorAll(".navitem").forEach(x=>x.classList.toggle("active",x.dataset.view===v));if(v==="calendar")renderCalendar();if(v==="year")renderYearView();if(v==="review")renderReview();window.scrollTo({top:0,behavior:"smooth"})}
+function switchView(v){activeView=v;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+v));document.querySelectorAll(".navitem").forEach(x=>x.classList.toggle("active",x.dataset.view===v));if(v==="calendar")renderCalendarView();if(v==="year")renderYearView();if(v==="templates")renderUserTemplates();if(v==="review")renderReview();window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll(".navitem").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
 document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.goto)));
 $("yearInput").value=year;
@@ -428,30 +568,60 @@ $("ganttScale").addEventListener("change",()=>{$("ganttMonthWrap").hidden=$("gan
 $("ganttToday").onclick=()=>{$("ganttMonth").value=today.getMonth();$("ganttScale").value="week";$("ganttMonthWrap").hidden=false;renderRoadmap()};
 
 
-function renderAll(){renderDashboard();renderGoals();renderActivities();renderCalendar();renderRoadmap();if(activeView==="year")renderYearView();if(activeView==="review")renderReview()}
+function renderAll(){renderDashboard();renderGoals();renderActivities();renderCalendarView();renderRoadmap();if(activeView==="year")renderYearView();if(activeView==="templates")renderUserTemplates();if(activeView==="review")renderReview()}
 function renderDashboard(){
-$("overviewTitle").textContent=`${year} at a glance`;
-const goals=data.goals.filter(g=>!g.target||g.target.slice(0,4)==String(year));
-const acts=data.activities.filter(a=>(a.start||"").slice(0,4)==String(year));
-const done=acts.filter(a=>a.status==="Completed").length,rate=acts.length?Math.round(done/acts.length*100):0;
-$("statGoals").textContent=goals.length;$("statEvents").textContent=acts.length;$("statDone").textContent=rate+"%";$("statProgress").style.width=rate+"%";
-const now=dateStr(today),limit=dateStr(new Date(today.getFullYear(),today.getMonth(),today.getDate()+30));
-$("statUpcoming").textContent=data.activities.filter(a=>a.status!=="Completed"&&a.start>=now&&a.start<=limit).length;
-const months=$("yearMonths");months.innerHTML="";
-for(let m=0;m<12;m++){let first=new Date(year,m,1),days=new Date(year,m+1,0).getDate(),offset=first.getDay(),items=activitiesForMonth(year,m);
-let cell=`<div class="month" data-month="${m}"><div class="monthhead"><span class="monthname">${first.toLocaleString(undefined,{month:"long"})}</span><span class="monthcount">${items.length} item${items.length===1?"":"s"}</span></div><div class="mini-days">${["S","M","T","W","T","F","S"].map(x=>`<span>${x}</span>`).join("")}`;
-for(let i=0;i<offset;i++)cell+=`<b class="dim"></b>`;
-for(let d=1;d<=days;d++){let ds=dateStr(new Date(year,m,d)),has=items.some(a=>a.start<=ds&&(a.end||a.start)>=ds),isToday=ds===dateStr(today);cell+=`<b class="${isToday?"today":has?"has":""}">${d}</b>`}
-cell+="</div></div>";months.insertAdjacentHTML("beforeend",cell)}
-months.querySelectorAll(".month").forEach(el=>el.onclick=()=>{month=Number(el.dataset.month);switchView("calendar")});
-const upcoming=data.activities.filter(a=>a.start>=dateStr(today)&&a.status!=="Completed").sort((a,b)=>a.start.localeCompare(b.start)).slice(0,5);
-$("upcomingList").innerHTML=upcoming.length?upcoming.map(a=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><div><strong>${esc(a.title)}</strong><div class="small muted">${fmt(a.start)} · ${esc(a.category)}</div></div><span class="pill">${esc(a.status)}</span></div>`).join(""):`<div class="empty">No upcoming activities. Add a goal or schedule your first activity.</div>`;
-}
+  $("overviewTitle").textContent=`${year} · Annual overview`;
+  const goals=data.goals.filter(g=>!g.target||g.target.slice(0,4)===String(year));
+  const acts=data.activities.filter(a=>(a.start||"").slice(0,4)===String(year)||(a.end||"").slice(0,4)===String(year));
+  const done=acts.filter(a=>a.status==="Completed").length,rate=acts.length?Math.round(done/acts.length*100):0;
+  $("statGoals").textContent=goals.length;$("statEvents").textContent=acts.length;$("statDone").textContent=rate+"%";$("statProgress").style.width=rate+"%";
+  const now=dateStr(today),limit=dateStr(new Date(today.getFullYear(),today.getMonth(),today.getDate()+30));
+  $("statUpcoming").textContent=data.activities.filter(a=>a.status!=="Completed"&&a.start>=now&&a.start<=limit).length;
 
+  const yearStart=new Date(year,0,1),yearEnd=new Date(year+1,0,1),days=Math.round((yearEnd-yearStart)/86400000);
+  let progressLabel="",pct=0;
+  if(year<today.getFullYear()){pct=100;progressLabel=`${days} days completed · Year ended`}
+  else if(year>today.getFullYear()){const until=Math.ceil((yearStart-new Date(today.getFullYear(),today.getMonth(),today.getDate()))/86400000);progressLabel=`Starts in ${until} days · ${days}-day year`}
+  else {const elapsed=Math.max(1,Math.min(days,Math.floor((today-yearStart)/86400000)+1));pct=Math.round(elapsed/days*100);progressLabel=`Day ${elapsed} of ${days} · ${pct}% elapsed`}
+  $("overviewYearLabel").textContent=String(year);
+  $("overviewProgressText").textContent=progressLabel;
+  $("overviewProgressBar").style.width=pct+"%";
+
+  const colors={Personal:"#c18a42",Professional:"#527b9b",Learning:"#9272ad",Health:"#b96d63",Family:"#5d987b",Finance:"#7e9a42",Other:"#8b9990"};
+  const categories=Object.keys(colors), host=$("yearMonths");host.innerHTML="";
+  const quarterNames=["Q1 · JANUARY — MARCH","Q2 · APRIL — JUNE","Q3 · JULY — SEPTEMBER","Q4 · OCTOBER — DECEMBER"];
+  for(let q=0;q<4;q++){
+    let cards="";
+    for(let m=q*3;m<q*3+3;m++){
+      const items=activitiesForMonth(year,m),completed=items.filter(a=>a.status==="Completed").length;
+      const counts=categories.map(c=>({name:c,count:items.filter(a=>a.category===c).length,color:colors[c]})).filter(x=>x.count);
+      const total=counts.reduce((n,x)=>n+x.count,0);
+      const segments=counts.map(x=>`<i style="width:${total?x.count/total*100:0}%;background:${x.color}" title="${x.name}: ${x.count}"></i>`).join("");
+      const monthName=new Date(year,m,1).toLocaleString(undefined,{month:"long"});
+      cards+=`<button class="annual-summary-month" data-month="${m}" type="button" aria-label="Open ${monthName} ${year} calendar">
+        <span class="annual-card-top"><span class="annual-summary-month-name">${monthName}</span><span class="annual-card-arrow">↗</span></span>
+        <span class="annual-card-count">${items.length} ${items.length===1?"planned item":"planned items"}</span>
+        <span class="annual-summary-track">${segments||'<i class="empty-segment"></i>'}</span>
+        <span class="annual-card-bottom"><span>${completed} completed</span><span>${items.length?Math.round(completed/items.length*100):0}%</span></span>
+      </button>`;
+    }
+    host.insertAdjacentHTML("beforeend",`<section class="annual-quarter-block"><div class="annual-quarter-heading"><span>${quarterNames[q]}</span><span>${data.activities.filter(a=>{const d=a.start||"";const e=a.end||d;return (d.slice(0,4)===String(year)||e.slice(0,4)===String(year))&&Math.floor((new Date(d+"T12:00:00").getMonth())/3)===q}).length} activities</span></div><div class="annual-quarter-months">${cards}</div></section>`);
+  }
+  host.querySelectorAll("[data-month]").forEach(el=>el.onclick=()=>{month=Number(el.dataset.month);calendarMode="month";switchView("calendar")});
+  $("overviewLegend").innerHTML=categories.map(c=>`<span><i style="background:${colors[c]}"></i>${c}</span>`).join("");
+  const upcoming=data.activities.filter(a=>a.start>=dateStr(today)&&a.status!=="Completed").sort((a,b)=>a.start.localeCompare(b.start)).slice(0,5);
+  $("upcomingList").innerHTML=upcoming.length?upcoming.map(a=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><div><strong>${esc(a.title)}</strong><div class="small muted">${fmt(a.start)} · ${esc(a.category)}</div></div><span class="pill">${esc(a.status)}</span></div>`).join(""):`<div class="empty">No upcoming activities. Add a goal or schedule your first activity.</div>`;
+}
 function renderYearView(){
   $("yearViewTitle").textContent=`${year} at a glance`;
+  const yearStart=new Date(year,0,1),yearDays=Math.round((new Date(year+1,0,1)-yearStart)/86400000);
+  const yearElapsed=year<today.getFullYear()?yearDays:year>today.getFullYear()?0:Math.max(0,Math.min(yearDays,Math.floor((today-yearStart)/86400000)+1));
+  const yearPct=Math.round(yearElapsed/yearDays*100);
+  $("yearContextLabel").textContent=String(year);$("yearContextProgress").textContent=`${yearElapsed} of ${yearDays} days · ${yearPct}% elapsed`;$("yearContextProgressBar").style.width=yearPct+"%";
+
   $("yearViewLabel").textContent=String(year);
   $("yearPrintFooter").textContent=`Annual overview · ${year}`;
+  $("yearViewLegend").innerHTML=["Personal","Professional","Learning","Health","Family","Finance","Other"].map(c=>`<span><i style="background:${({Personal:"#c18a42",Professional:"#527b9b",Learning:"#9272ad",Health:"#b96d63",Family:"#5d987b",Finance:"#7e9a42",Other:"#8b9990"})[c]}"></i>${c}</span>`).join("");
   const host=$("annualStrip"); if(!host)return; host.innerHTML="";
   const monthNames=Array.from({length:12},(_,m)=>new Date(year,m,1).toLocaleString(undefined,{month:"long"}));
   for(let m=0;m<12;m++){
@@ -483,18 +653,52 @@ function renderYearView(){
   host.querySelectorAll(".annual-month").forEach(el=>el.addEventListener("click",()=>{month=Number(el.dataset.month);switchView("calendar")}));
 }
 
-function renderCalendar(){
-$("calendarTitle").textContent=new Date(year,month,1).toLocaleString(undefined,{month:"long",year:"numeric"});
-$("monthSelect").innerHTML=Array.from({length:12},(_,i)=>`<option value="${i}" ${i===month?"selected":""}>${new Date(year,i,1).toLocaleString(undefined,{month:"long"})}</option>`).join("");
-let first=new Date(year,month,1),start=new Date(year,month,1-first.getDay()),grid=$("calendarGrid");grid.innerHTML=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div class="weekday">${d}</div>`).join("");
-for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let ds=dateStr(d),items=data.activities.filter(a=>a.start<=ds&&(a.end||a.start)>=ds).slice(0,3);let div=document.createElement("div");div.className="day"+(d.getMonth()!==month?" other":"")+(ds===dateStr(today)?" today":"");div.innerHTML=`<div class="daynum">${d.getDate()}</div>${items.map(a=>`<span class="event-chip ${String(a.category).toLowerCase()}" data-id="${a.id}" draggable="true" title="${esc(a.title)}" style="${a.tagColor?`border-left:3px solid ${a.tagColor}`:""}">${esc(a.title)}</span>`).join("")}${data.activities.filter(a=>a.start<=ds&&(a.end||a.start)>=ds).length>3?`<span class="small muted">+ more</span>`:""}${holidayFor(ds)?`<span class="holiday-chip">${esc(holidayFor(ds))}</span>`:""}`;div.addEventListener("click",e=>{let chip=e.target.closest(".event-chip");if(chip){e.stopPropagation();openItem(chip.dataset.id)}else openItem(null,ds)});
-div.addEventListener("dragover",e=>{e.preventDefault();div.classList.add("drag-over")});
-div.addEventListener("dragleave",()=>div.classList.remove("drag-over"));
-div.addEventListener("drop",e=>{e.preventDefault();div.classList.remove("drag-over");let id=e.dataTransfer.getData("text/plain"),a=data.activities.find(x=>x.id===id);if(!a)return;let oldStart=new Date(a.start+"T12:00:00"),oldEnd=new Date((a.end||a.start)+"T12:00:00"),newStart=new Date(ds+"T12:00:00"),delta=Math.round((newStart-oldStart)/86400000);a.start=ds;oldEnd.setDate(oldEnd.getDate()+delta);a.end=(a.end?dateStr(oldEnd):"");save();toast("Activity moved")});
-grid.appendChild(div)}
-grid.querySelectorAll(".event-chip").forEach(chip=>chip.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",chip.dataset.id)));
+const CAL_COLORS={Personal:"#c18a42",Professional:"#527b9b",Learning:"#9272ad",Health:"#b96d63",Family:"#5d987b",Finance:"#7e9a42",Other:"#8b9990"};
+function calendarItemsForDate(ds){const filter=$("calendarCategoryFilter")?.value||"";return data.activities.filter(a=>a.start&&a.start<=ds&&(a.end||a.start)>=ds&&(!filter||a.category===filter))}
+function calendarProgress(){const start=new Date(year,0,1),end=new Date(year+1,0,1),days=Math.round((end-start)/86400000),isCurrent=year===today.getFullYear(),elapsed=isCurrent?Math.max(0,Math.min(days,Math.floor((today-start)/86400000)+1)):year<today.getFullYear()?days:0,pct=Math.round(elapsed/days*100);$("calendarProgressText").textContent=`Day ${elapsed} of ${days} · Week ${isCurrent?Math.ceil((today-start+((start.getDay()+6)%7)*86400000)/604800000):"—"}`;$("calendarProgressPercent").textContent=`${pct}% of year elapsed · ${Math.max(0,days-elapsed)} days remaining`;$("calendarProgressBar").style.width=pct+"%"}
+function renderCalendarLegend(){const cats=["Professional","Travel","Family","Personal","Health","Learning","Finance","Other","Milestone"];$("calendarLegend").innerHTML=cats.map(c=>`<span><i style="background:${CAL_COLORS[c]||"#b47c35"}"></i>${c}</span>`).join("")}
+function renderCalendarView(){
+  calendarProgress();renderCalendarLegend();
+  $("calendarContextYear").textContent=String(year);
+  $("calendarContextCaption").textContent=calendarMode==="year"?"Detailed annual schedule":calendarMode==="quarter"?`Quarter ${calendarQuarter+1} · ${year}`:new Date(year,month,1).toLocaleString(undefined,{month:"long",year:"numeric"});
+
+  document.querySelectorAll("[data-calendar-mode]").forEach(b=>b.classList.toggle("active",b.dataset.calendarMode===calendarMode));
+  $("calendarQuarterWrap").style.display=calendarMode==="quarter"?"flex":"none";$("calendarMonthWrap").style.display=calendarMode==="month"?"flex":"none";
+  $("calendarYearView").hidden=calendarMode!=="year";$("calendarQuarterView").hidden=calendarMode!=="quarter";$("calendarMonthView").hidden=calendarMode!=="month";
+  $("calendarTitle").textContent=calendarMode==="year"?`${year} · Annual calendar`:calendarMode==="quarter"?`${year} · Quarter ${calendarQuarter+1}`:new Date(year,month,1).toLocaleString(undefined,{month:"long",year:"numeric"});
+  $("calendarSubtitle").textContent=calendarMode==="year"?"All 365 days in one continuous annual view.":calendarMode==="quarter"?"Three months of plans, events and milestones.":"Detailed monthly planning and scheduling.";
+  $("monthSelect").innerHTML=Array.from({length:12},(_,i)=>`<option value="${i}" ${i===month?"selected":""}>${new Date(year,i,1).toLocaleString(undefined,{month:"long"})}</option>`).join("");$("calendarQuarter").value=calendarQuarter;
+  if(calendarMode==="year")renderCalendarYear();else if(calendarMode==="quarter")renderCalendarQuarter();else renderCalendarMonth();
 }
-$("monthSelect").onchange=e=>{month=Number(e.target.value);renderCalendar()};$("calPrev").onclick=()=>{month--;if(month<0){month=11;setYear(year-1)}else renderCalendar()};$("calNext").onclick=()=>{month++;if(month>11){month=0;setYear(year+1)}else renderCalendar()};$("todayBtn").onclick=()=>{year=today.getFullYear();month=today.getMonth();$("yearInput").value=year;renderAll()};$("addEventFromCal").onclick=()=>openItem(null,dateStr(new Date(year,month,1)));
+function renderCalendarYear(){
+ const host=$("calendarYearView");let out='<div class="year-timeline"><div class="year-day-head"><div></div>'+Array.from({length:31},(_,i)=>`<div class="day-label">${i+1}</div>`).join("")+'</div>';
+ for(let m=0;m<12;m++){
+   if(m%3===0)out+=`<div class="year-quarter-label">Q${Math.floor(m/3)+1} · ${["JANUARY – MARCH","APRIL – JUNE","JULY – SEPTEMBER","OCTOBER – DECEMBER"][Math.floor(m/3)]}</div>`;
+   const days=new Date(year,m+1,0).getDate(),items=activitiesForMonth(year,m).filter(a=>!$("calendarCategoryFilter").value||a.category===$("calendarCategoryFilter").value);
+   out+=`<div class="year-month-row"><div class="year-month-name">${new Date(year,m,1).toLocaleString(undefined,{month:"short"}).toUpperCase()}<small>${items.length} item${items.length===1?"":"s"}</small></div>`;
+   for(let d=1;d<=31;d++){
+     if(d>days){out+='<div class="year-date-cell empty-date"></div>';continue}
+     const ds=dateStr(new Date(year,m,d)),dow=new Date(year,m,d).getDay(),dayItems=calendarItemsForDate(ds),first=dayItems[0],cat=first?.category||"",holiday=holidayFor(ds),isToday=ds===dateStr(today);
+     const title=[...dayItems.map(a=>a.title),holiday].filter(Boolean).join(" · ");
+     out+=`<button type="button" class="year-date-cell ${dow===0||dow===6?"weekend":""} ${isToday?"today":""} ${dayItems.length?"has-event":""} ${cat?"cat-"+cat.toLowerCase():""}" data-date="${ds}" title="${esc(title||ds)}" style="${first?`--event-color:${CAL_COLORS[first.category]||first.tagColor||"#5d9078"}`:""}">${d}${holiday?" ·":""}</button>`;
+   }
+   out+='</div>';
+ }
+ out+='</div>';host.innerHTML=out;host.querySelectorAll("[data-date]").forEach(b=>{b.addEventListener("click",()=>{const items=calendarItemsForDate(b.dataset.date);if(items.length===1)openItem(items[0].id);else if(items.length>1){const choice=prompt("Enter the number of the event to edit, or leave blank to add a new event:\n"+items.map((a,i)=>`${i+1}. ${a.title}`).join("\n"));const n=Number(choice);if(n>0&&n<=items.length)openItem(items[n-1].id);else if(choice!==null)openItem(null,b.dataset.date)}else openItem(null,b.dataset.date)});b.addEventListener("dblclick",()=>openItem(null,b.dataset.date))});
+}
+function renderCalendarQuarter(){const host=$("calendarQuarterView");let out="";for(let m=calendarQuarter*3;m<calendarQuarter*3+3;m++){const first=new Date(year,m,1),days=new Date(year,m+1,0).getDate(),offset=first.getDay();out+=`<article class="quarter-month"><h3>${first.toLocaleString(undefined,{month:"long",year:"numeric"})}</h3><div class="quarter-mini">${["S","M","T","W","T","F","S"].map(x=>`<span>${x}</span>`).join("")}${Array.from({length:offset},()=>"<span></span>").join("")}`;for(let d=1;d<=days;d++){const ds=dateStr(new Date(year,m,d)),items=calendarItemsForDate(ds),firstItem=items[0],dow=new Date(year,m,d).getDay();out+=`<button type="button" data-date="${ds}" class="${dow===0||dow===6?"weekend":""} ${ds===dateStr(today)?"today":""} ${items.length?"has-event":""}" style="${firstItem?`--event-color:${CAL_COLORS[firstItem.category]||"#5d9078"}`:""}" title="${esc(items.map(a=>a.title).join(" · ")||ds)}">${d}</button>`}out+='</div></article>'}host.innerHTML=out;host.querySelectorAll("[data-date]").forEach(b=>{b.addEventListener("click",()=>{const items=calendarItemsForDate(b.dataset.date);if(items.length===1)openItem(items[0].id);else if(items.length>1){const choice=prompt("Enter the number of the event to edit, or leave blank to add a new event:\n"+items.map((a,i)=>`${i+1}. ${a.title}`).join("\n"));const n=Number(choice);if(n>0&&n<=items.length)openItem(items[n-1].id);else if(choice!==null)openItem(null,b.dataset.date)}else openItem(null,b.dataset.date)});b.addEventListener("dblclick",()=>openItem(null,b.dataset.date))})}
+function renderCalendarMonth(){
+ $("calendarTitle").textContent=new Date(year,month,1).toLocaleString(undefined,{month:"long",year:"numeric"});let first=new Date(year,month,1),start=new Date(year,month,1-first.getDay()),grid=$("calendarGrid");grid.innerHTML=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div class="weekday">${d}</div>`).join("");
+ for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let ds=dateStr(d),items=calendarItemsForDate(ds),holiday=holidayFor(ds),div=document.createElement("div");div.className="day"+(d.getMonth()!==month?" other":"")+(ds===dateStr(today)?" today":"")+(d.getDay()===0||d.getDay()===6?" weekend":"");div.innerHTML=`<div class="daynum">${d.getDate()}</div>${items.slice(0,4).map(a=>`<span class="event-chip ${String(a.category).toLowerCase()}" data-id="${a.id}" draggable="true" title="${esc(a.title)}" style="${a.tagColor?`border-left:3px solid ${a.tagColor}`:""}">${esc(a.title)}</span>`).join("")}${items.length>4?`<span class="small muted">+ ${items.length-4} more</span>`:""}${holiday?`<span class="holiday-chip">${esc(holiday)}</span>`:""}`;div.addEventListener("click",e=>{let chip=e.target.closest(".event-chip");if(chip){e.stopPropagation();openItem(chip.dataset.id)}else openItem(null,ds)});div.addEventListener("dragover",e=>{e.preventDefault();div.classList.add("drag-over")});div.addEventListener("dragleave",()=>div.classList.remove("drag-over"));div.addEventListener("drop",e=>{e.preventDefault();div.classList.remove("drag-over");let id=e.dataTransfer.getData("text/plain"),a=data.activities.find(x=>x.id===id);if(!a)return;let oldStart=new Date(a.start+"T12:00:00"),oldEnd=new Date((a.end||a.start)+"T12:00:00"),newStart=new Date(ds+"T12:00:00"),delta=Math.round((newStart-oldStart)/86400000);a.start=ds;oldEnd.setDate(oldEnd.getDate()+delta);a.end=(a.end?dateStr(oldEnd):"");save();toast("Activity moved")});grid.appendChild(div)}
+ grid.querySelectorAll(".event-chip").forEach(chip=>chip.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",chip.dataset.id)));
+}
+function changeCalendarPeriod(delta){if(calendarMode==="year")setYear(year+delta);else if(calendarMode==="quarter"){calendarQuarter+=delta;if(calendarQuarter<0){calendarQuarter=3;setYear(year-1)}else if(calendarQuarter>3){calendarQuarter=0;setYear(year+1)}else renderCalendarView()}else{month+=delta;if(month<0){month=11;setYear(year-1)}else if(month>11){month=0;setYear(year+1)}else renderCalendarView()}}
+document.querySelectorAll("[data-calendar-mode]").forEach(b=>b.addEventListener("click",()=>{calendarMode=b.dataset.calendarMode;if(calendarMode==="quarter")calendarQuarter=Math.floor(month/3);renderCalendarView()}));
+$("calendarQuarter").onchange=e=>{calendarQuarter=Number(e.target.value);month=calendarQuarter*3;renderCalendarView()};$("monthSelect").onchange=e=>{month=Number(e.target.value);renderCalendarView()};$("calendarCategoryFilter").onchange=renderCalendarView;
+$("calPrev").onclick=()=>changeCalendarPeriod(-1);$("calNext").onclick=()=>changeCalendarPeriod(1);$("calToday").onclick=()=>{year=today.getFullYear();month=today.getMonth();calendarQuarter=Math.floor(month/3);$("yearInput").value=year;renderAll()};
+$("addEventFromCal").onclick=()=>{openItem(null,dateStr(new Date(year,month,1)));$("itemType").value="Appointment"};
+$("printCalendarA3").onclick=()=>{calendarMode="year";renderCalendarView();document.body.classList.add("print-compass-calendar");window.print()};window.addEventListener("afterprint",()=>document.body.classList.remove("print-compass-calendar"));
+
 function renderGoals(){
 const box=$("goalsList");if(!data.goals.length){box.innerHTML='<div class="empty">No goals added yet. Start with the outcomes that matter this year.</div>';return}
 box.innerHTML=data.goals.map(g=>`<div class="goalcard"><div class="goalrow"><div><strong>${esc(g.title)}</strong><div class="small muted">${esc(g.area)} · Target ${fmt(g.target)}</div></div><button class="btn" data-edit-goal="${g.id}">Edit</button></div><div class="goalmeta"><span class="pill">${g.progress||0}% complete</span>${g.measure?`<span class="small muted">${esc(g.measure)}</span>`:""}</div><div class="progress"><i style="width:${Math.max(0,Math.min(100,Number(g.progress)||0))}%"></i></div>${g.notes?`<p class="small muted">${esc(g.notes)}</p>`:""}</div>`).join("");
@@ -533,7 +737,7 @@ function exportJSON(){download(`decipherics-annual-plan-${year}.json`,JSON.strin
 function csv(rows){return rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n")}
 function exportActivities(){download(`decipherics-activities-${year}.csv`,csv([["Title","Type","Category","Start","End","Status","Priority","Owner","Workstream","Health","Progress","Notes"],...data.activities.filter(a=>(a.start||"").startsWith(String(year))).map(a=>[a.title,a.type,a.category,a.start,a.end,a.status,a.priority,a.owner,a.workstream,a.rag,a.progress,a.notes])]),"text/csv;charset=utf-8")}
 function exportGoals(){download(`decipherics-goals-${year}.csv`,csv([["Goal","Area","Target date","Measure","Progress","Notes"],...data.goals.map(g=>[g.title,g.area,g.target,g.measure,g.progress,g.notes])]),"text/csv;charset=utf-8")}
-$("exportJson").onclick=$("exportJsonTop").onclick=exportJSON;$("exportCsv").onclick=exportActivities;$("exportGoals").onclick=exportGoals;$("printCalendar").onclick=()=>{switchView("calendar");setTimeout(()=>window.print(),100)};$("importTop").onclick=$("importSettings").onclick=()=>$("importFile").click();
+$("exportJson").onclick=$("exportJsonTop").onclick=exportJSON;$("exportCsv").onclick=exportActivities;$("exportGoals").onclick=exportGoals;$("printCalendar").onclick=()=>{switchView("calendar");setTimeout(()=>{$("printCalendarA3").click()},100)};$("importTop").onclick=$("importSettings").onclick=()=>$("importFile").click();
 $("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text()),incoming=obj.data||obj;if(!Array.isArray(incoming.activities)||!Array.isArray(incoming.goals))throw Error("Invalid backup");if(!confirm("Importing replaces the current plan in this browser. Continue?"))return;data={...blank(),...incoming};save();toast("Plan imported")}catch(err){alert("Could not import this file. Please choose a valid DECiPHERiCS JSON backup.")}e.target.value=""};
 $("clearData").onclick=()=>{if(confirm("This will permanently delete all goals, activities and reviews saved in this browser. Continue?")){data=blank();save();toast("Planner data cleared")}};
 
@@ -543,7 +747,7 @@ function holidayFor(ds){if(!$("showHolidays")||!$("showHolidays").checked)return
 const themeSaved=localStorage.getItem("decipherics.annualPlanner.theme")||"light";
 if(themeSaved==="dark")document.body.classList.add("theme-dark");
 if($("themeToggle")){$("themeToggle").textContent=themeSaved==="dark"?"Light mode":"Dark mode";$("themeToggle").onclick=()=>{let dark=document.body.classList.toggle("theme-dark");localStorage.setItem("decipherics.annualPlanner.theme",dark?"dark":"light");$("themeToggle").textContent=dark?"Light mode":"Dark mode"}}
-if($("showHolidays"))$("showHolidays").onchange=()=>{localStorage.setItem("decipherics.annualPlanner.holidays",$("showHolidays").checked?"1":"0");renderCalendar();renderDashboard()};
+if($("showHolidays"))$("showHolidays").onchange=()=>{localStorage.setItem("decipherics.annualPlanner.holidays",$("showHolidays").checked?"1":"0");renderCalendarView();renderDashboard()};
 if(localStorage.getItem("decipherics.annualPlanner.holidays")==="0"&&$("showHolidays"))$("showHolidays").checked=false;
 
 // Expand recurring activities into dated instances for the selected planning year.
@@ -574,6 +778,53 @@ $("itemForm").onsubmit=e=>{
   }
   save();closeItem();toast(repeat==="none"?"Activity saved":"Recurring activities created");
 };
+
+// User-created templates: snapshot the selected planning year and reuse it later.
+function shiftTemplateDate(value,sourceYear,targetYear){
+  if(!value||typeof value!=="string")return value||"";
+  const match=value.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);if(!match)return value;
+  const delta=targetYear-sourceYear;return `${Number(match[1])+delta}-${match[2]}-${match[3]}`;
+}
+function openTemplateModal(){
+  if(!data.goals.length&&!data.activities.some(a=>(a.start||"").startsWith(String(year)))){toast("Add goals or activities for this year before creating a template.");return}
+  $("templateName").value="";$("templateDescription").value="";$("templateIncludeGoals").checked=true;$("templateIncludeActivities").checked=true;
+  $("templateModalBack").classList.add("open");$("templateName").focus();
+}
+function closeTemplateModal(){$("templateModalBack").classList.remove("open")}
+function renderUserTemplates(){
+  const host=$("myTemplatesList");if(!host)return;const list=data.userTemplates||[];
+  if(!list.length){host.innerHTML='<div class="template-empty">No custom templates yet. Create one from your current goals and activities to reuse your planning structure.</div>';return}
+  host.innerHTML=list.map(t=>`<div class="my-template"><div><strong>${esc(t.name)}</strong><div class="small muted">${esc(t.description||"Custom planning template")} · ${(t.goals||[]).length} goals · ${(t.activities||[]).length} activities</div></div><div class="my-template-actions"><button class="btn primary" data-use-user-template="${esc(t.id)}">Use template</button><button class="btn danger" data-delete-user-template="${esc(t.id)}">Delete</button></div></div>`).join("");
+  host.querySelectorAll("[data-use-user-template]").forEach(b=>b.onclick=()=>applyUserTemplate(b.dataset.useUserTemplate));
+  host.querySelectorAll("[data-delete-user-template]").forEach(b=>b.onclick=()=>{const t=list.find(x=>x.id===b.dataset.deleteUserTemplate);if(!t)return;if(!confirm(`Delete the template “${t.name}”? This will not delete items already added to your plan.`))return;data.userTemplates=list.filter(x=>x.id!==t.id);save();toast("Template deleted")});
+}
+$("savePlanTemplate").onclick=openTemplateModal;
+$("templateModalClose").onclick=closeTemplateModal;$("templateCancel").onclick=closeTemplateModal;
+$("templateModalBack").addEventListener("click",e=>{if(e.target===$("templateModalBack"))closeTemplateModal()});
+$("templateForm").onsubmit=e=>{
+  e.preventDefault();const includeGoals=$("templateIncludeGoals").checked,includeActivities=$("templateIncludeActivities").checked;
+  if(!includeGoals&&!includeActivities){toast("Choose goals, activities or both to include.");return}
+  const goals=includeGoals?data.goals.map(g=>{const x={...g,templateId:g.id};delete x.id;x.progress=0;return x}):[];
+  const activities=includeActivities?data.activities.filter(a=>(a.start||"").startsWith(String(year))).map(a=>{const x={...a,templateId:a.id};delete x.id;delete x.actualStart;delete x.actualEnd;x.start=shiftTemplateDate(x.start,year,year);x.end=shiftTemplateDate(x.end,year,year);x.baselineStart=shiftTemplateDate(x.baselineStart,year,year);x.baselineEnd=shiftTemplateDate(x.baselineEnd,year,year);x.actualStart="";x.actualEnd="";x.status="Planned";x.progress=0;x.repeat="none";x.checklist=(x.checklist||[]).map(c=>({...c,done:false}));return x}):[];
+  if(includeActivities&&!activities.length){toast(`No activities found for ${year}. Add activities or uncheck that option.`);return}
+  data.userTemplates=data.userTemplates||[];data.userTemplates.push({id:uid(),name:$("templateName").value.trim(),description:$("templateDescription").value.trim(),sourceYear:year,createdAt:new Date().toISOString(),goals,activities});
+  save();closeTemplateModal();toast("Your template has been saved");
+};
+function applyUserTemplate(id){
+  const t=(data.userTemplates||[]).find(x=>x.id===id);if(!t)return;
+  const sourceYear=t.sourceYear||year,goalMap={},activityMap={};
+  (t.goals||[]).forEach(g=>{if(g.templateId)goalMap[g.templateId]=uid()});
+  (t.activities||[]).forEach(a=>{if(a.templateId)activityMap[a.templateId]=uid()});
+  (t.goals||[]).forEach(g=>{
+    const copy={...g,id:goalMap[g.templateId]||uid(),target:shiftTemplateDate(g.target,sourceYear,year),progress:0,notes:g.notes||"Added from custom template"};
+    delete copy.templateId;data.goals.push(copy);
+  });
+  (t.activities||[]).forEach(a=>{
+    const copy={...a,id:activityMap[a.templateId]||uid(),start:shiftTemplateDate(a.start,sourceYear,year),end:shiftTemplateDate(a.end,sourceYear,year),baselineStart:shiftTemplateDate(a.baselineStart,sourceYear,year),baselineEnd:shiftTemplateDate(a.baselineEnd,sourceYear,year),actualStart:"",actualEnd:"",status:"Planned",progress:0,repeat:"none",dependencyId:activityMap[a.dependencyId]||"",goalId:goalMap[a.goalId]||"",checklist:(a.checklist||[]).map(c=>({...c,done:false}))};
+    delete copy.templateId;data.activities.push(copy);
+  });
+  save();toast(`“${t.name}” added to your ${year} plan`);
+}
 
 // Load a template without overwriting existing user content.
 const templates={
